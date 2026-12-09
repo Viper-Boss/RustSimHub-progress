@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline_version": "remaining-v1.1-2026-10-26-dependency",
-  "updated_at": "2026-12-09T10:47:39.165949+00:00",
+  "updated_at": "2026-12-09T11:37:43.916349+00:00",
   "baseline_at": "2026-10-25T13:30:20.247568+00:00",
   "project": {
     "name": "RustSimHub",
@@ -7078,6 +7078,16 @@
       "task_ids": [],
       "evidence": [
         "https://github.com/Viper-Boss/RustSimHub/blob/982034b59f610fc61d069afc0e92cff4bf924903/docs/VALIDATION-NASSIMHUB-USB-STATUS-20261209.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T11:37:43.916349+00:00",
+      "type": "state",
+      "title": "固件 139 经 USB 回传实机运行数据",
+      "detail": "OECT 直插 UFI003 已确认139并保留回退，USB 签名回读已确认 CPU、内存、盘、温度、运行时间及 Wi-Fi。SIM 未插，USB 通话及固件显示编号仍待接入。",
+      "task_ids": [],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/baa918ff7fb35dea61b8901c32cc55e3b39bd5fc/docs/VALIDATION-NASSIMHUB-USB-STATUS-20261209.md"
       ]
     }
   ],
