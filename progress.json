@@ -61,7 +61,7 @@
   ],
   "estimate": {
     "unit": "有效开发小时",
-    "confidence": "首次粗估，完成更多动作后按实耗校准",
+    "confidence": "历史整项收尾工时，包含验证/故障/发行及暂缓热点，不是纯编码剩余或当前USB优先交付排期；新交付尚未逐项重估，不能承诺日期。",
     "default_hours_per_day": 12,
     "calendar_note": "工时折合天数不含换卡、真人听音、第二设备、服务器及单独BLE授权等待；长测等待可以与其他开发重叠。",
     "method": "每动作最少/最多有效工时相加；台账加权率按冻结的工时中值计算，完成才计入。原固件81.5%按固定P0–P7里程碑，不与新增范围混算。"
@@ -69,111 +69,87 @@
   "focus": {
     "task_id": "UPD-02",
     "title": "签名维护材料与固定写入表",
-    "state": "下一动作已选定；按前置和验收推进",
-    "description": "真机已验证 118 受理与回退。修正版新增保留两份备用、顺序回退与网页删除，专项回归通过，待部署验收。"
+    "state": "正在推进",
+    "description": "真机已验证 118 受理和回退，当前设备确认 117。两份备用、顺序回退及网页删除通过本机回归，待实机部署。"
   },
   "facts": [
     {
-      "label": "LAN音频过期帧",
-      "value": "代码已合并 · 39 ARM测试通过",
-      "detail": "帧龄仍60ms；只丢过期帧，未来时间/缺失/撤权仍拒绝，未部署"
+      "label": "新网页指令",
+      "value": "4/4已合入main",
+      "detail": "223控制台、224首次热点、226发行审计、227矩阵（经228整合）；不再标仅领取或运行中"
     },
     {
-      "label": "Core恢复诊断",
-      "value": "已受控复现一种Storage机制",
-      "detail": "250ms准入持锁→后台Busy→底层Forbidden映射Storage；原D维护者待修，不断言云端必然同因"
+      "label": "本轮主线回归",
+      "value": "修复源1738 Rust / 54音频通过",
+      "detail": "bb4fb0b；33专项ignored，12 ARM/严格检查/8网页入口；旧源3项负对照失败"
     },
     {
-      "label": "跨环境回归",
-      "value": "3失败阶段 · 原因待定位",
-      "detail": "Core Storage/Busy、原生音频Bounds、构建ENOSPC；31项未运行不能填通过"
+      "label": "任务8 · 生产代码",
+      "value": "任务8与四包均已接纳",
+      "detail": "最终main与本轮受测完整树一致；新完整ARM/镜像/设备结果待补"
     },
     {
-      "label": "网页版辅助工具",
-      "value": "20自测通过 · PR190未合并",
-      "detail": "仅工具/报告；一处报告末尾空行待整理，不代替产品验收"
+      "label": "本轮PR处理",
+      "value": "PR249正常合并 · 离线清理",
+      "detail": "Native54/ARM/全target严格通过；云端计费零步骤；设备仍87"
     },
     {
-      "label": "新主线正式构建",
-      "value": "1485 Rust通过 · 12 ARM程序",
-      "detail": "7c33324/06f5c57e正式完整流程；0失败/9既有忽略，未部署"
+      "label": "完整剩余台账",
+      "value": "149个收尾动作",
+      "detail": "20/169完整验收、加权10.6%；包含已写代码待真实验证，不能解释为149项没开发"
     },
     {
-      "label": "同源音频",
-      "value": "39 ARM/QEMU · release回环通过",
-      "detail": "与12主程序同一06f5c57e归档；各50帧，撤权/超时通过，未打开PCM"
+      "label": "通用刷机包",
+      "value": "PR221离线交付 · 未真机启动",
+      "detail": "首启提取/身份/四镜像已报告；首次仅USB，热点未装入通用包"
     },
     {
-      "label": "未签名应用载荷",
-      "value": "新6载荷 · 约22.9MB",
-      "detail": "22901521字节，13程序同源回读；无签名/epoch、不可安装，等待单独签名授权"
+      "label": "正式验收缺口",
+      "value": "18.5个固定点",
+      "detail": "原P0–P7已81.5%；新分支交付/批准不自动增加设备验收分"
     },
     {
-      "label": "先前四份成员合并",
-      "value": "4 / 4 已合入 main",
-      "detail": "178、180、184、187；12草稿保留。先行批准不等于技术验收"
+      "label": "历史安装报告",
+      "value": "作者记录应用74 · 11-07",
+      "detail": "PR218报告登录和只读接口实际成功；非本轮实时探测，短信排序/时间、通话状态与计数差待查"
     },
     {
-      "label": "正式更新器",
-      "value": "只读入口已安装 · 12单元保持",
-      "detail": "原子替换；未重启业务，应用71账本保持，独立恢复timer已停"
+      "label": "仍需开发/适配",
+      "value": "真实手机与完整系统收尾",
+      "detail": "PCM生产接线已实现；设备组合和外部环境发现的问题继续修复"
     },
     {
-      "label": "首次配网存储",
-      "value": "PR185已合并 · 未部署",
-      "detail": "41 Edge、27网页、ARM及Chrome证据保持原产品绑定；手机热点验收最后"
+      "label": "代码开发完成率",
+      "value": "没有可靠精确分母",
+      "detail": "四包代码已交并合并；不按PR数计算代码开发率，也不把缺验收全部写成未开发"
     },
     {
-      "label": "原固件验收",
-      "value": "81.5%",
-      "detail": "固定P0–P7；新版本安装不重复增加既有验收点"
+      "label": "当前main来源",
+      "value": "a826a971 · 手机分片期限修复",
+      "detail": "固定ea8ab36/归档e8848737；五人Git贡献已刷新，当前设备保持84"
     },
     {
-      "label": "设备最近复核",
-      "value": "应用71 · 账本保持",
-      "detail": "其他八服务PID保持；普通数据断开、转发PID0，恢复保护已收尾"
+      "label": "本轮环境与边界",
+      "value": "87本次正常 · 长稳待验",
+      "detail": "47组数值对照；约97秒单一已建立PCM段；保留86失败，不记永久修复"
     },
     {
-      "label": "正式灯控",
-      "value": "修正版已运行 · CPU约0.84%",
-      "detail": "30秒失效保护；120秒短测，真实故障灯效与长测待验"
+      "label": "历史验收边界",
+      "value": "SMS-05证据缺口保留",
+      "detail": "STAB-03仅为用户接受的6.4小时；旧验收状态、169分母与权重均未改"
     },
     {
-      "label": "转发关闭运行验证",
-      "value": "四阶段通过 · 约0.2秒",
-      "detail": "本机真实PID1/进程；Unknown与取消回执保持，棒子与冷启动待验"
-    },
-    {
-      "label": "B线材料",
-      "value": "32步已有交付",
-      "detail": "原B32步保持；PR191补真实SDK/恢复listener/PWA装配候选，待审，真实发布与设备验收仍缺"
-    },
-    {
-      "label": "D线离线交付",
-      "value": "26 / 26 已提交 · 待审核",
-      "detail": "PR170整合最新main与D24/25/26；162已关闭删分支，原提交保留。离线提交不等于生产准入或实机验收"
-    },
-    {
-      "label": "A组剩余九步",
-      "value": "代码候选已分批合并",
-      "detail": "178/184/187/191均由负责人合入；正式密码/依赖、安装与实机验收保留"
-    },
-    {
-      "label": "PR191最终三组",
-      "value": "A22 / A27 / A30 · 已合并",
-      "detail": "原29ba539/524项证据保持原来源；当前main已含该候选，仍未部署"
-    },
-    {
-      "label": "历史证据缺口",
-      "value": "SMS-05原报告未取得",
-      "detail": "保留负责人固定公开台账已完成记录；STAB-03是用户接受6.4小时，不冒称24小时"
+      "label": "工时估算口径",
+      "value": "累计动作估时不是剩余编码工期",
+      "detail": "主线功能主体已交；当前以Bug修复、接线、实机验收和发布收尾。历史动作估时需按最新交付复核，不用验收81.5%反推剩余代码量，也不直接折算固定完工日历。"
     }
   ],
   "constraints": [
     "原卡普通数据保持关闭；需要蜂窝实测时先换卡。",
     "短信发送授权已消费，新增真实发送需另获号码、内容和次数。",
     "真人听音、拔插、第二设备及BLE单独授权按对应任务通知。",
-    "关机/PMIC/SMD继续搁置；手机原生App不在首版范围。"
+    "关机/PMIC/SMD继续搁置；手机原生App不在首版范围。",
+    "2026-11-18 用户确认：热点首次配网开发及手机实机验收暂缓，恢复时间另定；USB 电脑工具配网继续。"
   ],
   "sources": [
     "docs/PROGRESS-SCALE.md",
@@ -193,7 +169,26 @@
     "docs/VALIDATION-APP71-INSTALL-20261102.md",
     "docs/VALIDATION-DASHBOARD-REFRESH-20261103.md",
     "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md",
-    "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+    "docs/deliveries/member-d-pr170-main-sync-20261103.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/lead-mainline-integration-20261111.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/web5-mainline-merge-20261112.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-integration-20261113.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pairing79-install-20261113.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-diagnostics-followup-20261113.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-diagnostic80-install-20261113.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-framing-followup-20261113.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-framing81-install-20261114.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-downlink82-install-20261114.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-uplink83-install-20261114.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-phone-jitter84-install-20261114.md",
+    "https://github.com/Viper-Boss/RustSimHub/pull/246",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-fragment85-install-20261114.md",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-clock86-install-20261115.md",
+    "https://github.com/Viper-Boss/RustSimHub/pull/247",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-signal87-install-20261115.md",
+    "https://github.com/Viper-Boss/RustSimHub/pull/248",
+    "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/native-framer-clippy-20261115.md",
+    "https://github.com/Viper-Boss/RustSimHub/pull/249"
   ],
   "modules": [
     {
@@ -201,7 +196,7 @@
       "title": "短信转发 · 独立服务",
       "scope": "extension",
       "phase": "usable",
-      "summary": "原生Rust队列与默认OFF已交付，Bark等既有闭环保持。邮件生产候选PR187已合并，关闭并发四阶段本机真实进程验证通过；获准邮箱/其他提供商、棒子关闭与冷启动仍待验收。",
+      "summary": "原默认OFF/Bark闭环保持；PR258修复ready回调撤权/耗尽预算后继续IO，主线隔离复验默认127/SMTP129和旧代码负对照通过。真实递送、关闭冷启动和设备长稳未重验。",
       "paths": [
         "crates/forwarder",
         "crates/core/src/forwarding.rs",
@@ -409,7 +404,7 @@
           "offline_delegable": false,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-smtp-production-candidate.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-smtp-production-candidate.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -694,7 +689,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-smtp-production-candidate.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-smtp-production-candidate.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -703,10 +698,10 @@
     },
     {
       "id": "AP",
-      "title": "独立首次配网 · AP→STA",
+      "title": "热点首次配网（暂缓） · AP→STA",
       "scope": "original",
       "phase": "usable",
-      "summary": "首次认领与联合Root安装保持；最新设备记录为应用71。PR185修正浏览器存储门禁和完成归档，已合并未部署；真实热点隔离、切网、保存冷启动与无NAS首配继续验收。",
+      "summary": "2026-11-18 用户再次确认暂缓热点首次配网开发和手机实机验收，恢复时间另定。USB 电脑工具配网及共享 Wi-Fi 事务继续推进。原动作、已完成记录、未验收项与计分保留。",
       "paths": [
         "crates/setup-ap",
         "crates/core/src/setup_ap_control",
@@ -760,7 +755,7 @@
         {
           "id": "AP-03",
           "title": "实现最终保存与回执",
-          "work": "把已验证STA配置提交到持久连接，绑定本次checkpoint与Owner代次。",
+          "work": "【热点专用部分暂缓，USB共享Wi-Fi事务继续】把已验证STA配置提交到持久连接，绑定本次checkpoint与Owner代次。",
           "acceptance": "确认成功后重启仍可连接；保存失去确认能按操作ID核对。",
           "estimate_hours": [
             2,
@@ -782,7 +777,7 @@
         {
           "id": "AP-04",
           "title": "错误密码与回退矩阵",
-          "work": "覆盖错密码、SSID消失、DHCP超时、取消、浏览器关闭和Root执行中断。",
+          "work": "【热点专用部分暂缓，USB共享Wi-Fi事务继续】覆盖错密码、SSID消失、DHCP超时、取消、浏览器关闭和Root执行中断。",
           "acceptance": "限定时间返回原AP及隔离规则；不破坏原Wi-Fi档案或启用数据。",
           "estimate_hours": [
             1,
@@ -847,7 +842,7 @@
         {
           "id": "AP-07",
           "title": "设备首次热点与隔离实测",
-          "work": "在批准的隔离新状态或第二设备上验证AP、DHCP、DNS、HTTPS及窄网段访问。",
+          "work": "【2026-11-16用户暂缓热点专用工作；后续再安排，不计完成】在批准的隔离新状态或第二设备上验证AP、DHCP、DNS、HTTPS及窄网段访问。",
           "acceptance": "无NAS也能打开可信配置页；无转发/广域网出口或任意服务暴露。",
           "estimate_hours": [
             1,
@@ -870,7 +865,7 @@
         {
           "id": "AP-08",
           "title": "真实AP→路由器→网页",
-          "work": "从AP输入测试SSID，完成STA试连、Owner确认和配置页地址交接。",
+          "work": "【2026-11-16用户暂缓热点专用工作；后续再安排，不计完成】从AP输入测试SSID，完成STA试连、Owner确认和配置页地址交接。",
           "acceptance": "保存后可从目标Wi-Fi管理；未确认会回退，证书/身份保持。",
           "estimate_hours": [
             1,
@@ -914,7 +909,7 @@
         {
           "id": "AP-10",
           "title": "其他SSID与网络重命名",
-          "work": "验证另一测试路由器、SSID变化、密码改变及重新配置。",
+          "work": "【热点专用部分暂缓，USB共享Wi-Fi事务继续】验证另一测试路由器、SSID变化、密码改变及重新配置。",
           "acceptance": "原连接集合可恢复；不会因失网清身份或偷偷使用蜂窝数据。",
           "estimate_hours": [
             1,
@@ -936,7 +931,7 @@
         {
           "id": "AP-11",
           "title": "配置后冷启动和失败恢复",
-          "work": "覆盖首次配置后重启、未确认重启、租约到期及网络服务启动稍晚。",
+          "work": "【热点专用部分暂缓，USB共享Wi-Fi事务继续】覆盖首次配置后重启、未确认重启、租约到期及网络服务启动稍晚。",
           "acceptance": "只恢复已确认配置；失败回执清晰，电话与旧数据保持。",
           "estimate_hours": [
             1,
@@ -958,7 +953,7 @@
         {
           "id": "AP-12",
           "title": "独立配网手册与一键检查",
-          "work": "整理设备pin/证书交付、识别地址、失败恢复步骤和测试结果复制。",
+          "work": "【热点专用部分暂缓，USB共享Wi-Fi事务继续】整理设备pin/证书交付、识别地址、失败恢复步骤和测试结果复制。",
           "acceptance": "用户只做必要步骤；文档能在无NAS场景独立操作。",
           "estimate_hours": [
             0.5,
@@ -1080,7 +1075,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/VALIDATION-DASHBOARD-REFRESH-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-DASHBOARD-REFRESH-20261103.md"
           ],
           "completed_at": "2026-10-28T08:08:28.398261+00:00",
           "actual_hours": null
@@ -1344,7 +1339,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-media-observation-main.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-media-observation-main.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1369,7 +1364,7 @@
           "offline_delegable": false,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/VALIDATION-AUDIO-STALE-FRAMES-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-AUDIO-STALE-FRAMES-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1408,7 +1403,7 @@
       "title": "网络诊断与月流量边界",
       "scope": "original",
       "phase": "usable",
-      "summary": "移动卡基础数据、月计量与限额阻断已有实测；当前原卡普通数据仍关闭。B线网络展示、诊断和性能材料已提交，不能替代换卡、漫游/计量与切网实测。",
+      "summary": "移动卡基础数据、月计量与限额阻断已有实测；当前原卡普通数据仍关闭。B线网络展示、诊断和性能材料已提交，不能替代换卡、漫游/计量与切网实测。 2026-11-16 PR263补网络策略原ID先持久化、丢回复重开只查询及会话/同意隔离，真实Chrome/IDB三宽和旧代码负对照通过；设备未更新。",
       "paths": [
         "crates/network-agent",
         "crates/core/src/network_diagnostics.rs",
@@ -1431,7 +1426,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-network-display.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-network-display.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1451,7 +1446,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-network-display.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-network-display.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1572,7 +1567,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-bound-sessions-and-core-routing.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-bound-sessions-and-core-routing.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1594,7 +1589,7 @@
           "offline_delegable": false,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-bound-sessions-and-core-routing.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-bound-sessions-and-core-routing.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1617,8 +1612,8 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-turn-source-admission.md",
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-turn-source-admission.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1667,7 +1662,7 @@
           "offline_delegable": false,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -1956,7 +1951,7 @@
           "dependencies": [
             "UPD-01"
           ],
-          "status": "todo",
+          "status": "in_progress",
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [],
@@ -2416,7 +2411,7 @@
       "title": "日常网页与一键测试收尾",
       "scope": "original",
       "phase": "usable",
-      "summary": "B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实际NKN状态/控制与配置器装配。Chrome合成验证不替代真实手机、热点、多端与视觉终验。",
+      "summary": "B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实际NKN状态/控制与配置器装配。Chrome合成验证不替代真实手机、热点、多端与视觉终验。 2026-11-16原主页/CSP/IndexedDB三宽通过，网络限额原ID持久恢复已入主线；不替代真实设备/USB验收。",
       "paths": [
         "crates/edge/src/web",
         "tools/test-web-*.mjs",
@@ -2439,7 +2434,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-test-center-assembly.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-test-center-assembly.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2459,7 +2454,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-operation-receipts.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-operation-receipts.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2481,7 +2476,7 @@
           "offline_delegable": false,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-configurator.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-configurator.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2521,7 +2516,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-test-center-assembly.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-test-center-assembly.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2606,7 +2601,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-performance-window.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-performance-window.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2631,7 +2626,7 @@
           "passive_wait_hours": 0,
           "evidence": [
             "docs/VALIDATION-LED-BUS-INSTALL-20261102.md",
-            "docs/deliveries/member-b-performance-window.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-performance-window.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2654,7 +2649,7 @@
           "passive_wait_hours": 24,
           "evidence": [
             "docs/VALIDATION-STAB03-PARTIAL-20261028.md",
-            "docs/VALIDATION-DASHBOARD-REFRESH-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-DASHBOARD-REFRESH-20261103.md"
           ],
           "completed_at": "2026-10-28T08:52:59.468585+00:00",
           "actual_hours": 1.0
@@ -2756,7 +2751,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-security-matrix.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-security-matrix.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2778,7 +2773,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-security-matrix.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-security-matrix.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2820,7 +2815,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-public-artifact-scan.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-public-artifact-scan.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -2840,7 +2835,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-managed-sdk-engine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-managed-sdk-engine.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3047,7 +3042,7 @@
       "title": "NKNGuard原生远程接入",
       "scope": "extension",
       "phase": "extensions",
-      "summary": "实际Go SDK引擎和固定Root候选PR184、有限Core/媒体桥PR178已合并；PR191的真实状态/控制及隔离组合已由负责人合并。默认关闭，ARM交叉构建不等于ARM运行，公开网络与正式安装未验收。",
+      "summary": "受限SDK/Root及汇总查询保持；PR257按钮和定时器统一计入后端样本年龄，主线65项NKN/网页及旧代码负对照通过。实际公网/中继、完整产品和设备仍待验收，不自动启用或延长300秒权限。",
       "paths": [
         "docs/FEATURE-EXTENSIONS-2026-10-24.md",
         "crates/compat",
@@ -3070,7 +3065,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-managed-sdk-engine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-managed-sdk-engine.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3092,7 +3087,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-managed-sdk-engine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-managed-sdk-engine.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3112,7 +3107,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-managed-root-provider.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-managed-root-provider.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3135,7 +3130,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-managed-root-provider.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-managed-root-provider.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
           ],
           "completed_at": null,
@@ -3158,7 +3153,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-bound-sessions-and-core-routing.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-bound-sessions-and-core-routing.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
           ],
           "completed_at": null,
@@ -3182,7 +3177,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-bound-sessions-and-core-routing.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-bound-sessions-and-core-routing.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
           ],
           "completed_at": null,
@@ -3307,7 +3302,7 @@
       "title": "NKN近期活跃安装统计",
       "scope": "extension",
       "phase": "extensions",
-      "summary": "独立统计身份、持久单提交状态机和关闭引用管理已有交付；PR191补真实SDK/共享Root组合候选。默认关闭，公开主题/授权、链上实际提交/确认与真实关闭无PID仍须验收。",
+      "summary": "PR263～267/269已接纳网络回执、固定用途签名及默认关闭的Root/SDK/Core观察候选；92统计/359Core和固定SDK/真实浏览器通过。尚非完整CheckInTransport，草稿268保留；query仍unknown，链确认/长期权限/生产入口与实机未完成，reporting_available=false。",
       "paths": [
         "docs/FEATURE-EXTENSIONS-2026-10-24.md",
         "upstream:pkg/usagestats",
@@ -3330,7 +3325,8 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3350,7 +3346,8 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3373,15 +3370,16 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md"
           ],
           "completed_at": null,
           "actual_hours": null
         },
         {
           "id": "STAT-04",
-          "title": "人数查询与缓存",
+          "title": "近期活跃安装估计查询与缓存",
           "work": "实现有限RPC读取、最近成功时间、缓存和离线未知状态。",
           "acceptance": "错误不显示0；查询不要求常驻信令会话。",
           "estimate_hours": [
@@ -3396,7 +3394,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3416,7 +3414,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3440,8 +3438,9 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3463,7 +3462,8 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-a-stats-state-machine.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-a-stats-state-machine.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3731,7 +3731,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-core-recovery-t5-results.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-core-recovery-t5-results.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3753,7 +3753,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-core-recovery-t5-results.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-core-recovery-t5-results.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
           ],
           "completed_at": null,
@@ -3777,8 +3777,8 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-core-recovery-t5-results.md",
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-core-recovery-t5-results.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3800,8 +3800,8 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-core-recovery-t5-results.md",
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-core-recovery-t5-results.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3838,9 +3838,9 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-bluez-gatt-callbacks.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-bluez-gatt-callbacks.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md",
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3862,9 +3862,9 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-bluez-gatt-callbacks.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-bluez-gatt-callbacks.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md",
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3888,7 +3888,7 @@
           "passive_wait_hours": 0,
           "evidence": [
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md",
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3910,7 +3910,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
           ],
           "completed_at": null,
           "actual_hours": null
@@ -3946,7 +3946,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-configurator.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-configurator.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
           ],
           "completed_at": null,
@@ -3970,7 +3970,7 @@
           "offline_delegable": true,
           "passive_wait_hours": 0,
           "evidence": [
-            "docs/deliveries/member-b-configurator.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-b-configurator.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
           ],
           "completed_at": null,
@@ -5882,7 +5882,7 @@
       ],
       "evidence": [
         "https://github.com/Viper-Boss/RustSimHub/pull/188",
-        "docs/VALIDATION-UPDATE-INDICATOR-RESOURCE-20261102.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-UPDATE-INDICATOR-RESOURCE-20261102.md"
       ]
     },
     {
@@ -5895,7 +5895,7 @@
         "UPD-02"
       ],
       "evidence": [
-        "docs/VALIDATION-MAINLINE-ARM-20261103.md",
+        "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-MAINLINE-ARM-20261103.md",
         "https://github.com/Viper-Boss/RustSimHub/pull/189"
       ]
     },
@@ -5933,7 +5933,7 @@
       ],
       "evidence": [
         "https://github.com/Viper-Boss/RustSimHub/pull/192",
-        "docs/VALIDATION-AUDIO-STALE-FRAMES-20261103.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-AUDIO-STALE-FRAMES-20261103.md"
       ]
     },
     {
@@ -5945,7 +5945,7 @@
         "STAB-02"
       ],
       "evidence": [
-        "docs/CORE-RECOVERY-ADMISSION-CONTENTION-20261103.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/CORE-RECOVERY-ADMISSION-CONTENTION-20261103.md"
       ]
     },
     {
@@ -5983,7 +5983,7 @@
         "STAB-01"
       ],
       "evidence": [
-        "docs/VALIDATION-DASHBOARD-REFRESH-20261103.md",
+        "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/VALIDATION-DASHBOARD-REFRESH-20261103.md",
         "https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md"
       ]
     },
@@ -6001,275 +6001,960 @@
         "BLE3-04"
       ],
       "evidence": [
-        "docs/deliveries/member-d-pr170-main-sync-20261103.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/8f9cfeff1a4b5a804b8b138e890f7386caf5a006/docs/deliveries/member-d-pr170-main-sync-20261103.md"
       ]
     },
     {
-      "at": "2026-11-03T08:21:46.506705+00:00",
+      "at": "2026-11-03T10:16:35.530100+00:00",
       "type": "state",
-      "title": "C25～C30 · 转交wnfhsj88并提交离线代码/验证",
-      "detail": "用户授权接手六步；实现73deb6d、1539 Rust/24新工具/21原内核及正常NAS race验证通过，B68/C24、总118和C原9项审核保持。可信Root接线、真实设备/材料/资源及最终验收不冒填；动作状态、权重和整体验收不变。",
-      "task_ids": [
-        "UPD-02",
-        "UPD-03",
-        "UPD-05",
-        "UPD-08",
-        "NAS-03",
-        "NAS-04",
-        "FWD-22",
-        "UPD-10",
-        "REC-05",
-        "REL-01",
-        "REL-04",
-        "BLE0-01",
-        "BLE0-02",
-        "BLE0-04",
-        "BLE6-04",
-        "REMOTE-02"
-      ],
-      "evidence": [
-        "docs/team/TRANSFER-C25-C30-TO-WNFHSJ88-20261103.md",
-        "docs/deliveries/member-b-c25-c30-20261103.md",
-        "docs/release/c25-c30-validation.json"
-      ]
-    },
-    {
-      "at": "2026-11-17T16:28:51.899772+00:00",
-      "type": "state",
-      "title": "应用 89 · 棒子端业务蓝牙模式已部署",
-      "detail": "实机确认 AirSIM 广播和原配对，NasSimHub 未配置时拒绝切换。N1 的真实配对、业务转发和实时语音待验收。整体 81.5%。",
+      "title": "PR190/194已提交批准，合并尚待确认",
+      "detail": "审核回执分别5750336058/5750336662，绑定1d6c9bf/10949e4。GitHub连接器提交审核遇传输错误且回读为空，改用现有CLI成功提交并回读APPROVED。190合并请求被自动审批拒绝，没有改用其他入口合并。194转交C25-C30的名册变更尚未合入，现行成员分工仍按main；不凭批准更新为功能验收。",
       "task_ids": [],
       "evidence": [
-        "docs/ble/nassimhub-bluetooth-development.md"
+        "https://github.com/Viper-Boss/RustSimHub/pull/190#pullrequestreview-5750336058",
+        "https://github.com/Viper-Boss/RustSimHub/pull/194#pullrequestreview-5750336662"
       ]
     },
     {
-      "at": "2026-11-21T15:35:20.352663+00:00",
+      "at": "2026-11-03T10:16:35.530100+00:00",
       "type": "state",
-      "title": "CALL-05 · 状态更新：Core/Media退出与欠载恢复",
-      "detail": "应用 103 已部署，离线复测短暂查询失败不会立即关音频，真实通话稳定性待验证。",
+      "title": "应用72按本笔授权完成本机签名及实际ARM验签",
+      "detail": "固定7c33324/06f5c57e，沿用既有开发信任，未生成新信任密钥。六载荷及固定八目标维护包本机验签通过；错钥匙、跨签名域、损坏worker、旧schema及维护包跨域/损坏助手六反例拒绝。没有上传、暂存、安装或变更设备。后续main新增范围不在本候选。",
       "task_ids": [
-        "CALL-05"
+        "UPD-09"
       ],
       "evidence": [
-        "docs/PROGRESS.md"
+        "https://github.com/Viper-Boss/RustSimHub/tree/codex/mainline-cohort72-20261103"
       ]
     },
     {
-      "at": "2026-11-21T15:35:20.871385+00:00",
+      "at": "2026-11-03T10:18:57.294760+00:00",
       "type": "state",
-      "title": "NET-03 · 状态更新：网络信息缺值与显示核对",
-      "detail": "已在真机纳入 LTE 信噪比采样并在 Chrome 实际读到数值，保留 SIM 短信容量。其余该项验收保持。",
+      "title": "PR190/194按本笔明确授权合并",
+      "detail": "两笔先行APPROVED并回读后，自动审批曾拒绝190合并。所有者随后明确仅授权190/194且接受云端CI未运行风险；正常API按固定完整HEAD合入7286339f715285b60f377363410bc9327ca909f2和8f9cfeff1a4b5a804b8b138e890f7386caf5a006，回读MERGED。没有改保护规则、强推或合并草稿。194的B68/C24转交仅归属/离线交付，功能验收和Git作者不改写。",
+      "task_ids": [],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/190",
+        "https://github.com/Viper-Boss/RustSimHub/pull/194"
+      ]
+    },
+    {
+      "at": "2026-11-03T11:05:45.018705+00:00",
+      "type": "state",
+      "title": "向网页版Codex分出三包主线辅助任务",
+      "detail": "用户要求利用网页版Codex分担主线。已分WEB2-LAN接收解码后帧龄产品修复、WEB2-RUN既有运行器新增CI入口同步、WEB2-COMBO固定当前组合实际回归，共3包24个包内动作；每包独立PR。主线暂不改包一rtc与包二运行器，继续负责设备、Root、签名交付和最终集成。起点8f9cfef，执行时取最新main；B68/C24/D26及118步不变，不新增成员或169分母。当前只有任务书，未收到本批实现或验收；不能把分派计为完成。",
       "task_ids": [
-        "NET-03"
+        "CALL-05",
+        "STAB-02"
       ],
       "evidence": [
-        "docs/PROGRESS.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/7de1d19b583559ee22da0ba140e18943fec02f83/docs/team/WEB-CODEX-MAINLINE-BATCH2-20261103.md"
       ]
     },
     {
-      "at": "2026-11-21T16:11:00.482040+00:00",
+      "at": "2026-11-03T12:02:59.438154+00:00",
       "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "105 已部署通话键盘，数字、星井和活动通话门禁离线通过，运营商菜单待真机验收。",
+      "title": "主线整合构建完成：探针夹具修正与13份ARM材料",
+      "detail": "两个网页窗口已由用户告知正在运行，不再上传任务书。主线避开其rtc接收帧龄、检查运行器和Root运行态观测模块；本轮修复正式整合构建的健康探针夹具：真实调试程序超过24MiB产品上限，改用独立小进程并新增超限ELF拒绝，生产限制不改。固定6d907b3f/归档57cdcd0e通过1540 Rust、12正式ARM、同源Native39及发布CLI双向50/50；13程序与6载荷22979553字节回读通过。保留11项专项忽略、基线失败及依赖缓存失败。PR198待合并；本机材料未签名、未分配epoch、不可安装，未访问设备。云端检查因付款/消费上限未启动，不计CI通过。整项验收仍81.5%、20/169、加权10.6%；待窗口交付后再整合，人工最后。",
       "task_ids": [
-        "CALL-02"
+        "UPD-03"
       ],
       "evidence": [
-        "docs/PROGRESS.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/32d340f9701cb73d36fbdc443bfcf6ef7c08ff6a/docs/VALIDATION-MAINLINE-PROBE-FIXTURE-20261103.md",
+        "https://github.com/Viper-Boss/RustSimHub/pull/198"
       ]
     },
     {
-      "at": "2026-11-22T01:20:55.743093+00:00",
+      "at": "2026-11-03T12:34:16.158641+00:00",
       "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "复现网页按键等待基带响应时中断音频。离线修复后私有 D-Bus 与真实媒体 IPC 的并发续验、单次按键和失效关断通过。设备已运行另一个 108 版，待核对源码后整合，并仍待运营商菜单与声音连续实测。",
+      "title": "主线代码全面分派：五窗口、50个包内动作",
+      "detail": "用户要求不再把可离线产品开发留在本机；上一批195/196/199及197/200已交付，未合并或实机验收仍分开。现分5个网页窗口：热点配网生产收尾10步、Core恢复并发产品修复10步、可信健康与自动确认12步、候选正式构建/launcher/发行装配10步、六处网页夹具与真实入口回归8步。前四包含产品/装配代码，合计50个包内动作，22–55有效开发小时仅粗估，不新增169分母或五人名册。冻结各包文件独占和共享健康端口，负责人保留最终整合、签名、实际部署和设备验收。核对main后纠正旧69正文：Core重扫和网页组件已有接线，不安排重复实现；按实际刷新入口/流程缺口接续。本轮仅分派，81.5%、20/169、加权10.6%及既有验收/权重不变，PMIC继续搁置。",
       "task_ids": [
-        "CALL-02"
+        "AP-03",
+        "UPD-05",
+        "REL-01",
+        "WEB-07"
+      ],
+      "evidence": [
+        "docs/team/WEB-PRODUCT-DELEGATION-20261103.md",
+        "docs/team/WEB3-AP-20261103.md",
+        "docs/team/WEB3-REC-20261103.md",
+        "docs/team/WEB3-UPD-20261103.md",
+        "docs/team/WEB3-REL-20261103.md",
+        "docs/team/WEB3-WEB-20261103.md"
+      ]
+    },
+    {
+      "at": "2026-11-03T16:35:07.304687+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "第4包已由负责人Viper-Boss本机接手并交付PR205：五种有限profile/真实launcher/发行构建器，固定6c7da840默认13与产品16个ARM构建通过；launcher35、工具18+14、真实UID临时root15、ARM比较7/角色拒绝3及材料检查通过。PR待接纳；云端因付款/消费上限未启动，实际0步骤。自动健康确认待窗口3，真实schema9准入、Root目标接纳和设备验收仍待后续。本轮未签名安装或访问设备，其他窗口分工不动，81.5%、20/169、加权10.6%及169项原状态/依赖/权重不变。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/205",
+        "docs/team/WEB3-REL-20261103.md"
+      ]
+    },
+    {
+      "at": "2026-11-03T16:52:32.217348+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "用户要求把目前已识别的包外剩余开发全部交网页，已列窗口6有限产品安装/维护12步、7真实模式/数据准入与复用迁移12步、8跨包生产接线14步，共38个包内动作。6/7可并行写独立模块，8待旧3后唯一接共享入口；旧五窗和成员范围不变。任务书已可领取，尚未自动派发或实现，不把已存在邮件迁移重写。PR205离线代码已交，生产签名、真实设备和最终验收仍主线；81.5%、20/169、加权10.6%及169项原状态/依赖/权重保持，PMIC搁置。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/team/WEB4-DEVELOPMENT-DELEGATION-20261104.md"
+      ]
+    },
+    {
+      "at": "2026-11-03T17:29:54.157804+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "用户指定窗口8由负责人执行，6/7由其他窗口继续。已核对并正常合并202/203/204/205/207及负责人阶段一208；新增有限来源图检查，复现并修复NKN退出/重登录按钮。固定AP/恢复组合531 Rust通过/5原忽略；最终31 Node、Edge41重测/严格检查、输入12和Windows Chrome三宽主页/11配网场景通过，重复组不累加。贡献按实际main a2044edf刷新，原Git作者不变；云端CI因付款/消费限制未启动，不称通过。206仅健康第一阶段，安装/数据/最终确认尚待交付，窗口8十四步未全部完成。未签名安装/访问设备，81.5%、20/169、加权10.6%和原状态/权重/依赖保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/208",
+        "https://github.com/Viper-Boss/RustSimHub/blob/a2044edfef6aeeced3d2c2eb8743791b34e4ccdc/docs/deliveries/web4-production-integration-20261104.md"
+      ]
+    },
+    {
+      "at": "2026-11-04T05:17:23.124946+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "按用户要求窗口8剩余离线生产开发交网页续接，本机暂停同范围改动。实时回读健康206/211、安装209/213、兼容210/212六笔均open非草稿、未合并；作者本地结果不等于本机重跑或正式验收。208阶段一已合成果复用，新版任务书固定完整HEAD、206冲突、连续DataFence/有限Root写集、schema6健康与product/recovery合同差异、正式入口/发行及隔离端到端18个执行细项，分三阶段提交。网页不操作设备、真实密钥或自行合main；本机保留最终审核/签名/部署。此次只更新交接与来源，不改原169动作、状态/权重/五人Git贡献或验收；81.5%、20/169、加权10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/team/WEB4-INTEGRATE-RESUME-20261104.md"
+      ]
+    },
+    {
+      "at": "2026-11-04T05:44:42.677058+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "按用户授权正常合并健康206/211、安装209/213、兼容210/212，206通过214保留两边交接记录解除冲突；未改写成员分支/作者，未管理员绕过或改保护规则。最终受测5f1d65bc仅新增一行独立测试锁依赖，版本/来源/校验值不变。串行默认497/全特性749及严格检查、安装同源库和四种数据模式检查通过；初始锁清单拒绝、两处并行文件锁偶发失败及准备环境失败原样保留，不称并行全绿。云端仍因计费未启动；未新ARM/PID1/设备、签名或安装。窗口8继续网页生产接线，实际代码贡献按新main刷新，81.5%、20/169及加权10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/web4-delivery-merges-20261104.md",
+        "https://github.com/Viper-Boss/RustSimHub/pull/206",
+        "https://github.com/Viper-Boss/RustSimHub/pull/209",
+        "https://github.com/Viper-Boss/RustSimHub/pull/210",
+        "https://github.com/Viper-Boss/RustSimHub/pull/211",
+        "https://github.com/Viper-Boss/RustSimHub/pull/212",
+        "https://github.com/Viper-Boss/RustSimHub/pull/213",
+        "https://github.com/Viper-Boss/RustSimHub/pull/214"
+      ]
+    },
+    {
+      "at": "2026-11-11T00:44:24.130657+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "任务8正式入口、连续守卫及已支持组合离线闭环已由PR215固定报告交付并按指示批准，尚未合入main；ARM/QEMU不等于棒子实测。通用刷机包221及安装记录218仍是本人PR，平台不允许自批。原验收81.5%，还差18.5点；完整台账20/169、尚有149个收尾动作，不是149项待写代码。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/OVERALL-REMAINING-20261111.md",
+        "https://github.com/Viper-Boss/RustSimHub/pull/215"
+      ]
+    },
+    {
+      "at": "2026-11-11T00:57:36.661106+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "按用户明确授权，218已正常合并，221经222保留两份文档冲突双方记录完整入main并被GitHub记merged；同账号不能自批不等于不能正常合并。未独立重跑/部署。新增四份网页指令共32包内步骤：控制台、通用首启热点、产品组合/WASM、发行审计；尚未宣称开跑或完成。215/216等仍仅批准。原81.5%、20/169、10.6%不变。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/222",
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/team/WEB5-DELEGATION-20261111.md"
+      ]
+    },
+    {
+      "at": "2026-11-11T15:54:17.283223+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "主线整合完成：215/216已正常合并；195/196/199随215纳入，200旧历史早在main并按已吸收关闭。固定源6f4e14a7与最终main完整树一致；本轮Linux统计79项、workspace全特性1672项通过，严格检查/默认生产检查/系统与发行工具专项通过。前序失败保留：Go PATH、网络绑定权限及测试临时根目录权限；仅后者修正3行测试夹具，经PR225正常合入，未改生产限制。没有新ARM/QEMU/完整Native或浏览器链，不沿用作者旧源结果当本轮通过。四个WEB5窗口继续原分工，本机未改其产品文件。未签名/分配epoch/部署/访问设备；81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/lead-mainline-integration-20261111.md"
+      ]
+    },
+    {
+      "at": "2026-11-12T06:40:40.701023+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "四窗口代码4/4已接纳：223控制台、224首次热点、226发行审计正常合并，227矩阵经228整合并自动标已合并，原作者/父链保留。最终main2ec294b9与受测85aa0395完整树一致；本轮storage/update库243通过、19专项ignored，严格检查、5个Node入口及首启/矩阵/发行工具短回归通过。前序Node日期失败按原交付TZ=UTC要求复验通过，未改生产代码。未重跑新完整workspace、ARM/浏览器/WASM、完整镜像或设备；作者固定源证据不移算为新组合。未签名/部署/设备访问；原验收81.5%、20/169、加权10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/web5-mainline-merge-20261112.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T07:15:33.585873+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "Claude新增六个转发渠道、AirSIM协议/配对/短信/通话已核对；负责人补齐Core授权→Edge7593→媒体PCM及8k/16k转换。固定1935ed29同源1736 Rust通过/33专项忽略、12 ARM程序、音频54 QEMU、严格检查和7组网页入口通过。候选78验签/6拒绝、12恢复夹具、真实备份/回读/准入/单次启动/健康确认通过，应用78已确认，130条短信保持；普通流量断开、转发PID0。PR239按本笔明确授权正常合并，231/238随之接纳；云端计费导致零步骤未运行。真实iPhone配对/听音尚待验收，进度81.5%、20/169、加权10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-integration-20261113.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T11:24:21.931126+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "用户确认手机已配对，未显示的是网页。负责人修复配对后列表不自动读取：有界只读刷新、超时/坏响应保留、离开/退出与迟到结果隔离；不重新配对或修改手机。PR240固定6166822经本笔明确CI例外授权正常合并，云端计费零步骤。11专项通过、旧源10负对照失败、三宽真实页面通过；同源1736 Rust/33专项忽略、12 ARM、54音频QEMU、严格检查和8网页入口通过。按本轮单独授权签名并安装79，原配对ID/密钥/基线保留，服务/路由/资源/短信健康确认通过。网页实机显示和通话声音仍待验收；81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pairing79-install-20261113.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T12:07:31.408955+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "用户已确认79网页自动出现配对记录；AirSIM真实10010接通后无声，已挂断。只读观测见ACTIVE及手机PCM连接，但ALSA未打开，根因尚未确定。PR241固定96b552d只补固定阶段/耗时诊断，不记密钥或音频，不放宽权限/租约/时限。1736 Rust、12 ARM、54原生音频QEMU、严格检查和8网页入口通过，33专项ignored；云端因计费零步骤。80诊断载荷已在本机制备为未签名且不可安装，未上传或更换当前79。整体验收81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-diagnostics-followup-20261113.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T13:11:41.477955+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "用户已确认79网页自动显示配对；手机通话无声仍未验收。PR241固定96b552d经本笔明确CI例外授权正常合并45950fa，云端计费零步骤。1736 Rust/33专项ignored、12 ARM、54音频QEMU、严格检查及8网页入口通过。80仅加固定失败阶段/耗时诊断，已按本轮授权签名、验签6拒绝、新备份/回读/受限准入/唯一启动/健康确认安装。130短信、原手机配对/密钥/基线保留，路由7/7，Root助手/正式更新器/信任未变，恢复timer停止。带诊断手机通话观测已就绪，根因仍未确认；81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-diagnostic80-install-20261113.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T15:41:32.014242+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "80实测：第一通有声但断续、挂断正常；第二通用户手动拨出，截图连接重置，不是自动重拨证据。两通已结束，三个服务无重启。已复现并修复接通等上行半帧及过期半帧连带关闭下行两处缺陷，原60ms帧龄/40ms写预算/鉴权/租约不变；补有界接入拒绝和关闭方向日志，控制重置根因尚未确定。PR242固定bb4fb0b通过1738 Rust/33忽略、12 ARM、54音频QEMU、严格检查和8网页入口；旧生产源同3项行为测试全部运行失败。81六载荷已在本机核对，未签名/上传/安装，当前仍为80。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-framing-followup-20261113.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T16:03:11.976900+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "PR242半帧修复已正常合并8fbe8f5；固定bb4fb0b/归档15cb6bd6通过1738 Rust/33专项忽略、12 ARM、54音频QEMU、严格检查/8网页入口及3旧源行为失败对照。81已签名、真实ARM验签/6拒绝、新备份/回读/受限准入/唯一启动/健康确认并独立复核；原配对、130短信、Root助手/正式更新器/信任保持，80回退保留，流量断开/转发PID0。用户本次听音正常连续，开头不足1秒不完整；已挂断。日志仍见内部短换链和一次媒体退出，首次接音、双向与长稳继续收尾，不能称零重连或全部验收通过。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-framing81-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T17:01:30.528342+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "PR243已正常合并6cd0d37；下行整帧零字节发送超时改为丢帧并保持PCM，半帧超时仍关闭，40ms/60ms及授权保护不变。固定fab91e1通过1743 Rust/33专项忽略、12 ARM、54音频QEMU、严格检查/8网页入口、旧源同例实际失败及14项20轮280项通过。82已签名/实际ARM验签6拒绝、新备份回读/SQLite、有限准入/唯一启动/健康确认，保留81回退及原手机配对/短信/Root助手和信任，流量断开/转发PID0。首句完整性、内部换链/约30秒Denied及双向长稳仍需实测；不把NasSimHub历史现象等同根因。81.5%、20/169、加权10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-downlink82-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T17:07:49.818183+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "82用户本次确认“基本正常”“已挂断，开头完整”，新通话已结束，服务无重启；仅记录本次下行首句通过。日志仍有两个约30秒的内部PCM段，其中一次在租约尚余约29秒时被auth_busy拒绝并重连；无本轮下行TimedOut或丢帧记录，不能据主观正常宣称零重连长稳。10010提示不能验证对方收到讲话，真实双向另做两部手机验收。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-downlink82-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-13T17:29:29.157318+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "82追加两部手机实际双向未通过：用户上行一直无声、下行起初有声随后中断，新通话已结束、服务无重启。日志约11.4秒心跳700ms超时后重连，上行收到帧偏少；不能沿用10010首句完整当双向成功。新分支修正上行合并帧丢失、活跃PCM重复扫描与短授权锁争用，并加入匿名电平诊断；尚未部署，设备保持82。81.5%、20/169、10.6%不变。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-downlink82-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-14T11:14:22.362076+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "PR244正常合并42558c3；83修复上行合法合并帧丢失、活跃PCM重复历史扫描及短Auth锁争用，保留原两帧/60ms、真实选中通话和当前授权、原RPC期限；匿名电平仅输出数字。固定4d6c8cb通过1749 Rust/33专项忽略、12 ARM、54音频QEMU、strict/8网页、3旧源实际行为失败、25项20轮500项通过。83已签名/实际ARM验签6拒绝、新82备份回读/SQLite/受限准入/唯一启动/健康确认及独立复核；保留82回退、130短信、原配对和Root/信任。82真实双向失败证据保留，83双向/长稳等待本次真实复验，不冒称上行已修好。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-uplink83-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-14T14:24:56.896797+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "PR245正常合并a3d1a74；83实测手机输入1285帧只送646帧、619/1258时隙补静音，造成上行卡顿。84将手机输入单独设120ms/6帧有界FIFO，原60ms分片完成、下行/声卡帧龄和全部授权时限保持，增加匿名批次/丢帧计数。固定0d3dd86通过1751 Rust/33专项忽略、12 ARM、54音频、strict/8网页、旧83真实行为失败和27项20轮540验证。84已签名/ARM验签6拒绝、新83备份回读/SQLite/准入/唯一启动/健康确认/独立复核；保留83回退、130短信、原配对/Root/信任。84真实双向连续仍待验收；保留83上行有声卡顿的失败证据，不以电平/测试数当成功。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-phone-jitter84-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-14T15:00:21.288393+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "84两手机实测：用户确认下行正常，上行基本不卡但仍偶发轻微卡顿。37.970秒PCM段输入1885帧/送1790、丢89，Native补静音65/1849（约3.5%，83为约49.2%），通话已结束、服务重启0；改善不当作连续性完全通过。PR246正常合并a826a97，修复已复现的分片60ms与整帧120ms不一致，共用首字节120ms/6帧边界，增加三类丢帧计数，原下行/声卡60ms及权限保持；1753 Rust/12 ARM/54音频、strict/8网页及旧84同测试真实失败通过。它尚未签名安装，当前设备保持84。89帧具体成因仍待分项实测，81.5%、20/169、10.6%不变。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-phone-jitter84-install-20261114.md",
+        "https://github.com/Viper-Boss/RustSimHub/pull/246"
+      ]
+    },
+    {
+      "at": "2026-11-15T01:39:38.093297+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "85已装机：PR246正常合并a826a97，固定ea8ab36/归档e8848737。修复手机分片60ms与整帧120ms不一致，共用原首字节120ms/6帧输入边界，新增分片过期/溢出/排队过期计数；下行/声卡60ms及权限不变。1753 Rust/33原忽略、12 ARM/54音频/strict/8网页和旧84实际行为反例通过。85同源签名/ARM验签6拒绝、新84备份回读与SQLite、受限准入/唯一启动/健康确认及独立复核通过；原短信/手机配对/Root信任和84回退保留。85复验仍有轻微上行卡顿；已转合成纯音自动定位，暂不再要求用户拨号。81.5%、20/169、10.6%不按修Bug虚增。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-fragment85-install-20261114.md"
+      ]
+    },
+    {
+      "at": "2026-11-15T06:02:35.483768+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "PR247正常合并052b2e1，固定3b3c051/归档448a13b2。纯音复现85跳过式定时器在批量输入与调度停顿下的缺口；86以经过时间累计有限信用、10ms最小间距和30ms首次补充相位恢复节奏，手机输入明确改为200ms/10帧、60ms起步缓冲，原首字节/Native60ms/写40ms及权限保持。61组棒子/57组本机合成测试保留全部旧失败；最新55秒三条件各2750帧连续且样本差值0，85压力对照110/2720静音。1755 Rust/33原忽略、12 ARM/54音频/strict/8网页通过；云端计费零步骤。86验签6拒绝、新85备份回读、受限准入/唯一启动/健康确认/独立复核通过，原短信/配对/Root信任与85回退保留。真实手机连续性仍待复验；合成假声卡不等于iPhone/ALSA/RF验收。81.5%、20/169与10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-clock86-install-20261115.md"
+      ]
+    },
+    {
+      "at": "2026-11-15T06:14:22.813888+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "86两手机复验：用户确认小卡消失、下行持续正常，但上行有声→静音→恢复反复循环，连续性未通过。本通已结束，64.216秒单一PCM段、服务重启0；软件补静音13/3163、Native丢0，手机输入队列丢35（溢出34/整帧过期1），没有中途换链证据。累计峰值不能解释循环静音；继续补两秒匿名输入/输出及实际ALSA写入电平窗口，不存真实音频，不把纯音成功当真人通过。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-clock86-install-20261115.md"
+      ]
+    },
+    {
+      "at": "2026-11-15T06:49:28.740904+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "86实测小卡消失但上行有声/静音/恢复循环，下行正常；64秒单一PCM段、服务无重启，13帧软件补静音不足以解释用户反馈。PR248正常合并8b54b41，固定18cc185/归档bc51b0e9。87只新增两秒匿名输入、静音处理后与ALSA实际成功写入电平摘要，不保存样本；200ms输入/60ms原生帧龄/节奏/写40ms/鉴权租约均不变。1760 Rust/33原忽略、12 ARM、54音频、5窗口/21PCM、全仓严格/8网页和新Native库严格通过；Native bin两处旧分帧风格警告已在86同命令复现，云端CI计费零步骤。87签名验签6拒绝、新86备份回读/受限准入/唯一启动/健康确认及独立复核通过；原短信/配对/Root信任与86回退保留。当前为诊断，循环静音根因与真实连续性尚未闭环，81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-signal87-install-20261115.md"
+      ]
+    },
+    {
+      "at": "2026-11-15T06:58:31.642726+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "87本次按安排通话，用户报告“目前正常了”，已挂断；一个已建立PCM段96.818秒，服务重启0。47组手机输入/处理后数值完全一致，ALSA对应47组，无整窗口全零；低输入窗口在声卡侧一致，可能是正常停顿，不能据此证明86循环静音根因。Native补静音9/4794、丢2、欠载1；输入队列丢23。87只新增观测，没有改声音策略，保留86失败，继续多通/长稳、耳机/扬声器和双端同时说话对照。81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-signal87-install-20261115.md"
+      ]
+    },
+    {
+      "at": "2026-11-15T11:00:16.416923+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "PR249正常合并6dd0c3c；固定e854353仅将Native分帧两处固定2字节迭代改为as_chunks，不改协议/字节序/队列/权限或蓝牙文件。54项音频ARM/QEMU、AArch64发布构建/元数据及Native全target严格Clippy通过，两处旧警告已清理，未加allow；云端CI计费零步骤。本笔只做Native定向回归，未冒称全仓1760/12应用ARM重新验证。设备只读仍确认87、无candidate/attempted、通话空闲且三个服务重启0；未签名/分配新epoch/安装。87本次约97秒用户报告正常与47组电平证据保留，86循环静音根因和长稳仍未闭环。另一窗口可信AirSIM蓝牙文件按原分工保留；81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/native-framer-clippy-20261115.md"
+      ]
+    },
+    {
+      "at": "2026-11-15T14:21:04.952881+00:00",
+      "type": "state",
+      "title": "STAT-04 · 下一关卡：人数查询与缓存",
+      "detail": "PR251 固定 ed4c8d7：NKN/活跃安装统计的汇总查询已接原Auth/Core/Root/SDK和网页；独立statistics查询引用，三固定窗口、失败非0、无被动请求。449相关Rust/全仓严格检查、Core/Edge和SDK/Root ARM构建、固定Go1.27.3并发测试、Chrome三宽与缺模块负对照通过。CI计费零步骤；PR未合并、未签名、未部署。参与同意、真实签名订阅/确认与长期开启政策仍缺，不算已参加统计；保持81.5%、20/169、10.6%。",
+      "task_ids": [
+        "STAT-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/251"
+      ]
+    },
+    {
+      "at": "2026-11-15T14:26:52.109176+00:00",
+      "type": "state",
+      "title": "STAT-04 · 下一关卡：近期活跃安装估计查询与缓存",
+      "detail": "PR251 已正常合并5de6a1d（固定ed4c8d7，主线产品树一致），受限NKN汇总查询已接原Auth/Core/Root/SDK和网页。449相关Rust/全仓严格检查、Core/Edge与SDK/Root ARM构建、Go1.27.3并发测试、Chrome三宽与缺模块负对照通过；CI计费零步骤。未签名/部署/链上提交。独立参与同意、实际签名订阅/确认与长期授权政策仍待接线；另一窗口AirSIM蓝牙保持原样，81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "STAT-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/251"
+      ]
+    },
+    {
+      "at": "2026-11-15T15:05:53.597837+00:00",
+      "type": "state",
+      "title": "STAT-05 · 下一关卡：独立隐私开关与公开字段说明",
+      "detail": "PR252 已正常合并6f80fda（固定03c27e4）：独立参与许可、关闭代次、64条精确回执与原最近本地Owner/Core/数据库UUID绑定已接线；网页保存前CAS/回读，Unknown只查原ID，重启可恢复核对。461相关Rust、全仓严格检查、Core/Edge ARM64、实际Chrome三宽与缺模块负对照通过。CI计费零步骤；未写设备、未改蓝牙/AirSIM/音频，无签名或上报。真正交易准备/签名、提交/确认、在途关闭及长期权限仍缺；81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "STAT-05"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/252"
+      ]
+    },
+    {
+      "at": "2026-11-15T15:11:51.331870+00:00",
+      "type": "state",
+      "title": "STAT-05 · 下一关卡：独立隐私开关与公开字段说明",
+      "detail": "PR252/253正常合并至2ae840f：独立参与授权、持久关闭代次/精确回执与原本地Owner/realm/CAS已接；核对旧ON/OFF回执保留最新授权，不重做旧请求。461相关Rust、严格检查、Core/Edge ARM64、真实Chrome三宽通过；追加UI两向回归与旧源失败对照通过，未冒称重跑全部Rust。CI计费零步骤。未写设备、未改蓝牙/AirSIM/音频，不生成统计身份或上报。实际签名/交易准备、提交/确认、在途关闭与长期权限仍缺，81.5%、20/169、10.6%保持。",
+      "task_ids": [
+        "STAT-05"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/252",
+        "https://github.com/Viper-Boss/RustSimHub/pull/253"
+      ]
+    },
+    {
+      "at": "2026-11-15T15:44:17.655767+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "两个离线Codex执行包已由PR254正常合并：A生产代码/业务接线，B离线集成/未签名打包/故障与发行材料。149个未验收动作精确映射A93、B29、原蓝牙窗口27；不是149个未开发功能。互斥文件与冻结接口已定义，设备/公网/生产签名仍由负责人验收，未假定学妹账号、不改作者或权限。仅文档，完成比例不变。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/main/docs/team/OFFLINE-A-PRODUCTION-20261115.md",
+        "https://github.com/Viper-Boss/RustSimHub/blob/main/docs/team/OFFLINE-B-INTEGRATION-20261115.md",
+        "https://github.com/Viper-Boss/RustSimHub/pull/254"
+      ]
+    },
+    {
+      "at": "2026-11-15T18:30:42.720570+00:00",
+      "type": "state",
+      "title": "REL-01 · 下一关卡：冻结支持矩阵与发行候选",
+      "detail": "热点暂缓、USB电脑工具优先已由PR260同步A/B任务书与开发约定，原热点缺口不删不计完成。主线已独立复验/合并255～258：Pending串行、NKN年龄、转发ready取消/预算、固定SDK离线向量。90统计/65NKN/127转发（SMTP129）/严格检查/四网页与旧代码反例通过；15向量/30篡改/4错误编码通过。真实统计上报/长期权限、ARM/完整发行/设备仍待，蓝牙草稿不动。",
+      "task_ids": [
+        "REL-01"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/260",
+        "https://github.com/Viper-Boss/RustSimHub/pull/255",
+        "https://github.com/Viper-Boss/RustSimHub/pull/256",
+        "https://github.com/Viper-Boss/RustSimHub/pull/257",
+        "https://github.com/Viper-Boss/RustSimHub/pull/258",
+        "https://github.com/Viper-Boss/RustSimHub/pull/261",
+        "https://github.com/Viper-Boss/RustSimHub/blob/6e1cd19bc9dd05fd150157c422590c1a801cc0b0/docs/deliveries/LEAD-USB-FIRST-OFFLINE-INTEGRATION-20261116.md"
+      ]
+    },
+    {
+      "at": "2026-11-16T10:25:25.156389+00:00",
+      "type": "state",
+      "title": "STAT-03 · 下一关卡：链上订阅与确认实现",
+      "detail": "263～266正常合并，267经负责人269三方集成保留作者且产品无改；原267已实际MERGED。网络原ID持久回执、固定用途签名、有限Root/SDK/Core观察候选完成主线复验：Core lib122/bin237、统计92、Edge71，SDK双模式各55顶层race/vet与真实Chrome/IDB三宽通过。SDK/Root Go ARM已构建；Core ARM缺目标标准库失败。完整transport草稿268、链确认/长期权限尚缺，生产上报仍关闭；未部署，热点暂缓/USB优先。",
+      "task_ids": [
+        "STAT-03"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/263",
+        "https://github.com/Viper-Boss/RustSimHub/pull/264",
+        "https://github.com/Viper-Boss/RustSimHub/pull/265",
+        "https://github.com/Viper-Boss/RustSimHub/pull/266",
+        "https://github.com/Viper-Boss/RustSimHub/pull/267",
+        "https://github.com/Viper-Boss/RustSimHub/pull/269",
+        "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md"
+      ]
+    },
+    {
+      "at": "2026-11-17T16:48:08.271581+00:00",
+      "type": "state",
+      "title": "热点首次配网暂缓",
+      "detail": "2026-11-18 用户再次确认暂缓热点首次配网开发和手机实机验收，恢复时间另定。USB 电脑工具配网及共享 Wi-Fi 事务继续推进。原动作、已完成记录、未验收项与计分保留。",
+      "task_ids": [
+        "AP-07",
+        "AP-08"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/260"
+      ]
+    },
+    {
+      "at": "2026-11-17T16:55:50.300888+00:00",
+      "type": "state",
+      "title": "STAB-02 · 应用 89 实机资源短测",
+      "detail": "只读采样 64 秒共 5 次，Core、Edge、媒体无自动重启，HTTPS 资源返回 200，最高传感器温度 45–46 ℃。根分区可用 30.0 MiB，/run 可用 3.9 MiB；旧应用槽和维护材料分别占约 1.0 GiB、1.16 GiB。BlueZ 在应用 89 启动后曾三次异常退出并恢复，观察窗口内计数未增加。长期稳定性待验证。",
+      "task_ids": [
+        "STAB-02"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-17T16:58:07.419568+00:00",
+      "type": "state",
+      "title": "STAB-02 · BlueZ 段错误再次复现",
+      "detail": "按北京时间 00:56:26 的日志回读，BlueZ 新增一次段错误，应用 89 启动以来已确认四次。AirSIM 蓝牙代理同步退出，随后恢复广播。Core、Edge、媒体仍无自动重启。",
+      "task_ids": [
+        "STAB-02"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-17T18:40:30.868830+00:00",
+      "type": "state",
+      "title": "STAB-02 · 审核并归档旧安装包与临时测试材料",
+      "detail": "应用 89 运行期间，校验归档后清理 10 份已另存的旧签名安装包副本和 9 份已结束的纯音测试临时材料。根分区普通可用空间从 30.0 增至 249.8 MiB，/run 从 3.9 增至 28.5 MiB。安装槽、业务数据分区、现行应用和服务均保持，长期稳定性待实测。",
+      "task_ids": [
+        "STAB-02"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-18T10:55:37.104905+00:00",
+      "type": "state",
+      "title": "FWD-05 · 应用 91 短信转发控制台上线",
+      "detail": "设备通过签名更新确认应用 91，HTTPS 静态资源与候选一致。转发有独立入口，桌面和手机布局已验证。隔离环境使用合成短信完成本地 HTTPS 投递，转发及相关测试 125 项、Core 转发 IPC 测试 12 项通过。实机复核转发处于关闭状态，工作进程数为零，真实接收端递送仍待验证。",
+      "task_ids": [
+        "FWD-05"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-18T11:59:57.226042+00:00",
+      "type": "state",
+      "title": "FWD-05 · 短信转发按原版流程重做并上线",
+      "detail": "应用 92 签名部署确认。默认转发记录，发送通道与规则单独保存。通道可在总开关关闭时单独发送合成测试。日志从最新记录开始分页，并支持状态筛选。Firefox 桌面及两种手机宽度的合成流程验证通过。设备保持转发关闭，真实接收端投递仍待验证。",
+      "task_ids": [
+        "FWD-05"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-18T12:34:51.891045+00:00",
+      "type": "state",
+      "title": "FWD-05 · 应用 94 补齐记录管理与硬件读数",
+      "detail": "转发记录支持清空、筛选后清空与单条删除，保留待处理及防重回执。通道和规则可复制。通信中心自动读取全部短信，通话记录可全选删除已结束条目。温度图可查看读数和采样，网页系统日志可删除、清空、设置容量。应用 94 签名安装与运行确认通过。",
+      "task_ids": [
+        "FWD-05"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-18T14:12:00.349564+00:00",
+      "type": "state",
+      "title": "SMS-02 · 修复快速切换导致通信中心列表空白",
+      "detail": "收件箱和验证码共用在途读取，切换到其他列表时只执行最新排队请求。对设备暂忙和临时连接失败做有限只读重试，明确拒绝仍清空。Firefox 延迟读取时连续切换 12 次，最终完整显示 72 条合成短信。应用 95 签名安装并确认。",
+      "task_ids": [
+        "SMS-02"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-18T14:30:20.697643+00:00",
+      "type": "state",
+      "title": "WEB-06 · 恢复蓝牙模式页状态读取与选择",
+      "detail": "进入蓝牙页自动读取模式，有效所有者会话可读取，暂忙有限重试。切换仍需近期所有者认证并显式确认。桌面、手机模拟流程通过，应用 96 签名安装确认，实机保留现有 AirSIM 模式。N1 配对另行实测。",
+      "task_ids": [
+        "WEB-06"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T09:28:23.167078+00:00",
+      "type": "state",
+      "title": "看板左侧新增 NKN 活跃安装估计",
+      "detail": "三个时间窗口从 NKN 官方主网读取 RustSimHub 主题订阅数，显示查询时间，可手动刷新。订阅数用于估计近期活跃安装。",
+      "task_ids": [
+        "STAT-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-product-delegation-20261103/docs/progress"
+      ]
+    },
+    {
+      "at": "2026-11-21T09:57:48.044806+00:00",
+      "type": "state",
+      "title": "应用 97 · 棒子控制台 NKN 统计",
+      "detail": "应用 97 已实机确认。控制台左侧通过 Wi-Fi 优先查询国内节点，两个国内入口本轮未返回有效响应，官方主网兜底读到三个窗口均为 0。Chrome 核对了实际卡片和来源，原数据、配对及应用 96 回退保留。统计上报和端到端语音另行验收。",
+      "task_ids": [
+        "STAT-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/codex/stick-nkn-stats-20261121/docs/deliveries/nkn-sidebar-app97-20261121.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T11:12:10.391034+00:00",
+      "type": "state",
+      "title": "NKN 手动签到 · 候选验证",
+      "detail": "手动签到与待确认交易核对已通过本地候选验证。设备安装和首次真实签到仍待验收。",
+      "task_ids": [
+        "STAT-03"
       ],
       "evidence": []
     },
     {
-      "at": "2026-11-22T01:35:20.541576+00:00",
+      "at": "2026-11-21T11:38:27.815535+00:00",
       "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "已将通话续验修复整合到 109 源码，354 项 Rust、七组网页回归及五个 ARM 程序构建通过。设备当前确认 109，整合候选待签名安装，再验证电话按键与音频连续性。",
+      "title": "WEB-06 · 国际数据漫游开关和设备在线状态",
+      "detail": "应用 99 已签名安装并确认。SIM 页显示默认关闭的国际数据漫游开关，自动同步设备状态。开启仍需两次确认，状态栏可从临时繁忙恢复并在手机显示。桌面和手机模拟流程通过。实机回读新版资源、原短信和通话记录，并保留应用 97 的 NKN 统计。设备没有普通蜂窝数据配置，本轮未实际启用漫游或测试蜂窝流量。",
       "task_ids": [
-        "CALL-02"
+        "WEB-06"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T12:00:49.454697+00:00",
+      "type": "state",
+      "title": "应用 100 · 24 小时登录与短信接收、NKN 统计检查",
+      "detail": "应用 100 已签名安装并确认。普通会话为 24 小时，敏感操作近期验证保持。通过 Core IPC 签名登录和续期、网页模拟时钟与 ARM64 构建，实机回读资源和业务数据。通过 Wi-Fi 的 NKN 查询返回 24 小时、30 天、90 天的计数均为 0，设备尚无统计上报。短信历史全为已清空回收站的去重记录。经授权发出一条运营商查询短信，基带标记已发送，观测期间无运营商回执，收件原因仍待定位。",
+      "task_ids": [
+        "WEB-06",
+        "STAT-04",
+        "SMS-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T12:06:57.968296+00:00",
+      "type": "state",
+      "title": "SMS-04 · 实机定位 SIM 短信存储满",
+      "detail": "应用 100 上经只读测量确认 SIM 的 50 个短信槽位全部占用，越界负对照按预期被拒绝。将当前线路与本机永久清空记录逐条比较，34 条旧 SIM 收件的对象和内容摘要均一致。网页回收站清空后，SIM 原件仍需独立清理。等待所有者批准清理，之后验证可用容量和真实接收。",
+      "task_ids": [
+        "SMS-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T12:15:20.546306+00:00",
+      "type": "state",
+      "title": "SMS-04 · 增加 SIM 短信容量和满卡提示",
+      "detail": "开发版新增只读 SIM 容量采样，公开给已授权网页的字段只有已用和总槽位。通信中心桌面和手机显示满卡及余量偏低提醒，SIM 页面显示容量，换卡、陈旧或未知读数不会被当成当前容量。网络代理 31 项测试、严格 Clippy、桌面和手机 Firefox 回归、ARM64 构建及真机隔离采样通过，实机读数 50/50。生产设备运行应用 100，候选尚未安装，真实收件待释放 SIM 空间后验证。",
+      "task_ids": [
+        "SMS-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/076c0727d6e60bb5c47e821cfe339602aa154077",
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T12:21:44.375640+00:00",
+      "type": "state",
+      "title": "应用 101 · SIM 短信容量和满卡提醒装机",
+      "detail": "应用 101 签名安装并确认保留应用 100 回退。只读容量定时器已启用，实际采样及 Core 网络诊断为 50/50。桌面和手机的满卡提示及余量恢复已在浏览器测试，新网页资源实机回读，原短信、通话、所有者授权和计量账本复核通过。SIM 原件清理待所有者批准，暂未复验新短信。",
+      "task_ids": [
+        "SMS-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/076c0727d6e60bb5c47e821cfe339602aa154077",
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T12:30:05.335649+00:00",
+      "type": "state",
+      "title": "应用 102 · 保留当前标签页的登录会话",
+      "detail": "应用 102 已签名安装并确认。浏览器刷新后经 Core 核对恢复原会话，保持原有效期及近期所有者验证。Firefox 复现应用 101 刷新掉登录，修复版验证刷新、临时繁忙、过期、撤权与退出。Core 认证 IPC 12 项与 ARM64 构建通过，实机回读网页与原业务数据。SIM 采样定时服务继续工作，原件清理待批准。",
+      "task_ids": [
+        "WEB-06"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/fc75f0bf20f0d3bf618d24675133ef11719d70c7",
+        "https://github.com/Viper-Boss/RustSimHub-progress/blob/main/remaining.md"
+      ]
+    },
+    {
+      "at": "2026-11-21T12:35:35.930136+00:00",
+      "type": "state",
+      "title": "SMS-04 · 清理已删除的 SIM 原件并验证真实收件",
+      "detail": "应用 102 上按所有者授权清理回收站已彻底清空、且同一线路与内容摘要匹配的旧 SIM 原件。基带回读确认移除，重新采样确认释放槽位。发送一次只读运营商查询，核对新回信的基带对象与网页收件箱可见记录一致，随后再次采样确认仍有足够余量。本次覆盖满卡后的真实恢复，未覆盖 ModemManager 重连或信号丢失，验收权重保持。",
+      "task_ids": [
+        "SMS-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/076c0727d6e60bb5c47e821cfe339602aa154077"
+      ]
+    },
+    {
+      "at": "2026-11-21T16:32:38.073667+00:00",
+      "type": "state",
+      "title": "STAT-04 · 定位实机统计，修复刷新和窄屏显示",
+      "detail": "应用 105 上，实际后台通过官方主网返回三个窗口均为 0。浏览器初次打开尚无结果，手动查询显示三个 0，刷新页面会清空显示。对照 Nknguard，链上订阅需提交并确认；当前固件仅装配只读查询。界面修复在同一标签页恢复十分钟内的成功结果，补齐窄屏和手机入口，失败及限流保留原结果和时间。Node 与 Firefox 三宽测试通过，实际应用 105 网页资源适配检查通过。修复源码已单独保留，尚未合入应用 105 源码或部署；链上签到仍待集成。",
+      "task_ids": [
+        "STAT-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/4559302c3ab87c50bb1105d61ed569789bd8a8ca",
+        "https://github.com/Viper-Boss/RustSimHub/pull/269"
+      ]
+    },
+    {
+      "at": "2026-11-21T16:43:09.207892+00:00",
+      "type": "state",
+      "title": "STAT-04 · 主 DNS 故障时恢复 NKN 只读统计",
+      "detail": "读取最多三个不同的已配置 IPv4 DNS，候选并行解析，查询仍走 Wi-Fi。75 项 Edge 测试、严格 Clippy 和锁定 ARM64 构建通过。ARM 棒子隔离对照中阻断国内节点与首选 DNS，应用 105 原版返回 503，修复版经备用 DNS 和官方 HTTPS 返回三项有效统计。正式服务、选中应用与设备 DNS 保持原状态，临时服务及材料清理完毕。修复未正式安装，签到待生产集成。",
+      "task_ids": [
+        "STAT-04"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/67bcb599ccc4087bc6c438f87d22215559c2c88c"
+      ]
+    },
+    {
+      "at": "2026-11-21T17:10:49.352483+00:00",
+      "type": "state",
+      "title": "应用 106 · 统计显示、DNS 与页面恢复装机",
+      "detail": "从共享目录核对应用 105 原始来源，合入统计界面、备用 DNS 与页面恢复修复，签名安装并确认应用 106。实机 HTTPS 查询、刷新保留、手机入口和服务回读通过；原短信、通话记录、所有者和 AirSIM 服务核对通过，105 保留。统计链上确认原型已验证原交易摘要、标准区块和确认深度。统计签到与远程连接分别实现；生产签到/续订尚未启用。",
+      "task_ids": [
+        "STAT-04",
+        "WEB-06"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/3b9add23a8d44c6d38ce6ce67fd092be87d29bef",
+        "https://github.com/Viper-Boss/RustSimHub/commit/67bcb599ccc4087bc6c438f87d22215559c2c88c"
+      ]
+    },
+    {
+      "at": "2026-11-21T17:29:55.409008+00:00",
+      "type": "state",
+      "title": "WEB-06 · NKN 统计完成第一次链上签到",
+      "detail": "ARM64 真机上的独立统计服务通过 Wi-Fi 完成三窗口零手续费订阅。正式控制台回读 24 小时、30 天和 90 天均为 1。",
+      "task_ids": [
+        "WEB-06"
       ],
       "evidence": []
     },
     {
-      "at": "2026-11-22T01:51:33.850347+00:00",
+      "at": "2026-11-21T17:31:01.276454+00:00",
       "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "整合候选 110 验签通过。真机准入与后台定时器撞期报 Busy，恢复并复核运行 109。下次安装避开 NKN 和 SIM 采样同时运行，再验收按键与通话声音。",
+      "title": "WEB-03 / WEB-06 · 应用 107 已安装并确认",
+      "detail": "仪表盘设备信息和规格在窗口变窄时自动换行。新增所有者进程页，按 PID、名称和用途备注搜索。Firefox 验证 8 个桌面宽度和手机端入口；设备试运行后核对 HTTPS 页面及业务资料，保留前一版。",
       "task_ids": [
-        "CALL-02"
+        "WEB-03",
+        "WEB-06"
       ],
       "evidence": []
     },
     {
-      "at": "2026-11-22T01:51:34.698022+00:00",
+      "at": "2026-11-21T17:39:58.436120+00:00",
       "type": "state",
-      "title": "FWD-13 · 状态更新：并发关闭与迟到响应",
-      "detail": "修复已登录却显示登录按钮、缺失旧配置回执后持续卡住。新规则先确认当前配置并保存不确定回执，写入前核对近期所有者权限。Core 与网页回归通过，待部署及实测。",
+      "title": "WEB-06 / FWD-13 · 应用 108 已确认",
+      "detail": "进程页新增隐藏休眠进程，支持与搜索组合。短信转发测试在短暂繁忙时继续核对原回执。Firefox 验证筛选和回执恢复，无重复提交。应用已签名安装并核对，保留前一版。",
       "task_ids": [
+        "WEB-06",
         "FWD-13"
       ],
       "evidence": []
     },
     {
-      "at": "2026-11-22T02:01:48.712238+00:00",
+      "at": "2026-11-22T01:20:29.963952+00:00",
       "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "包含按键续验修复的应用 111 已真实安装并确认；待用户短通话核对按键后声音连续和菜单响应。",
+      "title": "UPD-03 · 系统树接入可选统计签到组件",
+      "detail": "从同一源码归档重复得到字节一致的 ARM64 组件。隔离系统树验证安装权限，拒绝错来源、篡改程序和预装身份；计时器随镜像交付时关闭。完整可刷镜像仍待组合和装机验收。",
       "task_ids": [
-        "CALL-02"
+        "UPD-03"
       ],
       "evidence": []
     },
     {
-      "at": "2026-11-22T02:01:49.278095+00:00",
+      "at": "2026-11-22T01:33:04.454794+00:00",
       "type": "state",
-      "title": "FWD-13 · 状态更新：并发关闭与迟到响应",
-      "detail": "已在应用 111 实测读回当前配置，用户确认旧请求已归档且不再误提示所有者登录。转发并发关闭及迟到响应的整体实机验收继续保留。",
+      "title": "STAB-02 · 应用 109 已确认",
+      "detail": "真机确认系统盘与业务数据为不同分区。硬件状态加入业务数据可用空间，Firefox 验证桌面和窄屏显示。首次准入繁忙后已恢复并通过第二次受保护的准入，保留应用 108。",
       "task_ids": [
-        "FWD-13"
+        "STAB-02"
       ],
       "evidence": []
     },
     {
-      "at": "2026-11-22T02:09:19.034417+00:00",
-      "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "111 真机按键已发但网页声音仍掉线，拨号盘也误切换主题。两条负对照复现并修复；本机音频续验及主题通过。待新候选部署和实际按键复测。",
-      "task_ids": [
-        "CALL-02"
-      ],
-      "evidence": []
-    },
-    {
-      "at": "2026-11-22T02:14:46.404330+00:00",
-      "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "112 已确认运行。包含对慢通话列表与键盘主题冲突的修复，等待短通话回读主题、按键、声音。",
-      "task_ids": [
-        "CALL-02"
-      ],
-      "evidence": []
-    },
-    {
-      "at": "2026-11-22T02:21:06.548006+00:00",
-      "type": "state",
-      "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "112 实测深色保持且通话声音持续到挂断。首键已提交而第二键拒绝，继续修复连续输入；不计作完整菜单验收。",
-      "task_ids": [
-        "CALL-02"
-      ],
-      "evidence": []
-    },
-    {
-      "at": "2026-11-22T14:03:03.120117+00:00",
+      "at": "2026-11-22T14:04:54.039170+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "应用 113 短信转发统一到主界面登录。签名、上传、停止写入后的备份回读、健康确认均通过，保留 112 回退。下一步是将签名应用包网页上传接入现有受限安装。",
+      "detail": "应用 113 已安装并通过健康检查，短信转发复用主界面登录。旧应用可回退。正在开发签名应用包上传与受限安装。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/commit/cd9dd9611101eb8045597cdd582ad98f1429ae11"
+        "https://github.com/Viper-Boss/RustSimHub/commit/061647f7589d77b81f74b39f00c3f5630541a377"
       ]
     },
     {
-      "at": "2026-11-22T14:47:56.012108+00:00",
+      "at": "2026-11-22T14:34:17.062271+00:00",
+      "type": "state",
+      "title": "UPD-02 · 状态更新：签名维护材料与固定写入表",
+      "detail": "签名应用包已可在网页明确提交，断线后可查询受理回执。维护命令已接入原受限暂存。继续实现自动备份、试运行、健康确认和回退。",
+      "task_ids": [
+        "UPD-02"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/235ed7308402edc6a99243d08000a0f9d7b71dfe"
+      ]
+    },
+    {
+      "at": "2026-11-22T14:34:17.184388+00:00",
+      "type": "state",
+      "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
+      "detail": "签名应用包已可在网页明确提交，断线后可查询受理回执。维护命令已接入原受限暂存。继续实现自动备份、试运行、健康确认和回退。",
+      "task_ids": [
+        "UPD-02"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/235ed7308402edc6a99243d08000a0f9d7b71dfe"
+      ]
+    },
+    {
+      "at": "2026-11-22T14:48:44.528477+00:00",
       "type": "state",
       "title": "CALL-02 · 状态更新：DTMF菜单实测",
-      "detail": "应用 114 已安装并通过设备健康复核，保留 113 回退。连续按键、运营商菜单响应和声音连续性待实测。",
+      "detail": "应用 114 已安装并通过设备健康检查，保留 113 回退。真实通话中连续按键、菜单响应和声音连续性待验收。",
       "task_ids": [
         "CALL-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/commit/d733f9f955f56bab326c2e66235379ec41f87a79"
+        "https://github.com/Viper-Boss/RustSimHub/commit/3869d5ddd9d9ad271dee1c064b6a1121f5dc2ee7"
       ]
     },
     {
-      "at": "2026-11-22T14:56:36.769579+00:00",
+      "at": "2026-11-22T14:57:31.852783+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页签名包验签和持久受理已整合到应用 114 源码，安装端会核对原请求编号和清单摘要。自动备份、试运行、健康确认和回退待接线。",
+      "detail": "网页签名包验签和持久受理已整合到应用 114 源码，维护端会核对原请求编号和清单摘要。网页自动安装待接线，当前设备继续运行 114。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
+        "https://github.com/Viper-Boss/RustSimHub/commit/3b8dfdc2bc19561b1a2d75be1f7e7a1020fac657"
       ]
     },
     {
-      "at": "2026-11-23T05:25:03.249846+00:00",
+      "at": "2026-11-23T05:25:55.419470+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页更新维护端已接入业务库与转发队列备份和回读，备份失败不会暂存候选。自动停写、试启动、健康确认和回退待接线，设备仍运行 114。",
+      "detail": "网页更新维护端已接入业务库和转发队列备份。备份校验失败不会暂存候选。自动安装与回退待接线，本轮仅在电脑验证。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
+        "https://github.com/Viper-Boss/RustSimHub/commit/c504c7355f7c591d5a9b8b42ea62185fe68a6a62"
       ]
     },
     {
-      "at": "2026-11-23T05:32:31.870453+00:00",
+      "at": "2026-11-23T05:33:28.126103+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页更新维护端可按原回执撤销候选，保留原确认版本、数据及防降级记录。自动停写、试启动和健康确认仍待接线，本轮仅本机验证。",
+      "detail": "网页更新维护端已接入绑定原请求的候选撤销，保留原应用、防降级记录和数据库。自动停写、试启动、健康确认和网页反馈仍待接入。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
+        "https://github.com/Viper-Boss/RustSimHub/commit/3457cbcdbf7c514c905608025a8368fba308f546"
       ]
     },
     {
-      "at": "2026-11-23T05:40:46.469438+00:00",
+      "at": "2026-11-23T05:41:37.225270+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页更新具备设备维护试运行入口，启动异常时恢复原确认版。自动唤起、业务健康确认和网页结果待接线。",
+      "detail": "网页更新新增维护端试启动流程，先核对签名和通话，失败时尝试恢复原版。后台唤起、健康确认和网页回执仍待接通，本轮仅在本机验证。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
+        "https://github.com/Viper-Boss/RustSimHub/commit/bfad891901e67df40f5f84c00635ba95543de791"
       ]
     },
     {
-      "at": "2026-11-23T05:49:59.538053+00:00",
+      "at": "2026-11-23T05:51:55.802982+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页更新维护端新增 Setup AP 同格式应用的业务健康确认。后台唤起、外部恢复和页面反馈待接线。",
+      "detail": "网页更新维护端已接入 Setup AP 布局的业务健康确认。网页后台触发、中断恢复与结果显示待接入，设备尚未部署。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
+        "https://github.com/Viper-Boss/RustSimHub/commit/1c748c57f83cad19e5607d1c8431bddcea9ed82f"
       ]
     },
     {
-      "at": "2026-11-23T06:02:13.287539+00:00",
+      "at": "2026-11-23T06:04:21.235737+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页签名应用更新已接通后台安装、请求恢复和结果查询，待同源 ARM 构建及真机验收。",
-      "task_ids": [
-        "UPD-02"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
-      ]
-    },
-    {
-      "at": "2026-11-23T06:10:39.601811+00:00",
-      "type": "state",
-      "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "网页更新 ARM 候选完成构建及离线验签，应用载荷低于 24 MiB；实机仍运行 114，待入口版安装与网页试更新。",
+      "detail": "网页签名应用更新已接通可选后台安装、中断后核对和网页结果查询，待同源 ARM 构建和真机验收。",
       "task_ids": [
         "UPD-02"
       ],
@@ -6278,322 +6963,51 @@
       ]
     },
     {
-      "at": "2026-11-23T06:17:38.238077+00:00",
+      "at": "2026-11-23T06:21:15.879169+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "真机只读发现业务分区容量小于签名包，已将暂存和更新备份迁到应用分区。新源码待 ARM 构建，设备仍运行 114。",
+      "detail": "设备容量修正版已通过 ARM 构建和离线验签，上传暂存及更新备份使用应用分区。设备仍运行 114，待授权安装及真机网页验收。",
       "task_ids": [
         "UPD-02"
       ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-update-on-app114-20261122"
+        "https://github.com/Viper-Boss/RustSimHub/commit/33e6cedae5bd2d6fc469f0436a64ccf4ede4e625"
       ]
     },
     {
-      "at": "2026-11-23T06:20:12.187854+00:00",
-      "type": "state",
-      "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "设备容量修正版已重建 ARM 并离线验签；签名包和备份走应用分区。设备仍运行 114，待批准安装与网页验收。",
-      "task_ids": [
-        "UPD-02"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/commit/aa714f0417c606582fd7516b0ce602c96c4885bb"
-      ]
-    },
-    {
-      "at": "2026-11-23T06:33:56.117301+00:00",
+      "at": "2026-11-23T06:34:58.720000+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
       "detail": "本机已核对容量修正版和维护材料的安装及恢复路径。棒子仍运行 114，新版安装和网页更新待实机验证。",
       "task_ids": [
         "UPD-02"
       ],
-      "evidence": []
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/98ba2e8cb5618b37053df26d9334f71c58d84e13"
+      ]
     },
     {
-      "at": "2026-11-23T11:04:12.668763+00:00",
+      "at": "2026-11-23T11:07:56.176226+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "入口版 115 已安装并确认。真机网页发现浏览器上传调用错误，修复通过专项，网页更新待复测。",
+      "detail": "入口版 115 已安装。网页上传问题已在本机 Chrome 修复并验证，含登录页活动统计自动读取。网页更新仍待真机验收。",
       "task_ids": [
         "UPD-02"
       ],
-      "evidence": []
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/commit/0b3701086037768732687194631517ef7d732312"
+      ]
     },
     {
-      "at": "2026-11-23T11:47:53.174070+00:00",
+      "at": "2026-11-23T11:48:57.213896+00:00",
       "type": "state",
       "title": "UPD-02 · 下一关卡：签名维护材料与固定写入表",
-      "detail": "真机已验证 118 受理与回退。修正版新增保留两份备用、顺序回退与网页删除，专项回归通过，待部署验收。",
+      "detail": "真机已验证 118 受理和回退，当前设备确认 117。两份备用、顺序回退及网页删除通过本机回归，待实机部署。",
       "task_ids": [
         "UPD-02"
       ],
-      "evidence": []
-    },
-    {
-      "at": "2026-11-24T02:58:15.033076+00:00",
-      "type": "state",
-      "title": "UPD-05 · 状态更新：自动健康确认",
-      "detail": "网页试装 125 已启动并在健康确认阶段回退。已分离签名预检与运行观察计时，114 项更新器回归及 ARM 构建通过。修复后的维护更新器已部署并回读，设备运行 124，签名 126 等待网页提交和健康验收。",
-      "task_ids": [
-        "UPD-05"
-      ],
       "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-update-owner-session/docs/PROGRESS.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T03:17:30.291107+00:00",
-      "type": "state",
-      "title": "UPD-05 · 状态更新：自动健康确认",
-      "detail": "真机网页 126 启动后回退到 124。已复现 Core 健康套接字的权限问题，补齐权限和停用转发队列的只读观察，ARM 构建与 136 项本地回归通过。新修复未部署，网页健康确认待验收。",
-      "task_ids": [
-        "UPD-05"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-update-owner-session/docs/PROGRESS.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T03:25:18.360392+00:00",
-      "type": "state",
-      "title": "UPD-05 · 状态更新：自动健康确认",
-      "detail": "应用 127 与维护更新器已部署，124 为备用。对应真机沙箱内的 Core 观察、重检和租约释放已通过，网页摘要已回读。由网页上传下一版本并自动确认的完整路径待验收。",
-      "task_ids": [
-        "UPD-05"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/blob/codex/device-source/docs/PROGRESS.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T03:45:36.883410+00:00",
-      "type": "state",
-      "title": "UPD-05 · 状态更新：自动健康确认",
-      "detail": "128 网页升级候选已完成签名和离线验签，含短信、通话记录及 SIM 卡片修复。127 为设备当前确认版，网页提交及自动健康确认待验证。",
-      "task_ids": [
-        "UPD-05"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-update-owner-session/docs/PROGRESS.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T04:01:05.220723+00:00",
-      "type": "state",
-      "title": "UPD-05 · 状态更新：自动健康确认",
-      "detail": "128 已由所有者网页受理并在真机自动通过健康确认，设备运行 128，127 保留作备用。网页摘要约晚 33 秒，更新器源码已修正发布顺序，待部署该修订。",
-      "task_ids": [
-        "UPD-05"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/blob/codex/device-source/docs/PROGRESS.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T04:13:44.559830+00:00",
-      "type": "state",
-      "title": "UPD-05 · 状态更新：自动健康确认",
-      "detail": "129 已签名离线验签。更新页统一称固件，终态包自动清理并保留回执，正常所有者会话可确认删除备用。128 网页试装已通过，129 清理及回读待实机验证。",
-      "task_ids": [
-        "UPD-05"
-      ],
-      "evidence": [
-        "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-update-owner-session/docs/PROGRESS.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T04:47:14.569313+00:00",
-      "type": "state",
-      "title": "UPD-08 · 状态更新：外部initramfs与新构建启动验证",
-      "detail": "完成只读 A/B 分区计算与试启动回退状态测试。真实早期选槽、4 GB 适配镜像和 8 GB 分区表待核验，尚未刷写。",
-      "task_ids": [
-        "UPD-08"
-      ],
-      "evidence": [
-        "docs/DUAL-SLOT-USB-STORAGE.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T05:06:18.766056+00:00",
-      "type": "state",
-      "title": "UPD-08 · 状态更新：外部initramfs与新构建启动验证",
-      "detail": "旧签名包的 rootfs 副本缩到 1328 MiB 并通过 e2fsck。旧 boot 固定从 rootfs 启动，A/B 选槽和真实回退待验证。",
-      "task_ids": [
-        "UPD-08"
-      ],
-      "evidence": [
-        "docs/VALIDATION-AB-RELEASE-PREFLIGHT-20261124.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T09:33:10.744698+00:00",
-      "type": "state",
-      "title": "UPD-08 · 状态更新：外部initramfs与新构建启动验证",
-      "detail": "已离线构建并回读新 UFI003 boot。ARM64 模拟验证启动账本与两次试启动失败后的回选。真实启动、健康确认和恢复待验收。",
-      "task_ids": [
-        "UPD-08"
-      ],
-      "evidence": [
-        "docs/VALIDATION-AB-RELEASE-PREFLIGHT-20261124.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T10:07:51.421084+00:00",
-      "type": "state",
-      "title": "UPD-08 · 状态更新：外部initramfs与新构建启动验证",
-      "detail": "A/B 启动候选加入代次、实际根盘和健康确认，镜像及 ARM64 模拟回退通过。完整组合和真机启动仍待验收。",
-      "task_ids": [
-        "UPD-08"
-      ],
-      "evidence": [
-        "docs/VALIDATION-AB-RELEASE-PREFLIGHT-20261124.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T10:19:19.199179+00:00",
-      "type": "state",
-      "title": "UPD-09 · 状态更新：最终镜像安装与全回读",
-      "detail": "双槽整机包输入核对及模拟安装通过。仍缺完整双槽根镜像和首次真机擦写、启动、恢复记录。",
-      "task_ids": [
-        "UPD-09"
-      ],
-      "evidence": [
-        "docs/VALIDATION-AB-RELEASE-PREFLIGHT-20261124.md"
-      ]
-    },
-    {
-      "at": "2026-11-24T10:48:40.733526+00:00",
-      "type": "state",
-      "title": "UPD-09 · 状态更新：最终镜像安装与全回读",
-      "detail": "已建成隔离 Root 构建机并通过 221 项系统测试，Windows 刷机工具预览 2 已发布。正在重建基础系统，待整机包签名及备用棒子写入和全回读。",
-      "task_ids": [
-        "UPD-09"
-      ],
-      "evidence": [
-        "docs/VALIDATION-AB-RELEASE-PREFLIGHT-20261124.md"
-      ]
-    },
-    {
-      "at": "2026-11-30T17:20:01.893295+00:00",
-      "type": "state",
-      "title": "应用 132 · 独立应用分区与 Wi-Fi 回连实测",
-      "detail": "256 MiB 应用区已挂载，签名应用 132 已确认。两轮 Wi-Fi 自动回连通过，N1 经典蓝牙绑定及 1 GiB 双槽实机迁移待验收。整体 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-N1-BLUETOOTH-STORAGE-20261201.md"
-      ]
-    },
-    {
-      "at": "2026-11-30T22:39:45+00:00",
-      "type": "state",
-      "title": "N1 蓝牙 · 系统绑定与加密传输已验证",
-      "detail": "一根测试棒已完成系统绑定。临时 RFCOMM 模块加载后，N1 经加密链路收到 503。应用绑定、多棒并发与通话等待实测。整体 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-N1-BLUETOOTH-STORAGE-20261201.md"
-      ]
-    },
-    {
-      "at": "2026-11-30T22:56:35+00:00",
-      "type": "state",
-      "title": "管理入口 · USB 首次设置与局域网跳转",
-      "detail": "HTTP 80 和 HTTPS 8443 在一根测试棒同时在线。USB 首次设置表单和 Wi-Fi 跳转通过实测，个人管理员仍待创建。整体 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-LOGIN-ENTRY-20261201.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T05:05:10+00:00",
-      "type": "state",
-      "title": "固件 133 · 4 GB 双槽扩容与首次设置",
-      "detail": "一根 UFI003 的 A/B 各 1 GiB 和 832 MiB 签名固件区已写入并回读。A、B 均实机启动且确认稳定，USB 管理员创建、重启后 Wi-Fi 回连及局域网密码登录通过。其余棒子和故障自动回退待实测。整体 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-UFI003-4GB-832-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T05:49:18+00:00",
-      "type": "state",
-      "title": "UFI001C 4 GB · 637 MiB 固件区与专用 133",
-      "detail": "一根 UFI001C 完成 A/B 各 1 GiB、固件区 637 MiB，实机回读和双槽启动通过。专用 133 已确认，两种板型的新版签名包互相拒绝，保留原厂 130 回退。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-UFI001C-4GB-637-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T09:50:32+00:00",
-      "type": "state",
-      "title": "UFI003 8 GB · 2 GiB 录音区与双槽 133",
-      "detail": "一根 UFI003 完成 A/B 各 1 GiB、2 GiB 录音区和 2157 MiB 签名固件区，已回读并实测文件系统扩展、挂载和 133 双槽启动。录音链路待验证。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-UFI003-8GB-RECORDING-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T10:20:56+00:00",
-      "type": "state",
-      "title": "UFI001C 4 GB · 685 MiB 固件区实测",
-      "detail": "另一根 UFI001C 完成 A/B 各 1 GiB 和 685 MiB 固件区，已回读并确认专用 133。原厂分区校验一致。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-UFI001C-4GB-637-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T11:32:11+00:00",
-      "type": "state",
-      "title": "UFI003 4 GB · 557 MiB 固件区迁移回读通过",
-      "detail": "八个镜像与主备 GPT 回读一致，原厂保留区校验通过。已确认正常模式的 USB 串口可用，USB 网卡和原 Wi-Fi 管理入口未恢复。133 安装与双槽验收继续待测。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-UFI003-4GB-832-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T11:52:47+00:00",
-      "type": "state",
-      "title": "UFI003 4 GB · 修复固件缓存与双槽 133",
-      "detail": "冷重启日志定位固件缓存为空。原厂逐文件校对后仅修复设置区，回读和 GPT 校验通过。USB 管理恢复，133 双槽稳定，最终回 A 后 Wi-Fi 自动回连。管理员实测待补，整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-UFI003-4GB-832-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T16:16:33+00:00",
-      "type": "state",
-      "title": "六根实机 · 固件 133、Wi-Fi 与管理员登录验收",
-      "detail": "第六根 UFI001C 的两个 1 GiB 系统槽和 637 MiB 签名固件区回读通过，固件 133 双槽启动。六台 Wi-Fi 在线，管理员密码均实测通过，80 跳转至各自 8443，登录页 HTTP 200。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-LOGIN-ENTRY-20261201.md",
-        "docs/VALIDATION-UFI001C-4GB-637-20261202.md"
-      ]
-    },
-    {
-      "at": "2026-12-02T16:35:14+00:00",
-      "type": "state",
-      "title": "六根实机 · 局域网 IP 直连管理员登录",
-      "detail": "逐台启用精确 Wi-Fi IPv4 来源，六台 IP 登录页和密码认证通过。原主机名、端口 80 和现有证书指纹保留，错误 Host 和 Origin 继续拒绝。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-LOGIN-ENTRY-20261201.md"
-      ]
-    },
-    {
-      "at": "2026-12-03T02:43:31+00:00",
-      "type": "state",
-      "title": "六根实机 · 固件 134 登录恢复与 NKN 签到",
-      "detail": "134 修复刷机后旧浏览器身份导致的登录失败，六台真实 Chrome 全通过，保留 133 回退。六台各确认三个 NKN 窗口，页面实读 6 / 7 / 7。整体验收 81.5%。",
-      "task_ids": [],
-      "evidence": [
-        "docs/VALIDATION-LOGIN-ENTRY-20261201.md"
+        "https://github.com/Viper-Boss/RustSimHub/commit/54d2014615be6c896b21fd28c3e91ad3181b9f0b"
       ]
     },
     {
@@ -6603,7 +7017,7 @@
       "detail": "六根固件 135 已确认并保留 134 回退，真实 Chrome 首页 6/6 显示正确 Wi-Fi IPv4。N1 已部署开关。测试棒的五项广播资料、六位码业务绑定和实时签名验证实测通过。多棒并发与媒体待验收。整体验收 81.5%。",
       "task_ids": [],
       "evidence": [
-        "docs/VALIDATION-WIFI-N1-BLUETOOTH-20261203.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/7533e388/docs/VALIDATION-WIFI-N1-BLUETOOTH-20261203.md"
       ]
     },
     {
@@ -6613,7 +7027,7 @@
       "detail": "六根确认固件 136。OECT 经一根 UFI003 的 2.4 GHz Wi-Fi 通过 USB 完成公网 HTTPS，Quad9 DNS 查询实测成功。其余五根保持供网关闭。整体验收 81.5%。",
       "task_ids": [],
       "evidence": [
-        "docs/VALIDATION-USB-WIFI-SHARING-20261209.md"
+        "https://github.com/Viper-Boss/RustSimHub/blob/43de6b0880b5997593cafa81d260fc7218512cb7/docs/VALIDATION-USB-WIFI-SHARING-20261209.md"
       ]
     },
     {
@@ -6629,8 +7043,8 @@
   ],
   "team": {
     "schema": 1,
-    "source_revision": "5c5fdbe0979304572ec87618e9ba3b8c8bb47fac",
-    "generated_at": "2026-11-03T08:21:58.017633+00:00",
+    "source_revision": "de663743bd726e77f7c560139d0f91ea78e8fe57",
+    "generated_at": "2026-11-16T10:26:39.453559+00:00",
     "method": "Git blame非空行；主线非merge增删/提交；明确HEAD审核的步骤；工时仅成员自报",
     "members": [
       {
@@ -6649,15 +7063,15 @@
         "estimate_hours": null,
         "stats": {
           "current_lines": {
-            "product": 57099,
-            "tests": 40527,
-            "tooling": 10114,
-            "firmware": 1180
+            "product": 63613,
+            "tests": 47864,
+            "tooling": 10885,
+            "firmware": 1325
           },
-          "commits": 503,
-          "code_commits": 320,
-          "added": 115340,
-          "deleted": 3297
+          "commits": 570,
+          "code_commits": 372,
+          "added": 131387,
+          "deleted": 3843
         },
         "work": {
           "assigned_steps": 0,
@@ -7139,6 +7553,1029 @@
               "pr": 192,
               "head": "e05ca7ec91df39c5a2d59df5c8853ce0a36411b7",
               "state": "MERGED"
+            },
+            {
+              "pr": 198,
+              "head": "32d340f9701cb73d36fbdc443bfcf6ef7c08ff6a",
+              "state": "MERGED"
+            },
+            {
+              "pr": 201,
+              "head": "14584500bebb11e93fd3d02526e4b6657deda93a",
+              "state": "CLOSED"
+            },
+            {
+              "pr": 205,
+              "head": "c3a67120cb91f8c6095579a89764466a101d9433",
+              "state": "MERGED"
+            },
+            {
+              "pr": 208,
+              "head": "66b2cfff2a57566efc36a0ea894af7f04d4a91a3",
+              "state": "MERGED"
+            },
+            {
+              "pr": 214,
+              "head": "ccd128d19ecd83931f53f5bb68fa6c01ad62bf88",
+              "state": "MERGED"
+            },
+            {
+              "pr": 217,
+              "head": "d6905e775d624d28b9b7db150f5f8bbd74a03bd0",
+              "state": "MERGED"
+            },
+            {
+              "pr": 218,
+              "head": "ee379410ef81ba4102504db6e7425e4438e21d37",
+              "state": "MERGED"
+            },
+            {
+              "pr": 219,
+              "head": "f2940a8926f958d94ca5e23e3802dbf92dc68899",
+              "state": "MERGED"
+            },
+            {
+              "pr": 220,
+              "head": "377f33da8d0c970bcc07f8c8ab0f5babe2c63e81",
+              "state": "MERGED"
+            },
+            {
+              "pr": 221,
+              "head": "1e3de57b6864aa44d1ba9fe1a0db342efe075663",
+              "state": "MERGED"
+            },
+            {
+              "pr": 222,
+              "head": "798f238f6e9464aa6521a8d4a063061db25791f5",
+              "state": "MERGED"
+            },
+            {
+              "pr": 225,
+              "head": "b82b25f779ddab8399d514ce02d5ab4681c163cb",
+              "state": "MERGED"
+            },
+            {
+              "pr": 228,
+              "head": "85aa039536c5ff373ea1b68f35bc5ecbc79f7ebe",
+              "state": "MERGED"
+            },
+            {
+              "pr": 229,
+              "head": "4ba13534ede693bf5c45b265ef33dcdaa9865dc8",
+              "state": "MERGED"
+            },
+            {
+              "pr": 230,
+              "head": "de6a74cd0c571953a2410f3143362501f5a9911e",
+              "state": "MERGED"
+            },
+            {
+              "pr": 231,
+              "head": "190c6b90dd42bf286e285e7eac3b7ccf35c6fb3a",
+              "state": "MERGED"
+            },
+            {
+              "pr": 232,
+              "head": "1018e1860b25ce148553d9c1de21081c97ddb75c",
+              "state": "MERGED"
+            },
+            {
+              "pr": 233,
+              "head": "de072aee61cb40d049ad54d55115d5c674dc8e82",
+              "state": "MERGED"
+            },
+            {
+              "pr": 234,
+              "head": "1f515d86f550a671b3d69d0df3fd92a323093aef",
+              "state": "MERGED"
+            },
+            {
+              "pr": 235,
+              "head": "23ea7c1d31c99b805d100a7b6654635f3c72f9f2",
+              "state": "MERGED"
+            },
+            {
+              "pr": 236,
+              "head": "1f1ec580de235f3a8b1378c45d28b470840b1b2d",
+              "state": "MERGED"
+            },
+            {
+              "pr": 237,
+              "head": "26477569b4b40206f0d4d3c6aa9f02cd0195a6bf",
+              "state": "MERGED"
+            },
+            {
+              "pr": 238,
+              "head": "5dcce7e7ec6fd4fe4ac8c930a017046f02b052b5",
+              "state": "MERGED"
+            },
+            {
+              "pr": 239,
+              "head": "1935ed29ab6d99619c42fffc59cab86c095f59d1",
+              "state": "MERGED"
+            },
+            {
+              "pr": 240,
+              "head": "6166822c63109d9bac31d568da822ba50d384e3c",
+              "state": "MERGED"
+            },
+            {
+              "pr": 241,
+              "head": "96b552d9a24d8d9fef22cfeba4e9871753068fd7",
+              "state": "MERGED"
+            },
+            {
+              "pr": 242,
+              "head": "bb4fb0b5d84789b6750817c5c250493df2dc23fa",
+              "state": "MERGED"
+            },
+            {
+              "pr": 243,
+              "head": "fab91e1d495f3a5ef48190dbc457484d05cf77af",
+              "state": "MERGED"
+            },
+            {
+              "pr": 244,
+              "head": "4d6c8cb01afcbb0853655aef4c68f0143e779c42",
+              "state": "MERGED"
+            },
+            {
+              "pr": 245,
+              "head": "0d3dd86a54288fe076c7b1c6a0b839dcdea6d407",
+              "state": "MERGED"
+            },
+            {
+              "pr": 246,
+              "head": "ea8ab36f544bb5aa8b27f3a30fe27a35889484fc",
+              "state": "MERGED"
+            },
+            {
+              "pr": 247,
+              "head": "3b3c051f4913613edce7933aa3a1956081768b67",
+              "state": "MERGED"
+            },
+            {
+              "pr": 248,
+              "head": "18cc18521a4e57a31ab5dde584b5016ca21d5378",
+              "state": "MERGED"
+            },
+            {
+              "pr": 249,
+              "head": "e854353c8cc1fbaf867db6fde6c8fc268a1e014d",
+              "state": "MERGED"
+            },
+            {
+              "pr": 251,
+              "head": "ed4c8d7e9d0b0720480e42a5fc32bd1396c353ec",
+              "state": "MERGED"
+            },
+            {
+              "pr": 252,
+              "head": "03c27e4d7b8049bac642ef5af006bbf4efa26b34",
+              "state": "MERGED"
+            },
+            {
+              "pr": 253,
+              "head": "044272dca10a9542b48aca590adb235dcc39a5f3",
+              "state": "MERGED"
+            },
+            {
+              "pr": 254,
+              "head": "21746c6e6edd4e915d1e14bf779ee14544da406f",
+              "state": "MERGED"
+            },
+            {
+              "pr": 260,
+              "head": "977c91d85a9ecfa910a4c47386d21cd373ecddca",
+              "state": "MERGED"
+            },
+            {
+              "pr": 261,
+              "head": "f41db288e66c9903afe38e50f14a389891dafe6c",
+              "state": "MERGED"
+            },
+            {
+              "pr": 269,
+              "head": "26747f32fdda6f855bc5df9179ffa058b0593abc",
+              "state": "MERGED"
+            }
+          ],
+          "task_deliveries": [
+            {
+              "pr": 1,
+              "head": "3f41a3fd581b2827a1b61700ab1455385ae951a2",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 4,
+              "head": "8a3e520c111771c13b6eb265d7920e2a22c00037",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 5,
+              "head": "7ecf8c93c1b21dca6874d1d9b8e7de1e4f5aeccb",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 8,
+              "head": "3eb42bca52768d2f08c81cd8eb860e4fef681d59",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 11,
+              "head": "cf9161ea98d623238a1f6ad6e950ce37508f6e0b",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 12,
+              "head": "529a54128bde0da3aa34818ff3615310a28dd56f",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 14,
+              "head": "f8bd02dd24c3db9587a0b52622ecfb77e77b00bc",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 15,
+              "head": "7d033de5654e32f6d65ca378df67336d1b8cbc31",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 16,
+              "head": "b3863bf87a1aad6a46e095fd0e0b8b285a5ba9e6",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 17,
+              "head": "bd03d9d9e8b0776b557b9534b9973a061132eabd",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 18,
+              "head": "089a4031358c872acc5832c1276ff8fad87e5f35",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 19,
+              "head": "f2ba7707e467214fac83f8e6486bb8ccea7c6f92",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 20,
+              "head": "d444b905f848af9bd09036d25bc8f712e694f5ba",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 21,
+              "head": "4d7c67175f5cd593c7952c151699f92a676ae42d",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 22,
+              "head": "6b1a028db851724770f8db9ee55d11f927a49f95",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 23,
+              "head": "3168f349e7501b0d31968d9c271e1e46cb41d340",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 24,
+              "head": "bbe9bc8360efbd548061e67a86fcdca4f3dd14a0",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 25,
+              "head": "daeba6ec4d09162f1dc83d4d2597695adf58e9c2",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 26,
+              "head": "af7fb0f79b0808b6aae86878ab927f0702ab824e",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 27,
+              "head": "4d86473415ddc410be33dbeaa4e5be5b2be4f642",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 28,
+              "head": "8d7a73b2a0886c9381826de8ea999dca02f0715f",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 29,
+              "head": "ac756ecbf7c50436da31a211e2ebf013264114d7",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 30,
+              "head": "9fead6682d7cd49e0c2891e96e42c7d6b6f4636b",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 31,
+              "head": "0a0f0b57f41770f9ecc8c8d691a14f03c7ce7955",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 32,
+              "head": "e44a19b2e0808e9db7d24589b66bf34e46760f9e",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 33,
+              "head": "1176c9db434d67b29becc3ffdf2a728ef1bacb6d",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 34,
+              "head": "8edb20334fa05e97e1d7efe33e1f87990fa5e7b2",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 35,
+              "head": "cca6261259f53b1ae69bf5eb424b108bad73488d",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 36,
+              "head": "ded090a120f7c240e40e5321cdd3bda234d51f5c",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 37,
+              "head": "69773e8c95197f988702a7dfbb811a88e66ac860",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 38,
+              "head": "d915b0e4b784504dd66f7eb2403773fc7f83659a",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 39,
+              "head": "97f86ae093a111d1ea71b313bd476f9bac0aa6b5",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 40,
+              "head": "c78dc8c3b4ef27e3701c41cb3356a71c8b796099",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 42,
+              "head": "0011fd8c8726bdf850d5ab0d0f891f18de1119d1",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 43,
+              "head": "6915e0f58e18d66d7a608fcd71499deaf49dc988",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 44,
+              "head": "d757818e2400fb4f7a2a3172499c407c58e343dc",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 45,
+              "head": "02f0214bf91e2521356c31c9acd6b1c6fc6f7e8c",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 46,
+              "head": "31c9f8e74d2ac8092ebe71685cc415e44ec852a9",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 47,
+              "head": "60307e8565e96ae00b07b2f4ce6b4f3739cba3ec",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 48,
+              "head": "5bfe8bece8b27067e46ba8216e52d3f58561227f",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 49,
+              "head": "587067384b44f0e05030a5dfce6bdec4db2b512a",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 50,
+              "head": "2b13b25f4ffad0fed04643fedadbdec60fed9f64",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 51,
+              "head": "9f4ff04373846bd1555b3f471bc92072eaf5c412",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 52,
+              "head": "ce478c70b15784f043a865299c74cac7300b97ff",
+              "state": "OPEN",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 53,
+              "head": "9a95b239ee5adf3eb5c7a7f9e87b72b1f1dc6efb",
+              "state": "OPEN",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 54,
+              "head": "028ca246efa87ef2840d5585cdc61ce1ff5cc393",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 55,
+              "head": "d9cb52d182b3e457b51efe0e88dda5753416b066",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 56,
+              "head": "31ec213840566c8715b741bcb318943169f8196a",
+              "state": "OPEN",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 57,
+              "head": "a785531af02a085c59410bb2698792d0647144c7",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 58,
+              "head": "bcefada0d3c04d7a8523a71859d8f2b3441b0d95",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 59,
+              "head": "71ded6b468f90aa1c02a939825ab92605b162dfd",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 60,
+              "head": "d3de1956fbc8fbbcd4bcc36bdda2c603cc1b06ed",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 61,
+              "head": "bc9fb583debcf58d3bdebed9665ab1b631525328",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 62,
+              "head": "4cd8dc446417bac882395fc66a6e01b6551c94ca",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 63,
+              "head": "ad8b87a812317018994bcb5f6df4d00ce3a1842f",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 64,
+              "head": "a8acad955dc75c1883270e6957a80d0690b28759",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 65,
+              "head": "d09e76df1549ec69f167b23a9e887073f87c7784",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 66,
+              "head": "e9414f459c1bab4ce2ff1399fa7f5a14b941ad92",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 67,
+              "head": "0c3b9b2cc3cf3582b426685215fd695ced87f3eb",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 68,
+              "head": "70a62412541c3ac5e0eaf58a192f73c755ffeb04",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 69,
+              "head": "803501e2dca59dc388446426010ddaed3201dcd1",
+              "state": "OPEN",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 70,
+              "head": "300af3903d9d1c0e61222036b7153f3cb9fb21f3",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 71,
+              "head": "284861fd819caabc5a2f2d547462c8554d45f772",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 72,
+              "head": "4ce795b95e41147667de5327f71e2aa655fb274f",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 73,
+              "head": "d86635fa3d3ad2315a734689fe495709d704d59f",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 146,
+              "head": "3b00430f67e677a8f6068302ede06999b91b13cf",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 148,
+              "head": "e1ab5a3dcf5bd2da7390eda416351e64239e26cb",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 149,
+              "head": "36478bdbd690bc158f59afc19be60a4297ca552e",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 151,
+              "head": "d570861edc011d72932491b329f4a2c1a80e91c6",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 152,
+              "head": "c042211c67937db0755634182846f3e549d7b8c6",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 155,
+              "head": "3dd4901de3afa92353f8b05903404eae40818973",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 156,
+              "head": "ab4a5ab19c2a63faf481fb772f6b48bd81d0e97b",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 158,
+              "head": "bb083275ec1d8abb6c7bb4480ace0110af91c835",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 159,
+              "head": "43e7108ea9f7b1b0db642c7b31da7ca4166345a6",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 163,
+              "head": "653aaff16c609bb296266c846fe1149c2a54c284",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 164,
+              "head": "542a5a6dcefc42dea083f7130a45fffdb9cfdb24",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 166,
+              "head": "d72edc9b536f9d54ef18b41ab048c1fc0e983222",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 167,
+              "head": "f2e805f071a351eaca284716d378b1a34641e054",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 168,
+              "head": "4ddf296579e8b45a6a15f97a6ebb79c29f1129d6",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 171,
+              "head": "7076a3435ead98f320524313e2030191189a0c8f",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 172,
+              "head": "f5dc34b68b956ce9ea0842812d58c525f5222374",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 173,
+              "head": "40ba3955aed46bb1dcdab9b377b102a4f8b5e007",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 174,
+              "head": "477517b55f08da46cda9e34d3e991dfb4a4926dc",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 175,
+              "head": "142c2edc8666180b9103b30b7f2f852034e50b62",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 176,
+              "head": "0ee7dd4a012f9cdfc9e13f0b504061be7ab73d1b",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 177,
+              "head": "4c74b0244ca685aec6504185c174fd08dee97d13",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 179,
+              "head": "71caf45bb48c2127354f4bfa89d93863e987a768",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 181,
+              "head": "b14ef1ff22fe7965ca085edb34077253f0467bd7",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 182,
+              "head": "d7244ed0b8304366d124acb1512c27541e830512",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 183,
+              "head": "8ba659475ba01462bd2b6c2f883dcc863a5e1bab",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 185,
+              "head": "a00976fd9b6b99bb40523ffc3438abce270ce0c0",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 186,
+              "head": "deeedd79669ee3069594b66247f5ac9afc5442d6",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 188,
+              "head": "ec01c4796781215012cb0df8dd763140375fc4f8",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 189,
+              "head": "128fd4b83d6767f170bcaaf8b0f23139afd1f7b9",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 192,
+              "head": "e05ca7ec91df39c5a2d59df5c8853ce0a36411b7",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 198,
+              "head": "32d340f9701cb73d36fbdc443bfcf6ef7c08ff6a",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 201,
+              "head": "14584500bebb11e93fd3d02526e4b6657deda93a",
+              "state": "CLOSED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 205,
+              "head": "c3a67120cb91f8c6095579a89764466a101d9433",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 208,
+              "head": "66b2cfff2a57566efc36a0ea894af7f04d4a91a3",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 214,
+              "head": "ccd128d19ecd83931f53f5bb68fa6c01ad62bf88",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 217,
+              "head": "d6905e775d624d28b9b7db150f5f8bbd74a03bd0",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 218,
+              "head": "ee379410ef81ba4102504db6e7425e4438e21d37",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 219,
+              "head": "f2940a8926f958d94ca5e23e3802dbf92dc68899",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 220,
+              "head": "377f33da8d0c970bcc07f8c8ab0f5babe2c63e81",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 221,
+              "head": "1e3de57b6864aa44d1ba9fe1a0db342efe075663",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 222,
+              "head": "798f238f6e9464aa6521a8d4a063061db25791f5",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 225,
+              "head": "b82b25f779ddab8399d514ce02d5ab4681c163cb",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 228,
+              "head": "85aa039536c5ff373ea1b68f35bc5ecbc79f7ebe",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 229,
+              "head": "4ba13534ede693bf5c45b265ef33dcdaa9865dc8",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 230,
+              "head": "de6a74cd0c571953a2410f3143362501f5a9911e",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 231,
+              "head": "190c6b90dd42bf286e285e7eac3b7ccf35c6fb3a",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 232,
+              "head": "1018e1860b25ce148553d9c1de21081c97ddb75c",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 233,
+              "head": "de072aee61cb40d049ad54d55115d5c674dc8e82",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 234,
+              "head": "1f515d86f550a671b3d69d0df3fd92a323093aef",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 235,
+              "head": "23ea7c1d31c99b805d100a7b6654635f3c72f9f2",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 236,
+              "head": "1f1ec580de235f3a8b1378c45d28b470840b1b2d",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 237,
+              "head": "26477569b4b40206f0d4d3c6aa9f02cd0195a6bf",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 238,
+              "head": "5dcce7e7ec6fd4fe4ac8c930a017046f02b052b5",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 239,
+              "head": "1935ed29ab6d99619c42fffc59cab86c095f59d1",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 240,
+              "head": "6166822c63109d9bac31d568da822ba50d384e3c",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 241,
+              "head": "96b552d9a24d8d9fef22cfeba4e9871753068fd7",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 242,
+              "head": "bb4fb0b5d84789b6750817c5c250493df2dc23fa",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 243,
+              "head": "fab91e1d495f3a5ef48190dbc457484d05cf77af",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 244,
+              "head": "4d6c8cb01afcbb0853655aef4c68f0143e779c42",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 245,
+              "head": "0d3dd86a54288fe076c7b1c6a0b839dcdea6d407",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 246,
+              "head": "ea8ab36f544bb5aa8b27f3a30fe27a35889484fc",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 247,
+              "head": "3b3c051f4913613edce7933aa3a1956081768b67",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 248,
+              "head": "18cc18521a4e57a31ab5dde584b5016ca21d5378",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 249,
+              "head": "e854353c8cc1fbaf867db6fde6c8fc268a1e014d",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 251,
+              "head": "ed4c8d7e9d0b0720480e42a5fc32bd1396c353ec",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 252,
+              "head": "03c27e4d7b8049bac642ef5af006bbf4efa26b34",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 253,
+              "head": "044272dca10a9542b48aca590adb235dcc39a5f3",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 254,
+              "head": "21746c6e6edd4e915d1e14bf779ee14544da406f",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 260,
+              "head": "977c91d85a9ecfa910a4c47386d21cd373ecddca",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 261,
+              "head": "f41db288e66c9903afe38e50f14a389891dafe6c",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 269,
+              "head": "26747f32fdda6f855bc5df9179ffa058b0593abc",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
             }
           ]
         }
@@ -7177,6 +8614,25 @@
               "pr": 41,
               "head": "295c47655af1d69d2eb0568eda09023c4599c16b",
               "state": "MERGED"
+            },
+            {
+              "pr": 216,
+              "head": "35375a5afbada0c947eaffb2cd1b9ea6a7127cf2",
+              "state": "MERGED"
+            }
+          ],
+          "task_deliveries": [
+            {
+              "pr": 41,
+              "head": "295c47655af1d69d2eb0568eda09023c4599c16b",
+              "state": "MERGED",
+              "submitted_by": "fungi1220"
+            },
+            {
+              "pr": 216,
+              "head": "35375a5afbada0c947eaffb2cd1b9ea6a7127cf2",
+              "state": "MERGED",
+              "submitted_by": "fungi1220"
             }
           ]
         }
@@ -7332,15 +8788,15 @@
         ],
         "stats": {
           "current_lines": {
-            "product": 15337,
-            "tests": 9364,
-            "tooling": 3847,
+            "product": 16066,
+            "tests": 11465,
+            "tooling": 4772,
             "firmware": 1
           },
-          "commits": 116,
-          "code_commits": 53,
-          "added": 29450,
-          "deleted": 436
+          "commits": 136,
+          "code_commits": 66,
+          "added": 33522,
+          "deleted": 520
         },
         "work": {
           "assigned_steps": 68,
@@ -7741,7 +9197,7 @@
             {
               "pr": 190,
               "head": "1d6c9bf258fbde3ea90c6d9436fcb1f6fe0a323c",
-              "state": "OPEN"
+              "state": "MERGED"
             },
             {
               "pr": 191,
@@ -7752,6 +9208,542 @@
               "pr": 193,
               "head": "3adf8f000c0dfe4f80d44639fe5384679c698cef",
               "state": "MERGED"
+            },
+            {
+              "pr": 194,
+              "head": "10949e41f885fd6679df1c7284cb337891bd4bbd",
+              "state": "MERGED"
+            },
+            {
+              "pr": 195,
+              "head": "6787addaf4ca0e79f8b8455cbb3175372c9c318c",
+              "state": "MERGED"
+            },
+            {
+              "pr": 196,
+              "head": "395a07eea72a074f3126466d03a2b899787ac9eb",
+              "state": "MERGED"
+            },
+            {
+              "pr": 197,
+              "head": "ecfb9fe7d8c4b7f940db82cd9ea52b1ebb71b810",
+              "state": "MERGED"
+            },
+            {
+              "pr": 199,
+              "head": "fb77eaf63a7ef50a8da229664fe37129a9a0bd6f",
+              "state": "MERGED"
+            },
+            {
+              "pr": 200,
+              "head": "a690213cec950b273632f595b96a0bea8f8e5e64",
+              "state": "CLOSED"
+            },
+            {
+              "pr": 202,
+              "head": "ff848793f79981b5bdd796002634f12db65e7d55",
+              "state": "MERGED"
+            },
+            {
+              "pr": 203,
+              "head": "56a1055d583c1f7f7d7d21f1b081f07a54dd3e85",
+              "state": "MERGED"
+            },
+            {
+              "pr": 204,
+              "head": "b671aaf1828583aa65a16329c31538e53096f229",
+              "state": "MERGED"
+            },
+            {
+              "pr": 206,
+              "head": "fe65bf3e1fd02375ed6fcd38a595271c33180caa",
+              "state": "MERGED"
+            },
+            {
+              "pr": 207,
+              "head": "6099846b54e8853d2759fd49d9961ae440bf5e97",
+              "state": "MERGED"
+            },
+            {
+              "pr": 209,
+              "head": "42dca70ff82b405b787616def708903bb126bad5",
+              "state": "MERGED"
+            },
+            {
+              "pr": 210,
+              "head": "19f9844fd76ff1597b69a694b2e86dff3561989b",
+              "state": "MERGED"
+            },
+            {
+              "pr": 211,
+              "head": "77b2baf88bc7409c72c31b5b08ea6b2aa8bf7ba9",
+              "state": "MERGED"
+            },
+            {
+              "pr": 212,
+              "head": "a148e670f8b6a38c0d7acfe4f9636b32a7eeff8b",
+              "state": "MERGED"
+            },
+            {
+              "pr": 213,
+              "head": "28c38c0bcb5c802c1f223787fa27efc957410ebd",
+              "state": "MERGED"
+            },
+            {
+              "pr": 215,
+              "head": "610d7fa63b1a0f129a3f146c0595171868f8e059",
+              "state": "MERGED"
+            },
+            {
+              "pr": 223,
+              "head": "665f485f768d3d0fc71cd94dc6c3022f18b5336c",
+              "state": "MERGED"
+            },
+            {
+              "pr": 224,
+              "head": "ab36b762bce521d58567931c6b575fbb3cc06c30",
+              "state": "MERGED"
+            },
+            {
+              "pr": 226,
+              "head": "8fa52815056b1da01727ff3161d20b81b6c56302",
+              "state": "MERGED"
+            },
+            {
+              "pr": 227,
+              "head": "2e8023e858ac8b40184acf2217cb8e91b9421cbd",
+              "state": "MERGED"
+            },
+            {
+              "pr": 250,
+              "head": "d576a0fd2c53a353174569cb3450a32ecf529b76",
+              "state": "OPEN"
+            },
+            {
+              "pr": 259,
+              "head": "a3538f73bae9686f7d7bbd4fa1bb1ae11bbed887",
+              "state": "OPEN"
+            },
+            {
+              "pr": 262,
+              "head": "b6135d1eedcef29f7569ee364b04dd54417540b1",
+              "state": "OPEN"
+            }
+          ],
+          "task_deliveries": [
+            {
+              "pr": 74,
+              "head": "f7d93e9341bf9614814e069430a0924ee580a421",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 75,
+              "head": "e6dc66b8ed8685d497ca6ff39ee225599d720711",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 76,
+              "head": "80e78818d15eb1bb2430e8911d50083a0b7d9281",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 77,
+              "head": "91d50e86f4443f3af0b55941659e2b6d582981eb",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 78,
+              "head": "609238d29826e37f3783d1968c013e7827e145a2",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 79,
+              "head": "9672932fe8b2133f99c24c5cba048d59cbae2e30",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 82,
+              "head": "92d079a35b91b5bbfc5785e444220853895521f6",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 83,
+              "head": "619ca27d563ccee4e5ef1d8b39de6d1563fa323a",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 87,
+              "head": "2c6195f6ed169b8e606eb8ffdecac4ef8a66a7d7",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 89,
+              "head": "08d5d26265d04b5c61746cb532f30eb9600d31ca",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 90,
+              "head": "6615324441fc3035f2bba6f90da904fa8d13413e",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 91,
+              "head": "4f7c88e4cf007eddfea8277e9e9769afa156981e",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 93,
+              "head": "4ef4186d953aa236cff9bbf6c4c120d656da1f61",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 94,
+              "head": "eb5ff80aa2c9949b614d3b41a4e22f8b77eb5186",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 96,
+              "head": "ab81d36edb3f66e692f6391ac70d79bcf5635b71",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 100,
+              "head": "21e3e2ab87a4f2b62ce1dcacf0aea6e9566def23",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 102,
+              "head": "dfab807f8c28f4e8c187d09cd5f148093986b2df",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 108,
+              "head": "f1428eec8462ab328eb849e6617c4881cc3ac691",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 111,
+              "head": "d3a381353ec665fff3aecebe2767306d1baec3b8",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 112,
+              "head": "0f94e9ed28efd43544dd4c893e517ce5668a2306",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 115,
+              "head": "e773a57a7e0c0a4d9f5c63850dae22f111f9edb2",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 118,
+              "head": "323e9d9a700867bd98937c73b3f66592c67748ad",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 119,
+              "head": "69af8d8037d6c89ea593ff4ae28cc1d7b32cb685",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 120,
+              "head": "fd6d8f330daae11fa8a66a8cc61187425a96975a",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 121,
+              "head": "2df1ae335c025d4fc260c1de5e9fb5c02279bad7",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 123,
+              "head": "4db90796e6244bc9d7b6bdc45a4c4d3abef3267c",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 124,
+              "head": "c387db65d90426dc2aa15a758c4fcfdc90edf5d1",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 128,
+              "head": "974b6739ae2e4ef9d8b2cf8558cb986b789b82df",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 129,
+              "head": "401d5288dc40fdf7f7fffbf578431aca507102be",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 133,
+              "head": "ad32afc930c224cb0c69a04aebc73df82ac6f2a1",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 134,
+              "head": "d3c7de903fb73a93a087e52e3afa0eab2493cb17",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 144,
+              "head": "82963402627a4dcc251314cbf1e5e25d5789ddfd",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 153,
+              "head": "fcd089158d3af40f363e581018650c13554a6694",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 157,
+              "head": "d1a8f7dcb50f8d937fd74fa52d141d5b2cb4718c",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 160,
+              "head": "7c44bdc2204fa17ec8d89fcba35b86bf39e1cd02",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 161,
+              "head": "1951e9a6387b7f88a87e1cb9b5b4a4b60354ca17",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 165,
+              "head": "b215095425785b52e5bdb4917c5e9e0694c8c2ed",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 169,
+              "head": "40b99f653198256e9471ecec1207809895e0e626",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 170,
+              "head": "d4476e9c3ff90603b822294a1902eaa7167f3118",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 178,
+              "head": "25bcaa4671278f25720b5c2fb9c2ca720a1375ef",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 184,
+              "head": "a48cf4b3dbb318d90b5dd4c85cd5e5087e150d8e",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 187,
+              "head": "f3ac9b96e18d80040a179342436c20423523fb6b",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 190,
+              "head": "1d6c9bf258fbde3ea90c6d9436fcb1f6fe0a323c",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 191,
+              "head": "29ba539f0ea38418970526394372e80e4a5d38b1",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 193,
+              "head": "3adf8f000c0dfe4f80d44639fe5384679c698cef",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 194,
+              "head": "10949e41f885fd6679df1c7284cb337891bd4bbd",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 195,
+              "head": "6787addaf4ca0e79f8b8455cbb3175372c9c318c",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 196,
+              "head": "395a07eea72a074f3126466d03a2b899787ac9eb",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 197,
+              "head": "ecfb9fe7d8c4b7f940db82cd9ea52b1ebb71b810",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 199,
+              "head": "fb77eaf63a7ef50a8da229664fe37129a9a0bd6f",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 200,
+              "head": "a690213cec950b273632f595b96a0bea8f8e5e64",
+              "state": "CLOSED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 202,
+              "head": "ff848793f79981b5bdd796002634f12db65e7d55",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 203,
+              "head": "56a1055d583c1f7f7d7d21f1b081f07a54dd3e85",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 204,
+              "head": "b671aaf1828583aa65a16329c31538e53096f229",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 206,
+              "head": "fe65bf3e1fd02375ed6fcd38a595271c33180caa",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 207,
+              "head": "6099846b54e8853d2759fd49d9961ae440bf5e97",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 209,
+              "head": "42dca70ff82b405b787616def708903bb126bad5",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 210,
+              "head": "19f9844fd76ff1597b69a694b2e86dff3561989b",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 211,
+              "head": "77b2baf88bc7409c72c31b5b08ea6b2aa8bf7ba9",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 212,
+              "head": "a148e670f8b6a38c0d7acfe4f9636b32a7eeff8b",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 213,
+              "head": "28c38c0bcb5c802c1f223787fa27efc957410ebd",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 215,
+              "head": "610d7fa63b1a0f129a3f146c0595171868f8e059",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 223,
+              "head": "665f485f768d3d0fc71cd94dc6c3022f18b5336c",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 224,
+              "head": "ab36b762bce521d58567931c6b575fbb3cc06c30",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 226,
+              "head": "8fa52815056b1da01727ff3161d20b81b6c56302",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 227,
+              "head": "2e8023e858ac8b40184acf2217cb8e91b9421cbd",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 250,
+              "head": "d576a0fd2c53a353174569cb3450a32ecf529b76",
+              "state": "OPEN",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 259,
+              "head": "a3538f73bae9686f7d7bbd4fa1bb1ae11bbed887",
+              "state": "OPEN",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 262,
+              "head": "b6135d1eedcef29f7569ee364b04dd54417540b1",
+              "state": "OPEN",
+              "submitted_by": "wnfhsj88"
             }
           ]
         }
@@ -7807,15 +9799,15 @@
         ],
         "stats": {
           "current_lines": {
-            "product": 1164,
-            "tests": 4654,
-            "tooling": 945,
+            "product": 3504,
+            "tests": 7575,
+            "tooling": 1158,
             "firmware": 0
           },
-          "commits": 43,
-          "code_commits": 16,
-          "added": 7115,
-          "deleted": 186
+          "commits": 68,
+          "code_commits": 27,
+          "added": 12762,
+          "deleted": 301
         },
         "work": {
           "assigned_steps": 24,
@@ -7850,6 +9842,51 @@
             {
               "pr": 13,
               "head": "e782f985dc5995a076e83e8482b73a693f687ea1",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 255,
+              "head": "fc5493d0b912db259c4770b1ab406a502889e20e",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 256,
+              "head": "0bb53817478e390b8407e2a31780edfe47fa3d21",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 257,
+              "head": "58b0b18da56b50d0e83fc5def1bfb3aea40b1713",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 258,
+              "head": "ce09ff8430776d00ffbb8ce2abdf7910b9b023a2",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 263,
+              "head": "9d3aed7cc3ae658a17c8841b93132b49151d488f",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 264,
+              "head": "e12ea2fba2255f75dd311ab70c756e8b670059f3",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 265,
+              "head": "89a4b5c95958bc25a64d8ee61fa55eb8ad584939",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 266,
+              "head": "83ab91a557f1fe8bfd7827f527436ae54c724137",
+              "state": "offline_accepted"
+            },
+            {
+              "pr": 267,
+              "head": "5a79e6119925f63323dab6ee7a2a72ec9064af62",
               "state": "offline_accepted"
             }
           ],
@@ -7928,6 +9965,208 @@
               "pr": 180,
               "head": "52b483c1a4b7565c6daa3453eaf4dc0e708d0d84",
               "state": "MERGED"
+            },
+            {
+              "pr": 255,
+              "head": "fc5493d0b912db259c4770b1ab406a502889e20e",
+              "state": "MERGED"
+            },
+            {
+              "pr": 256,
+              "head": "0bb53817478e390b8407e2a31780edfe47fa3d21",
+              "state": "MERGED"
+            },
+            {
+              "pr": 257,
+              "head": "58b0b18da56b50d0e83fc5def1bfb3aea40b1713",
+              "state": "MERGED"
+            },
+            {
+              "pr": 258,
+              "head": "ce09ff8430776d00ffbb8ce2abdf7910b9b023a2",
+              "state": "MERGED"
+            },
+            {
+              "pr": 263,
+              "head": "9d3aed7cc3ae658a17c8841b93132b49151d488f",
+              "state": "MERGED"
+            },
+            {
+              "pr": 264,
+              "head": "e12ea2fba2255f75dd311ab70c756e8b670059f3",
+              "state": "MERGED"
+            },
+            {
+              "pr": 265,
+              "head": "89a4b5c95958bc25a64d8ee61fa55eb8ad584939",
+              "state": "MERGED"
+            },
+            {
+              "pr": 266,
+              "head": "83ab91a557f1fe8bfd7827f527436ae54c724137",
+              "state": "MERGED"
+            },
+            {
+              "pr": 267,
+              "head": "5a79e6119925f63323dab6ee7a2a72ec9064af62",
+              "state": "MERGED"
+            },
+            {
+              "pr": 268,
+              "head": "795d873310761fd8ad6d6fd0a7934b32fcb67cac",
+              "state": "OPEN"
+            }
+          ],
+          "task_deliveries": [
+            {
+              "pr": 3,
+              "head": "751e4a964e14db0142b34b3dc4afa245971bb54c",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 6,
+              "head": "9c0802f30607f1badfb2666c3a46ba12a866a408",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 7,
+              "head": "b13bae7ea80a4c8f45396609b22bfe1f8cc42923",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 9,
+              "head": "c10c95ce35fb029678457069cc6354337e4121f3",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 10,
+              "head": "b66c0e1df606980524d94fb26585b4a73aa7f7e3",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 13,
+              "head": "e782f985dc5995a076e83e8482b73a693f687ea1",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 81,
+              "head": "f8fd6c300548046bf5bfcb2dd263f103b71acf88",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 85,
+              "head": "3d37c86738d191f65fe82e2069a0f3ce303a6b38",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 86,
+              "head": "b625bc8dff65104dd3e147dfe622ea0fe17e4866",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 98,
+              "head": "5cba7bd0a609ed44eed7f125f4275a1c3982aeec",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 99,
+              "head": "086183aff03585e90fa92cf595392d4ee20ab499",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 143,
+              "head": "ffc2bfe4834d19949f72868d429eb85ffcdb4cb8",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 147,
+              "head": "0eeb3dfe186722be695d8a3a8fdadff964bbbceb",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 150,
+              "head": "f8e3b0eb5c92a23365795f75845630902439771b",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 180,
+              "head": "52b483c1a4b7565c6daa3453eaf4dc0e708d0d84",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 255,
+              "head": "fc5493d0b912db259c4770b1ab406a502889e20e",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 256,
+              "head": "0bb53817478e390b8407e2a31780edfe47fa3d21",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 257,
+              "head": "58b0b18da56b50d0e83fc5def1bfb3aea40b1713",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 258,
+              "head": "ce09ff8430776d00ffbb8ce2abdf7910b9b023a2",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 263,
+              "head": "9d3aed7cc3ae658a17c8841b93132b49151d488f",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 264,
+              "head": "e12ea2fba2255f75dd311ab70c756e8b670059f3",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 265,
+              "head": "89a4b5c95958bc25a64d8ee61fa55eb8ad584939",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 266,
+              "head": "83ab91a557f1fe8bfd7827f527436ae54c724137",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 267,
+              "head": "5a79e6119925f63323dab6ee7a2a72ec9064af62",
+              "state": "MERGED",
+              "submitted_by": "yh1030"
+            },
+            {
+              "pr": 268,
+              "head": "795d873310761fd8ad6d6fd0a7934b32fcb67cac",
+              "state": "OPEN",
+              "submitted_by": "yh1030"
             }
           ]
         }
@@ -7995,42 +10234,260 @@
         ],
         "stats": {
           "current_lines": {
-            "product": 11120,
-            "tests": 15467,
-            "tooling": 126,
-            "firmware": 8
+            "product": 22517,
+            "tests": 23262,
+            "tooling": 3119,
+            "firmware": 131
           },
-          "commits": 109,
-          "code_commits": 53,
-          "added": 27382,
-          "deleted": 410
+          "commits": 212,
+          "code_commits": 129,
+          "added": 51100,
+          "deleted": 1351
         },
         "work": {
           "assigned_steps": 26,
           "accepted_steps": 0,
           "self_reported_hours": null,
           "reviews": [],
-          "deliveries": []
+          "deliveries": [],
+          "task_deliveries": [
+            {
+              "pr": 80,
+              "head": "9bcbc0d273891ce412f0599500841ffd8826492a",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 84,
+              "head": "7c06cf7453cb0da5cbda6139111b86a007d22ff8",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 88,
+              "head": "1e8bb695ebd0252826148d3776c6f92216886b7b",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 92,
+              "head": "779da393ab3e5328a8ce27847e201db12052f866",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 95,
+              "head": "f02c7c645be650fba5b981260e2f9861e7965662",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 97,
+              "head": "bfbfdaae25daf581689d885332a98f2b6d3d6f4b",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 101,
+              "head": "51043fefcd323d6fd81f592da945f199249f5034",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 103,
+              "head": "f59cf9efc6ce1f3eab1c37416ab4fe9a179621ab",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 104,
+              "head": "2c84766800562a8b27b9fe1ebda3afd8a88cf8a1",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 105,
+              "head": "22663d12f95a191b44188d60965d069def0d5606",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 106,
+              "head": "1fbd4c88c826b322ce4b8343ee9af14dd65d6eda",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 107,
+              "head": "241803809029dc7da20a611baef6b476cc3c901f",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 109,
+              "head": "2d4b0c6e4e130fd07ff1c523c144e6df3fe87475",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 110,
+              "head": "fce922512fb52bb0eb5d12de951f30707390f1a8",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 113,
+              "head": "32a2c3dace7e0bd25a117670adba22c8a979b1e2",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 114,
+              "head": "0f03b2724152e4f317576a032ba6102d49eee9d2",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 116,
+              "head": "bdf2de4a08bad08d6d70d588bb3bbae8ce3714ef",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 117,
+              "head": "a2732cc2a23693b16f209225b9463199192223cf",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 122,
+              "head": "663e138fcfce99a147d97ec2a59337d93f55f777",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 125,
+              "head": "1ab2e1ce2db3a24dd61aea4c03cc80ecff1ccde3",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 126,
+              "head": "2b69cf7594db318e181927c13e3e6dcb46491e33",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 127,
+              "head": "6e78c636ae595b3b624f67c7495abae295ff53ea",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 130,
+              "head": "1354a41d75215c915668fc4626c253f285b0379d",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 131,
+              "head": "9f598f24ea33282deaea49cb707141e2495a0d46",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 132,
+              "head": "5ddfd82f2127e7b546f33e1d936b0685d9866746",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 135,
+              "head": "a963f038ed82ecf6c35bc8159778b4546267f89f",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 136,
+              "head": "da698954886f06bf226d38c41a7f1362bc615cf6",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 137,
+              "head": "088f4b7d50640472561449be87e88b68bd3bba1d",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 138,
+              "head": "747c9cc5f715fe32fce0ac52be7e2c12179d9643",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 139,
+              "head": "2f29a919ab72aa4d425e3821f9bc78164bbf8039",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 140,
+              "head": "c54e7b3e2d136deab6378961969bc493a1062632",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 141,
+              "head": "b513f4c9130ff2a21d9638546127fb0b340e3e07",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 142,
+              "head": "f7743b6b5bcaf6afe8e940ca2772dddab45aed52",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 145,
+              "head": "5a4a2f716bae63ea365e0acc66ceb8e62d3828a9",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 154,
+              "head": "7008728412d92db5934bc862bab29a7615528fda",
+              "state": "MERGED",
+              "submitted_by": "wnfhsj88"
+            },
+            {
+              "pr": 162,
+              "head": "9bc7be8099840f9e5e41e176ff5bc6ee1afc8eb2",
+              "state": "CLOSED",
+              "submitted_by": "wnfhsj88"
+            }
+          ]
         }
       }
     ],
     "unmapped": {
       "current_lines": {
-        "product": 1504,
-        "tests": 1297,
+        "product": 1508,
+        "tests": 1428,
         "tooling": 0,
         "firmware": 0
       },
-      "commits": 3,
-      "code_commits": 1,
-      "added": 3017,
-      "deleted": 0
+      "commits": 5,
+      "code_commits": 2,
+      "added": 3160,
+      "deleted": 4
     },
     "totals": {
-      "product": 86224,
-      "tests": 71309,
-      "tooling": 15032,
-      "firmware": 1189
+      "product": 107208,
+      "tests": 91594,
+      "tooling": 19934,
+      "firmware": 1457
     },
     "historical_note": "团队加入前主线历史保留；分配、CI、合并均不自动构成完整功能验收。",
     "task_plan": {
@@ -9562,5 +12019,176 @@
         }
       ]
     }
+  },
+  "delivery_snapshot": {
+    "date": "2026-11-16",
+    "main": "de663743bd726e77f7c560139d0f91ea78e8fe57",
+    "summary": "263～266正常合并，267经负责人269三方集成保留作者且产品无改；原267已实际MERGED。网络原ID持久回执、固定用途签名、有限Root/SDK/Core观察候选完成主线复验：Core lib122/bin237、统计92、Edge71，SDK双模式各55顶层race/vet与真实Chrome/IDB三宽通过。SDK/Root Go ARM已构建；Core ARM缺目标标准库失败。完整transport草稿268、链确认/长期权限尚缺，生产上报仍关闭；未部署，热点暂缓/USB优先。 云端CI计费未启动，原失败保留；81.5%、20/169和10.6%保持。",
+    "code_percent": null,
+    "delivered": [
+      "PR263～267及负责人269已真正合并：网络限额持久回执/会话隔离、短信电话18项缺口审计、固定用途签名、有限Root/SDK及Core观察候选。主线独立Rust/Go/Chrome复验及无产品改动三方集成通过；不是生产签到/设备验收。",
+      "PR260/261记录热点暂缓、USB优先及主线独立审核；255～258全部正常合并，统计/NKN/转发组合与固定SDK向量通过本机复验。无产品权限扩张、蓝牙或设备改动；未冒称实机验收。",
+      "PR254：已发布恰好两份可复制的离线任务书，覆盖全部149未验收动作的归属/保留边界；A93/B29/蓝牙27，已核ID无重复遗漏、链接和Markdown差异检查。没有产品代码或设备改动。",
+      "PR252/253正常合并至2ae840f：独立参与授权与旧回执/最新状态隔离；461相关Rust、最终ARM/Chrome与旧代码失败对照通过。未部署，不触碰蓝牙/AirSIM/音频。",
+      "PR251 已正常合并5de6a1d；受限NKN汇总查询和网页生产入口通过本机验证。未签名/部署，不是安装签到或链上确认完成。",
+      "PR249正常合并6dd0c3c；固定e854353仅将Native分帧两处固定2字节迭代改为as_chunks，不改协议/字节序/队列/权限或蓝牙文件。54项音频ARM/QEMU、AArch64发布构建/元数据及Native全target严格Clippy通过，两处旧警告已清理，未加allow；云端CI计费零步骤。本笔只做Native定向回归，未冒称全仓1760/12应用ARM重新验证。设备只读仍确认87、无candidate/attempted、通话空闲且三个服务重启0；未签名/分配新epoch/安装。87本次约97秒用户报告正常与47组电平证据保留，86循环静音根因和长稳仍未闭环。另一窗口可信AirSIM蓝牙文件按原分工保留；81.5%、20/169、10.6%保持。",
+      "87本次按安排通话，用户报告“目前正常了”，已挂断；一个已建立PCM段96.818秒，服务重启0。47组手机输入/处理后数值完全一致，ALSA对应47组，无整窗口全零；低输入窗口在声卡侧一致，可能是正常停顿，不能据此证明86循环静音根因。Native补静音9/4794、丢2、欠载1；输入队列丢23。87只新增观测，没有改声音策略，保留86失败，继续多通/长稳、耳机/扬声器和双端同时说话对照。81.5%、20/169、10.6%保持。",
+      "86实测小卡消失但上行有声/静音/恢复循环，下行正常；64秒单一PCM段、服务无重启，13帧软件补静音不足以解释用户反馈。PR248正常合并8b54b41，固定18cc185/归档bc51b0e9。87只新增两秒匿名输入、静音处理后与ALSA实际成功写入电平摘要，不保存样本；200ms输入/60ms原生帧龄/节奏/写40ms/鉴权租约均不变。1760 Rust/33原忽略、12 ARM、54音频、5窗口/21PCM、全仓严格/8网页和新Native库严格通过；Native bin两处旧分帧风格警告已在86同命令复现，云端CI计费零步骤。87签名验签6拒绝、新86备份回读/受限准入/唯一启动/健康确认及独立复核通过；原短信/配对/Root信任与86回退保留。当前为诊断，循环静音根因与真实连续性尚未闭环，81.5%、20/169、10.6%保持。",
+      "86两手机复验：用户确认小卡消失、下行持续正常，但上行有声→静音→恢复反复循环，连续性未通过。本通已结束，64.216秒单一PCM段、服务重启0；软件补静音13/3163、Native丢0，手机输入队列丢35（溢出34/整帧过期1），没有中途换链证据。累计峰值不能解释循环静音；继续补两秒匿名输入/输出及实际ALSA写入电平窗口，不存真实音频，不把纯音成功当真人通过。81.5%、20/169、10.6%保持。",
+      "86签名/实际ARM验签6拒绝、新85备份回读及健康确认完成；1755 Rust/12 ARM/54音频，55秒合成压力三条件无中途缺口。",
+      "85同源签名安装/新84备份回读/健康确认与独立复核完成，原短信/配对与84回退保留。85复验仍有轻微上行卡顿；已转合成纯音自动定位，暂不再要求用户拨号。",
+      "84实测从明显断续改善至偶发轻微上行卡顿；PR246手机分片修复通过1753 Rust/12 ARM/54音频和旧84行为失败对照，未部署。",
+      "PR245正常合并、84手机输入有界抖动缓冲已装机；1751 Rust/12 ARM/54音频、旧83失败对照和540重复通过，原数据/配对/83回退保留。",
+      "PR244正常合并；83上行两帧顺序发送、活跃PCM查选中通话、当前授权有限等待和匿名电平诊断已装机，完整同源构建/3反例/500重复验证通过。",
+      "82本次真实10010：用户确认开头完整、基本正常并已挂断；服务无重启。仍有约30秒授权忙重连，不冒称零换链长稳。",
+      "PR243正常合并；82整帧零进度超时丢帧保链修复已安装，完整同源构建、负对照与20轮PCM测试通过，原配对和短信保留。",
+      "PR242正常合并、81签名/验签/新备份/有限维护/唯一启动/健康确认完成，130短信和原手机配对保留，80回退与Root信任保持。",
+      "81本次真实电话：用户听音正常连续，开头不足1秒不完整；新Call6已结束，36个ACTIVE样本/62个RUNNING状态，服务无重启。仍有内部换链，不记长稳或双向全部通过。",
+      "80用户第一通有声但断续、挂断正常；第二通明确为用户手动拨出，出现VoWLAN连接重置。已查明服务没有重启，原采样窗口不覆盖真实呼叫；后续采用实际阶段/声卡计数。",
+      "PR242：两处半帧Bug修复，真实TCP验证下行不等待旧上行、后续精确跳字节上行、断连和撤权；旧80生产代码同3项测试全部实际运行失败。新源1738 Rust、12 ARM、54音频及严格/网页检查通过，未部署。",
+      "PR241已正常合并并装机80：固定阶段/耗时诊断，不放宽权限、租约、时限，不录音；六载荷同源，原79回退保留。",
+      "80签名/ARM验签6拒绝、12恢复夹具与10配对保护夹具通过；新真实备份回读/有限准入/唯一启动/健康确认及独立只读复核通过，130短信和原配对保留。",
+      "用户确认79网页自动显示配对记录。真实AirSIM/VoWLAN通话接通后无声，已结束；没有自动重拨或录音。",
+      "PR241诊断源码96b552d/归档dae15387：1736 Rust、12 ARM、54音频QEMU、严格检查和8网页入口通过；只记固定失败阶段和耗时，不放宽现有边界。当前未签名、未上传、未部署。",
+      "用户澄清手机配对已成功，设备也有配对记录和后续签名活动；撤回此前“手机配对超时”的未证实假设。",
+      "PR240已合并并装机79：网页短时自动读配对列表，读取失败保留记录、与设置结果未知区分；不会自动重新配对、启停或保存音质。",
+      "固定6166822/归档30d8b2f8：1736 Rust、12 ARM、54音频QEMU和严格检查通过；11新网页专项、旧源10失败对照、三宽实际HTML/ESM验证通过。",
+      "79安装有新备份/回读/受限准入/唯一启动/健康确认及原78回退；不可变配对ID/密钥/收件箱起点摘要一致，活动时间允许正常更新。",
+      "此前239已接纳完整Core→Edge→PCM声音链，231/238随之合入，原作者历史保留；本次不改手机协议、Core授权或声音代码。",
+      "六个新转发渠道和四个WEB5窗口已在主线；外部通道/真实系统与原任务边界继续保留。"
+    ],
+    "remaining": [
+      "本机构建前置：Core候选ARM check因固定工具链缺aarch64标准库未通过；成员原检查和本机Go ARM构建证据分列，B仍需同源完整ARM程序/发行组合，不将check或候选当安装包。",
+      "配网安排：热点新增开发/手机实测由用户明确暂缓，保留原未验收动作和历史失败；主要使用USB电脑工具。USB共享事务及其他业务继续，当前工具/设备端到端需获准后独立复验。",
+      "离线任务执行：学妹可在两个独立Codex窗口分别跑A生产代码包与B集成发行包，先盘点已有实现再补缺；按各自文件范围交PR，主线统一审核整合。蓝牙继续原窗口，真实硬件/公网/生产签名仍需负责人。",
+      "统计整合：签名和有界Root/SDK/Core观察候选已入main，生产仍关闭；完整CheckInTransport/精确引用/入口由草稿268继续，query仍unknown，可信链确认/深度、长期权限及完整产品/公网/设备未完成。",
+      "设备只读确认87（数值诊断），最新主线含249静态清理但本笔未安装；完整系统镜像/产品profile/第二设备与独立发行继续组合验收。",
+      "完整发行与第二设备：把任务8产品组合与通用镜像统一来源；核对匹配boot/DTB/modules/固件、锁定系统材料、真实PID1/沙箱，完成首次刷写/回读/冷启动/恢复。旧74镜像不等于新产品固件。",
+      "产品矩阵已有真实三变体18项模式检查、EmailRecovery隔离完整链和同源WASM/浏览器证据；四包新组合需完整复验。自动健康仍仅forwarding/schema9/worker4/同Core，AP/SMTP5拒绝不冒充已支持；明确有限首版范围。",
+      "AirSIM87本次上行用户报告正常，47组输入/处理后/ALSA电平可对照；86失败保留。继续长稳/多通、耳机/扬声器及双端同时讲话对照，断网/撤权/争用仍待验。",
+      "转发/NKN/统计/蓝牙：真实递送及关闭冷启动、外网/中继/ON worker、获准统计网络和BLE HCI/RF/手机互操作；资源/账户/外部服务及独立授权到位后实测。",
+      "更新/迁移/恢复故障：已交隔离安装、迁移和限时健康证据需落到实际设备；验证真实SIGKILL/写满/断电、回退兼容、保留后写数据及整机恢复，不能用合成PID1替代。",
+      "发行终验：安全/依赖许可证与公开产物扫描、性能/功耗/组合长稳、第二棒子验收、用户及恢复手册、最终冻结与逐项签认。PMIC搁置，手机原生App不在首版。"
+    ],
+    "approvals": {
+      "approved": [
+        195,
+        196,
+        199,
+        200,
+        215,
+        216
+      ],
+      "self_authored": [],
+      "drafts_skipped": [
+        52,
+        53,
+        56,
+        69,
+        250,
+        259,
+        262,
+        268
+      ],
+      "merged_this_followup": [
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        263,
+        264,
+        265,
+        266,
+        267,
+        269
+      ],
+      "integrated_heads": [
+        195,
+        196,
+        199,
+        215,
+        216,
+        225
+      ],
+      "absorbed_closed": [
+        200
+      ],
+      "authorized_web5_merges": [
+        223,
+        224,
+        226,
+        227
+      ],
+      "ci_exception_239": "用户明确授权固定1935ed29，仅本笔；云端付款/消费限制导致零步骤，不记通过",
+      "ci_exception_240": "用户明确授权固定6166822，仅本笔；另明确允许epoch79签名、验证和有限安装",
+      "ci_exception_241": "用户明确授权固定96b552d合并及同源epoch80签名/验签/有限安装；不改Root助手或信任",
+      "merge_242": "按用户持续推进当前修复指示正常合并；云端计费零步骤已披露，不改保护规则或管理员绕过",
+      "merge_243": "按用户持续固件修复指示正常固定HEAD合并；云端付款/消费限制零步骤已披露，不改保护规则或管理员绕过",
+      "merge_244": "按用户持续修复固件指示正常固定HEAD合并；云端计费零步骤披露，不改保护规则或管理员绕过",
+      "merge_245": "正常固定HEAD合并，1751本机验证和云端计费零步骤分别披露，不改保护规则或管理员绕过",
+      "merge_246": "正常固定HEAD合并；1753本机验证、云端计费零步骤分别披露，不改保护或管理员绕过",
+      "merge_247": "正常固定HEAD合并，1755本机验证与云端计费零步骤分别披露；未改保护规则或管理员绕过",
+      "merge_248": "正常固定HEAD合并；完整本机验证、两处已有Native bin风格警告及云端计费零步骤分别披露，无保护规则更改",
+      "merge_249": "正常固定HEAD合并；Native54/ARM/全target严格通过，云端计费未执行已披露；不改保护规则、不部署、不改蓝牙文件",
+      "merge_254": "正常固定HEAD合并纯Markdown；云端计费零步骤已核实，未改保护规则、作者或权限",
+      "merge_255_258": "主线独立审查/复验后正常固定HEAD合并；接口提案不批准新生产能力；云端计费未运行，不改保护规则",
+      "merge_260_261": "用户热点暂缓/USB优先安排及主线交付/审核纯记录正常合并，不写设备或改权重",
+      "merge_263_267_269": "逐笔固定HEAD独立审查/复验，263～266正常合并；267在负责人269内保留历史集成，已自动MERGED，无产品字节改动或保护规则变更；云端计费未启动，Core ARM失败披露"
+    },
+    "evidence": [
+      "https://github.com/Viper-Boss/RustSimHub/pull/263",
+      "https://github.com/Viper-Boss/RustSimHub/pull/264",
+      "https://github.com/Viper-Boss/RustSimHub/pull/265",
+      "https://github.com/Viper-Boss/RustSimHub/pull/266",
+      "https://github.com/Viper-Boss/RustSimHub/pull/267",
+      "https://github.com/Viper-Boss/RustSimHub/pull/269",
+      "https://github.com/Viper-Boss/RustSimHub/blob/de663743bd726e77f7c560139d0f91ea78e8fe57/docs/deliveries/LEAD-STATISTICS-CANDIDATES-20261116.md",
+      "https://github.com/Viper-Boss/RustSimHub/pull/260",
+      "https://github.com/Viper-Boss/RustSimHub/pull/255",
+      "https://github.com/Viper-Boss/RustSimHub/pull/256",
+      "https://github.com/Viper-Boss/RustSimHub/pull/257",
+      "https://github.com/Viper-Boss/RustSimHub/pull/258",
+      "https://github.com/Viper-Boss/RustSimHub/pull/261",
+      "https://github.com/Viper-Boss/RustSimHub/blob/6e1cd19bc9dd05fd150157c422590c1a801cc0b0/docs/deliveries/LEAD-USB-FIRST-OFFLINE-INTEGRATION-20261116.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/main/docs/team/OFFLINE-A-PRODUCTION-20261115.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/main/docs/team/OFFLINE-B-INTEGRATION-20261115.md",
+      "https://github.com/Viper-Boss/RustSimHub/pull/254",
+      "https://github.com/Viper-Boss/RustSimHub/pull/253",
+      "https://github.com/Viper-Boss/RustSimHub/pull/252",
+      "https://github.com/Viper-Boss/RustSimHub/pull/251",
+      "https://github.com/Viper-Boss/RustSimHub/pull/249",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/native-framer-clippy-20261115.md",
+      "https://github.com/Viper-Boss/RustSimHub/pull/248",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-signal87-install-20261115.md",
+      "https://github.com/Viper-Boss/RustSimHub/pull/247",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-clock86-install-20261115.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-fragment85-install-20261114.md",
+      "https://github.com/Viper-Boss/RustSimHub/pull/246",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-phone-jitter84-install-20261114.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-uplink83-install-20261114.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-downlink82-install-20261114.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-framing81-install-20261114.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-framing-followup-20261113.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-diagnostic80-install-20261113.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-diagnostics-followup-20261113.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pairing79-install-20261113.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/airsim-pcm-integration-20261113.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/web5-mainline-merge-20261112.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/codex/web-product-delegation-20261103/docs/deliveries/lead-mainline-integration-20261111.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/610d7fa63b1a0f129a3f146c0595171868f8e059/docs/deliveries/web4-production-wiring-20261104.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/ee379410ef81ba4102504db6e7425e4438e21d37/docs/VALIDATION-APP72-CONSOLE-INSTALL-20261107.md",
+      "https://github.com/Viper-Boss/RustSimHub/blob/1e3de57b6864aa44d1ba9fe1a0db342efe075663/docs/VALIDATION-GENERIC-FLASH-PACK-20261107.md"
+    ]
+  },
+  "nkn_usage": {
+    "counts": {
+      "24h": 1,
+      "30d": 1,
+      "90d": 1
+    },
+    "observed_at": "2026-11-21T17:27:32.112734+00:00"
   }
 }
