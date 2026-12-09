@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline_version": "remaining-v1.1-2026-10-26-dependency",
-  "updated_at": "2026-12-09T10:21:58.082632+00:00",
+  "updated_at": "2026-12-09T10:47:39.165949+00:00",
   "baseline_at": "2026-10-25T13:30:20.247568+00:00",
   "project": {
     "name": "RustSimHub",
@@ -7068,6 +7068,16 @@
       "task_ids": [],
       "evidence": [
         "https://github.com/Viper-Boss/RustSimHub/blob/d10d294c8a302c7b0abfb476300a9c025ae7791b/docs/VALIDATION-NASSIMHUB-USB-STATUS-20261209.md"
+      ]
+    },
+    {
+      "at": "2026-12-09T10:47:39.165949+00:00",
+      "type": "state",
+      "title": "NasSimHub 恢复 USB 设备独立卡片",
+      "detail": "OECT 首页模组状态下显示八张独立 USB 卡片，排在 NAS 全局服务之前。实机网页确认一台 USB 在线和 SIM 未插，保留对旧固件的显示兼容。",
+      "task_ids": [],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/blob/982034b59f610fc61d069afc0e92cff4bf924903/docs/VALIDATION-NASSIMHUB-USB-STATUS-20261209.md"
       ]
     }
   ],

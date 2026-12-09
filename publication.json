@@ -3,21 +3,21 @@
   "source_head": "d86ce0de2018dafbabad3bc33e0b12f057ba02f4",
   "source_pr": "https://github.com/Viper-Boss/RustSimHub/tree/codex/web-product-delegation-20261103",
   "statistics_head": "de663743bd726e77f7c560139d0f91ea78e8fe57",
-  "snapshot_updated_at": "2026-12-09T10:21:58.082632+00:00",
-  "exported_at": "2026-12-09T10:22:40.490103+00:00",
+  "snapshot_updated_at": "2026-12-09T10:47:39.165949+00:00",
+  "exported_at": "2026-12-09T10:47:59.349511+00:00",
   "files": {
     ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
     "README.md": "9c49efc430f1fde041e66a321190b8e2e99ef1b1e0a22f90d295681e9f83e582",
     "build.py": "08eaaee07d882d16ddb7a3470dfcdba857dc71e076d1f6692901c7d0e966819e",
-    "index.html": "979fbfd675ece638bf23d04834ef85099bad370ba6cb1ae5dbe9e6663b8e960f",
-    "progress.json": "5e56a1ce87339e147f5986483b4764f6c7058851d47c11a707b167eecd3aca16",
+    "index.html": "c181e69da41bd2b47696b0248c3ff190867ca051cc9af67c02025a1cdc516b75",
+    "progress.json": "23036f6be99661ba9601ae8ee465bb80f47141cbb5d23d36d56aa3a02e7d74e0",
     "remaining.md": "07ab42169db5ab15fd9c1a2e4843d25b534edcc2b605714a6ef1ffb435caabe0",
     "src/dashboard.css": "4745494f51843bf9648e4ae156c9685f6f190b57e2588ad4b6b63cdd1ed83132",
     "src/dashboard.mjs": "0cffe25fec2ecf483e1f783fb4122f33014a91a3cfa9d71b15cc5f0e99057528",
     "src/index.template.html": "6e4ecbf4a83997e8f078f34f60595932b7e50fcb379985f59d63a68fca1974cd",
     "src/team.css": "aa2d8cede28e48a366eb977dc508c8fbc2f215d8b924b820115387cee7861b8a"
   },
-  "latest_evidence": "https://github.com/Viper-Boss/RustSimHub/commit/d10d294c8a302c7b0abfb476300a9c025ae7791b"
+  "latest_evidence": "https://github.com/Viper-Boss/RustSimHub/commit/982034b59f610fc61d069afc0e92cff4bf924903"
 }
