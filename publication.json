@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "source_head": "0ca981c6e5383ee21d54850fd5ddecedc1757dc4",
-  "source_pr": "https://github.com/Viper-Boss/RustSimHub/pull/377",
-  "statistics_head": "d88341538baac7d534d802902bcba5d811ac5019",
-  "snapshot_updated_at": "2026-12-29T06:39:07.349417+00:00",
-  "exported_at": "2026-12-29T06:41:12.741922+00:00",
+  "source_head": "8841391c0f5912497f9e54522070097eeb7657a2",
+  "source_pr": "https://github.com/Viper-Boss/RustSimHub/pull/378",
+  "statistics_head": "cfba4b0b78f570dbbb760585efe72272824c5d39",
+  "snapshot_updated_at": "2026-12-29T08:28:11.403486+00:00",
+  "exported_at": "2026-12-29T08:29:22.530996+00:00",
   "files": {
     ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
-    "README.md": "eae1831534dc002b44bb75fc10eae66f5e4eddd5c53546d71e2a23b8729f9de7",
+    "README.md": "6769c1497d4549cba9248e7ff555f42fca2fb112cb2ef1319874612027d94f67",
     "build.py": "08eaaee07d882d16ddb7a3470dfcdba857dc71e076d1f6692901c7d0e966819e",
-    "index.html": "8f50da4eccb8d06a10180d29624da549244a7e41da8074b1aa3e0e51f4c2f914",
-    "progress.json": "f8332b0a611b3523d113195a5f2fcfff97e108faacd80e4e6b871bc4f2936f5d",
-    "remaining.md": "bad7396b2b50be8625626223b57b579b32bfbd92ad41085d292008a3bd7f294c",
+    "index.html": "a448b5c5e8bfede3d2e030c87f7e5da79abaad233f62133d62c024a038264741",
+    "progress.json": "a722b4fc43b11f02ad81754f49e5c8bb320d4ef9c4ed525432416e5cba383f05",
+    "remaining.md": "3f02b5815e528a6459328a419be5ec8fac47c92b62b5c703afd61f0c4af7074b",
     "src/dashboard.css": "4745494f51843bf9648e4ae156c9685f6f190b57e2588ad4b6b63cdd1ed83132",
     "src/dashboard.mjs": "61ac03a5bf781067c2f516c61510db7c3c71b83c102384e742a41c4ffbedb062",
     "src/index.template.html": "353a51f75048fdf86856f51fa53d8cec0be61cc3ca3ae8309500aa6dc42ad09e",
     "src/team.css": "aa2d8cede28e48a366eb977dc508c8fbc2f215d8b924b820115387cee7861b8a"
   },
-  "latest_evidence": "https://github.com/Viper-Boss/RustSimHub/commit/0ca981c6e5383ee21d54850fd5ddecedc1757dc4"
+  "latest_evidence": "https://github.com/Viper-Boss/RustSimHub/commit/8841391c0f5912497f9e54522070097eeb7657a2"
 }
