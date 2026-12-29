@@ -12,7 +12,7 @@
 
 本截面原固件里程碑估算81.5%，完整剩余行动台账55/169项完成，剩余114项，另有9项搁置或按需。原范围与新增扩展、源码交付/设备验收分别记录，不能混算。人员任务交付按所有者指定归属分组，并按已收录的PR编号去重统计，未合并、已合并和已关闭未合并均计入，每个PR计1次。D线归RedamancyGTW，详情保留实际提交账号；Git代码作者不改写。占比不代表工时、代码行数、权属比例或验收完成率。PR状态同步时间与代码统计提交分开列明；所有者先行批准和合并不代表技术审核或功能验收。
 
-本轮依次合并 [#368](https://github.com/Viper-Boss/RustSimHub/pull/368) 和 [#369](https://github.com/Viper-Boss/RustSimHub/pull/369)。[离线核验与看板更新 #370](https://github.com/Viper-Boss/RustSimHub/pull/370) 固定源码提交 `37aa92dfd10c3c009ce251c16c3bd9784f196290`。38 项中有 35 项已满足离线条件。其余 3 项保留，另有 10 项新解锁。在任务清单选择“离线项 · 前置已完成”可查看 13 项。
+本轮依次合并 [#368](https://github.com/Viper-Boss/RustSimHub/pull/368) 和 [#369](https://github.com/Viper-Boss/RustSimHub/pull/369)。[离线核验与看板更新 #370](https://github.com/Viper-Boss/RustSimHub/pull/370) 固定源码提交 `ea3b996e7b8a6e813984b92c5a33f6dc8805bae6`。38 项中有 35 项已满足离线条件。其余 3 项保留，另有 10 项新解锁。在任务清单选择“离线项 · 前置已完成”可查看 13 项。
 
 看板发布不代表该私有产品PR已经合入main或部署设备。页面内部分证据链接指向私有项目，只有获授权成员能访问；看板本身无需登录。
 
