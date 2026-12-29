@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline_version": "remaining-v1.1-2026-10-26-dependency",
-  "updated_at": "2026-12-29T14:43:56.897355+00:00",
+  "updated_at": "2026-12-29T16:37:23.597886+00:00",
   "baseline_at": "2026-10-25T13:30:20.247568+00:00",
   "project": {
     "name": "RustSimHub",
@@ -67,10 +67,10 @@
     "method": "每动作最少/最多有效工时相加；台账加权率按冻结的工时中值计算，完成才计入。原固件81.5%按固定P0–P7里程碑，不与新增范围混算。"
   },
   "focus": {
-    "task_id": "STAB-04",
-    "title": "72小时组合稳定性",
+    "task_id": "WEB-04",
+    "title": "多端配对/撤销与证书交付",
     "state": "正在推进",
-    "description": "优先日常使用，暂缓其他扩展。1.239 继续原有 72 小时观测。登录重连、空闲查询及速率修复待部署。"
+    "description": "固件 1.240 已在四台设备确认。保留两版回退。日常使用优先，完整长测和其他扩展暂缓。"
   },
   "facts": [
     {
@@ -2758,7 +2758,8 @@
             "docs/deliveries/member-b-configurator.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/9060489c905291e86a32cc17d66561fb9db42c10/docs/deliveries/2026-12-29-sim-web.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/3deac9892383c34988b96ce452dd8fc069d864d7/docs/deliveries/2026-12-29-382-daily.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/3deac9892383c34988b96ce452dd8fc069d864d7/docs/deliveries/2026-12-29-382-daily.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/d069633b252149bb09b8f1e83e7b081a0a5569e9/docs/deliveries/2026-12-30-240-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -2767,7 +2768,7 @@
             "pending": "手机输入法和实际通话触控。"
           },
           "field": {
-            "tested": "从试点两入口取得网页，隔离 Edge 回放 10 组布局，长中文及密码交互未见横向溢出。",
+            "tested": "从试点两入口取得网页，隔离 Edge 回放 10 组布局，长中文及密码交互未见横向溢出。 四种手机宽度、六套主题的模拟页面通过。断线时禁用登录并显示重连按钮。",
             "pending": "仍需真实移动设备键盘、触控和焦点验证。"
           }
         },
@@ -2792,7 +2793,8 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/0ca981c6e5383ee21d54850fd5ddecedc1757dc4/docs/deliveries/2026-12-29-field-matrix.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/bd6fbd2c3a1243ee96cef132f17573723b885351/docs/deliveries/2026-12-29-239-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/d069633b252149bb09b8f1e83e7b081a0a5569e9/docs/deliveries/2026-12-30-240-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -2801,7 +2803,7 @@
             "pending": "桌面与 Android 实际授权、撤销及证书交付。"
           },
           "field": {
-            "tested": "四台两种板型共 199 份资源与固件匹配。入口身份通过，跨来源均被拒绝。另在隔离回放中验证身份异常阻止登录。",
+            "tested": "四台两种板型共 199 份资源与固件匹配。入口身份通过，跨来源均被拒绝。另在隔离回放中验证身份异常阻止登录。 1.240 在两种板型、四台设备确认，逐台核验双入口、身份、跨来源拒绝及 61 个页面资源。",
             "pending": "待真实跨端配对、撤权和证书交付。"
           }
         },
@@ -2937,12 +2939,13 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/0ca981c6e5383ee21d54850fd5ddecedc1757dc4/docs/deliveries/2026-12-29-field-perf.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/bd6fbd2c3a1243ee96cef132f17573723b885351/docs/deliveries/2026-12-29-239-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/3deac9892383c34988b96ce452dd8fc069d864d7/docs/deliveries/2026-12-29-382-daily.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/3deac9892383c34988b96ce452dd8fc069d864d7/docs/deliveries/2026-12-29-382-daily.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/d069633b252149bb09b8f1e83e7b081a0a5569e9/docs/deliveries/2026-12-30-240-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
           "field": {
-            "tested": "运行 1.239 的试点在普通数据断开时，网络代理含子进程平均占单核 24.27%。候选减少重复查询并修正速率采样间隔，实际降幅待测。",
+            "tested": "试点网络代理含子进程 67.29 秒空闲短测平均占单核 18.55%。与原版 24.27% 的样本时长不同，保留长期性能验收。",
             "pending": "待最终候选的冷启动、通话峰值、接音延迟和功耗实测。"
           }
         },
@@ -2989,13 +2992,14 @@
           "passive_wait_hours": 72,
           "evidence": [
             "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/3deac9892383c34988b96ce452dd8fc069d864d7/docs/deliveries/2026-12-29-382-daily.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/3deac9892383c34988b96ce452dd8fc069d864d7/docs/deliveries/2026-12-29-382-daily.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/d069633b252149bb09b8f1e83e7b081a0a5569e9/docs/deliveries/2026-12-30-240-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
           "field": {
-            "tested": "沿用原 72 小时窗口，前约两小时 241 次 HTTPS 探测和 121 次状态采样无漏采，无服务重启计数增长。仍需核对完整窗口。",
-            "pending": "待核对完整窗口、漏采、跨月计量、网络恢复与服务切换。"
+            "tested": "1.239 提前结束观测，约 3 小时 20 分，402 次 HTTPS 探测和 201 次状态采样无漏采。跳过完整 72 小时及跨月验收。",
+            "pending": "按要求跳过长测，未验收跨月、长时网络恢复和服务切换。"
           }
         },
         {
@@ -3128,12 +3132,13 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/c54d4c6856885ff8c232b7c4677f1edeff90cf39/docs/deliveries/2026-12-29-maint-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/bd6fbd2c3a1243ee96cef132f17573723b885351/docs/deliveries/2026-12-29-239-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/d069633b252149bb09b8f1e83e7b081a0a5569e9/docs/deliveries/2026-12-30-240-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
           "field": {
-            "tested": "试点两轮复核 14 个单元、23 个线程。发现 SIM PIN 服务可写固件目录。候选只读挂载和密钥隔离已通过本地 systemd 测试。",
+            "tested": "试点两轮复核 14 个单元、23 个线程。发现 SIM PIN 服务可写固件目录。候选只读挂载和密钥隔离已通过本地 systemd 测试。 四台的 SIM PIN 服务已更新。试点实机核对固件目录只读及密钥目录隔离，未更改 SIM PIN。",
             "pending": "待实机复查权限、运行目录、物理串口及蓝牙。"
           }
         },
@@ -10195,12 +10200,82 @@
         "STAB-04"
       ],
       "evidence": []
+    },
+    {
+      "at": "2026-12-29T16:37:20.367387+00:00",
+      "type": "state",
+      "title": "STAB-02 · 状态更新：启动/RSS/CPU/延迟/功耗基线",
+      "detail": "试点网络代理含子进程 67.29 秒空闲短测平均占单核 18.55%。与原版 24.27% 的样本时长不同，保留长期性能验收。",
+      "task_ids": [
+        "STAB-02"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-30-240-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:37:21.013505+00:00",
+      "type": "state",
+      "title": "WEB-03 · 状态更新：手机窄屏与长中文布局",
+      "detail": "四种手机宽度、六套主题的模拟页面通过。断线时禁用登录并显示重连按钮。",
+      "task_ids": [
+        "WEB-03"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-30-240-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:37:21.652927+00:00",
+      "type": "state",
+      "title": "STAB-04 · 状态更新：72小时组合稳定性",
+      "detail": "1.239 提前结束观测，约 3 小时 20 分，402 次 HTTPS 探测和 201 次状态采样无漏采。跳过完整 72 小时及跨月验收。",
+      "task_ids": [
+        "STAB-04"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-30-240-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:37:22.292880+00:00",
+      "type": "state",
+      "title": "SEC-03 · 状态更新：Root单元与最小权限复核",
+      "detail": "四台的 SIM PIN 服务已更新。试点实机核对固件目录只读及密钥目录隔离，未更改 SIM PIN。",
+      "task_ids": [
+        "SEC-03"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-30-240-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:37:22.945279+00:00",
+      "type": "state",
+      "title": "WEB-04 · 状态更新：多端配对/撤销与证书交付",
+      "detail": "1.240 在两种板型、四台设备确认，逐台核验双入口、身份、跨来源拒绝及 61 个页面资源。",
+      "task_ids": [
+        "WEB-04"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-30-240-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:37:23.597886+00:00",
+      "type": "state",
+      "title": "WEB-04 · 下一关卡：多端配对/撤销与证书交付",
+      "detail": "固件 1.240 已在四台设备确认。保留两版回退。日常使用优先，完整长测和其他扩展暂缓。",
+      "task_ids": [
+        "WEB-04"
+      ],
+      "evidence": []
     }
   ],
   "team": {
     "schema": 1,
-    "source_revision": "e68fb56a2a4379387aff5c8a1758932a3dbff49f",
-    "generated_at": "2026-12-29T14:35:36.790686+00:00",
+    "source_revision": "89bbab0f44556fa0ba5441f1d801ab6ca738ee8b",
+    "generated_at": "2026-12-29T16:29:31.870182+00:00",
     "method": "Git blame非空行；主线非merge增删/提交；明确HEAD审核的步骤；工时仅成员自报",
     "members": [
       {
@@ -10219,15 +10294,15 @@
         "estimate_hours": null,
         "stats": {
           "current_lines": {
-            "product": 110573,
-            "tests": 68144,
-            "tooling": 13837,
+            "product": 110681,
+            "tests": 68313,
+            "tooling": 13839,
             "firmware": 1954
           },
-          "commits": 912,
-          "code_commits": 604,
-          "added": 213191,
-          "deleted": 12278
+          "commits": 915,
+          "code_commits": 607,
+          "added": 213541,
+          "deleted": 12356
         },
         "work": {
           "assigned_steps": 0,
@@ -11228,6 +11303,11 @@
             {
               "pr": 382,
               "head": "2855286b0a40264a096cbebb184a88f4721a6b80",
+              "state": "MERGED"
+            },
+            {
+              "pr": 383,
+              "head": "78ecd18fa0a3f5e04efc5e5a16cfa73510ba1976",
               "state": "MERGED"
             }
           ],
@@ -12423,6 +12503,12 @@
             {
               "pr": 382,
               "head": "2855286b0a40264a096cbebb184a88f4721a6b80",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 383,
+              "head": "78ecd18fa0a3f5e04efc5e5a16cfa73510ba1976",
               "state": "MERGED",
               "submitted_by": "Viper-Boss"
             }
@@ -13747,7 +13833,7 @@
         ],
         "stats": {
           "current_lines": {
-            "product": 4125,
+            "product": 4107,
             "tests": 9711,
             "tooling": 1742,
             "firmware": 0
@@ -14476,7 +14562,7 @@
     ],
     "unmapped": {
       "current_lines": {
-        "product": 18666,
+        "product": 18665,
         "tests": 15049,
         "tooling": 2627,
         "firmware": 17
@@ -14487,9 +14573,9 @@
       "deleted": 2630
     },
     "totals": {
-      "product": 179379,
-      "tests": 129528,
-      "tooling": 27011,
+      "product": 179468,
+      "tests": 129697,
+      "tooling": 27013,
       "firmware": 2265
     },
     "historical_note": "团队加入前主线历史保留；分配、CI、合并均不自动构成完整功能验收。",
@@ -16033,10 +16119,11 @@
   },
   "delivery_snapshot": {
     "date": "2026-12-29",
-    "main": "e68fb56a2a4379387aff5c8a1758932a3dbff49f",
-    "summary": "主线已合并 #382，当前优先日常稳定性，暂停其他扩展。台账 81/169。",
+    "main": "89bbab0f44556fa0ba5441f1d801ab6ca738ee8b",
+    "summary": "主线已合并 #383，四台设备确认固件 1.240。台账 81/169。",
     "code_percent": null,
     "delivered": [
+      "两种板型共四台已升级至 1.240，登录重连和网络代理修复已生效。跳过 72 小时长测。",
       "1.239 持续跨月观测。登录重连、空闲查询和实时速率修复通过专项测试，待部署。",
       "四台共 199 份网页资源相符。单台 1.239 跨月观测已开始，账本和 SIM PIN 权限修复已在本地验证，尚未部署。",
       "一台 1.239 已确认，四组旧进程退出、维护限权和 61 份网页资源复核通过。实机 NKN 正常查询 10/10 成功，均为官方节点，耗时 2.781–3.328 秒，未见 503。",
@@ -16083,7 +16170,7 @@
       "六个新转发渠道和四个WEB5窗口已在主线；外部通道/真实系统与原任务边界继续保留。"
     ],
     "remaining": [
-      "待核对完整观测、跨月计量和候选实际资源占用。余 88 项，38 项前置已齐，50 项仍有前置。",
+      "按要求跳过长测，未验收跨月。余 88 项，38 项前置已齐，50 项仍有前置。",
       "AP-03 首次保存后整机重连",
       "UPD-07 同版系统材料",
       "SEC-05 依赖通告及许可",
@@ -16158,6 +16245,7 @@
       "merge_263_267_269": "逐笔固定HEAD独立审查/复验，263～266正常合并；267在负责人269内保留历史集成，已自动MERGED，无产品字节改动或保护规则变更；云端计费未启动，Core ARM失败披露"
     },
     "evidence": [
+      "https://github.com/Viper-Boss/RustSimHub/pull/384",
       "https://github.com/Viper-Boss/RustSimHub/pull/383",
       "https://github.com/Viper-Boss/RustSimHub/pull/382",
       "https://github.com/Viper-Boss/RustSimHub/pull/381",
