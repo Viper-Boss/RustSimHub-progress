@@ -1,12 +1,12 @@
 # RustSimHub 完整剩余行动台账
 
-快照：2026-12-29T02:51:56.532465+00:00 · 基线：remaining-v1.1-2026-10-26-dependency
+快照：2026-12-29T03:37:29.962270+00:00 · 基线：remaining-v1.1-2026-10-26-dependency
 
 原P0–P7：**81.5%**，剩余 **18.5** 个验收点。新增X1/X2/X3/BLE独立保留，不混入旧分母。
 
-本轮台账：**55/169** 动作已完成，按冻结工时中值加权 **31.8%**；另有9项搁置/按需动作不计入本轮分母。
+本轮台账：**65/169** 动作已完成，按冻结工时中值加权 **39.8%**；另有9项搁置/按需动作不计入本轮分母。
 
-剩余有效开发工时粗估 **134–321小时**。工时折合天数不含换卡、真人听音、第二设备、服务器及单独BLE授权等待；长测等待可以与其他开发重叠。
+剩余有效开发工时粗估 **117–285小时**。工时折合天数不含换卡、真人听音、第二设备、服务器及单独BLE授权等待；长测等待可以与其他开发重叠。
 
 看板入口：[GitHub Pages](https://viper-boss.github.io/RustSimHub-progress/) · [单文件HTML](index.html) · [结构化台账](progress.json)
 
@@ -21,7 +21,7 @@ python tools/progress/build.py --check
 
 ## 当前关卡
 
-**SEC-05 · 依赖、许可证与供应链**：正在推进。本批 38 项中已完成 35 项。剩余 3 项需核对依赖安全通告与许可、系统镜像来源和首次热点保存后的整机重连。另新解锁 10 项离线任务。未签发或安装固件。
+**SEC-05 · 依赖、许可证与供应链**：正在推进。本轮 10 项离线验收已完成。新解锁 6 项，另有 3 项待补证。依赖通告及许可、整机来源和首次配网整机回连仍需核对。未签发或安装固件。
 
 ## FWD · 短信转发 · 独立服务
 
@@ -307,7 +307,7 @@ python tools/progress/build.py --check
 - 前置：AP-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[VALIDATION-SETUP-STORAGE-GUARD-20261102.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/VALIDATION-SETUP-STORAGE-GUARD-20261102.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[VALIDATION-SETUP-STORAGE-GUARD-20261102.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/VALIDATION-SETUP-STORAGE-GUARD-20261102.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [ ] AP-04 · 错误密码与回退矩阵
 
@@ -431,7 +431,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [x] SMS-03 · 中文/emoji/长短信/二进制
 
@@ -442,7 +442,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [x] SMS-04 · SIM满与MM对象换代
 
@@ -453,7 +453,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [x] SMS-05 · 疑似重复与跨启动易用性
 
@@ -475,7 +475,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [ ] SMS-07 · 真实发送故障与结果对账
 
@@ -596,7 +596,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-d-media-observation-main.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-d-media-observation-main.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[member-d-media-observation-main.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-d-media-observation-main.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [ ] CALL-09 · 远程TURN与切网媒体验收
 
@@ -638,7 +638,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-b-network-display.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-network-display.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-b-network-display.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-network-display.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [x] NET-02 · 计量源失效与多接口切换
 
@@ -649,7 +649,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-b-network-display.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-network-display.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-b-network-display.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-network-display.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [x] NET-03 · 网络信息缺值与显示核对
 
@@ -660,7 +660,7 @@ python tools/progress/build.py --check
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [ ] NET-04 · 漫游与真实限额边界复验
 
@@ -711,7 +711,7 @@ SDK/Root、普通Core/媒体授权桥及PR191候选已合并；D线真实TURN/TL
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-bound-sessions-and-core-routing.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-bound-sessions-and-core-routing.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-a-bound-sessions-and-core-routing.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-bound-sessions-and-core-routing.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [ ] REMOTE-02 · 盘点并配置测试中继
 
@@ -779,7 +779,7 @@ SDK/Root、普通Core/媒体授权桥及PR191候选已合并；D线真实TURN/TL
 
 ## NAS · NasSimHub兼容与迁移
 
-原计划收尾 · 8个动作 · 已完成2个
+原计划收尾 · 8个动作 · 已完成3个
 
 成员C的只读桥与主线绑定查询、管理面板和回执归档已有代码与离线验证；应用71安装记录保持。原NAS实际控制/声音、迁移和跨版本端到端仍须各自闭环。
 
@@ -796,7 +796,7 @@ SDK/Root、普通Core/媒体授权桥及PR191候选已合并；D线真实TURN/TL
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[REVIEW-PR-3-751e4a9.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/team/REVIEW-PR-3-751e4a9.md)、[member-c-nas.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-c-nas.md)、[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[REVIEW-PR-3-751e4a9.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/team/REVIEW-PR-3-751e4a9.md)、[member-c-nas.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-c-nas.md)、[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [ ] NAS-02 · 原NAS页面真实只读回归
 
@@ -838,17 +838,18 @@ SDK/Root、普通Core/媒体授权桥及PR191候选已合并；D线真实TURN/TL
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
-### [ ] NAS-06 · 重复导入与恢复防重
+### [x] NAS-06 · 重复导入与恢复防重
 
-- 状态：待做
+- 状态：已完成
 - 动作：覆盖重复包、部分导入、恢复realm改变及委派权限。
 - 验收：重复导入不增副作用；历史不能被当作待发送短信。
 - 预计有效工时：1–3小时
 - 前置：NAS-05
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
+- 证据：[2026-12-29-next-auth.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-auth.md)
 
 ### [ ] NAS-07 · 授权撤销与NAS重启
 
@@ -873,7 +874,7 @@ SDK/Root、普通Core/媒体授权桥及PR191候选已合并；D线真实TURN/TL
 
 ## UPD · 签名应用、整机组合与更新
 
-原计划收尾 · 10个动作 · 已完成5个
+原计划收尾 · 10个动作 · 已完成6个
 
 UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只读更新器入口已安装。7c33324同源材料仍未签名/无epoch，不可安装；维护授权、组合契约、掉电与完整镜像仍缺。
 
@@ -901,17 +902,18 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 前置：UPD-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
-### [ ] UPD-03 · 最新完整系统组合
+### [x] UPD-03 · 最新完整系统组合
 
-- 状态：待做
+- 状态：已完成
 - 动作：把已验收应用、Root网络/音频/灯控和可选扩展组合到干净rootfs。
 - 验收：默认关闭可选服务，镜像不含本设备Owner、短信、Wi-Fi口令或签名私钥。
 - 预计有效工时：2–4小时
 - 前置：UPD-02
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
+- 证据：[2026-12-29-next-system.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-system.md)
 
 ### [x] UPD-04 · 候选失败后的真实整组回选
 
@@ -933,7 +935,7 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 前置：UPD-04
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [x] UPD-06 · 迁移/写满/掉电边界矩阵
 
@@ -944,7 +946,7 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [ ] UPD-07 · 匹配boot/DTB/模块/固件
 
@@ -955,7 +957,7 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [ ] UPD-08 · 外部initramfs与新构建启动验证
 
@@ -1038,7 +1040,7 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [ ] REC-05 · 可复用恢复手册与终验
 
@@ -1130,7 +1132,7 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ## WEB · 日常网页与一键测试收尾
 
@@ -1151,7 +1153,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-b-test-center-assembly.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-test-center-assembly.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[member-b-test-center-assembly.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-test-center-assembly.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [x] WEB-02 · 统一操作回执与旧操作核对
 
@@ -1162,7 +1164,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-b-operation-receipts.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-operation-receipts.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[member-b-operation-receipts.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-operation-receipts.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [ ] WEB-03 · 手机窄屏与长中文布局
 
@@ -1194,7 +1196,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-b-test-center-assembly.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-test-center-assembly.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[member-b-test-center-assembly.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-test-center-assembly.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [x] WEB-06 · 配置保存与服务真实状态
 
@@ -1205,7 +1207,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 前置：FWD-04
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-communications.md)
+- 证据：[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)、[2026-12-29-offline-communications.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-communications.md)
 
 ### [ ] WEB-07 · 网页回归与实际可访问性终验
 
@@ -1236,7 +1238,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-b-performance-window.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-performance-window.md)、[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[member-b-performance-window.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-performance-window.md)、[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [ ] STAB-02 · 启动/RSS/CPU/延迟/功耗基线
 
@@ -1292,7 +1294,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 
 ## SEC · 权限、接口与依赖审查
 
-原计划收尾 · 7个动作 · 已完成3个
+原计划收尾 · 7个动作 · 已完成4个
 
 核心权限、隔离与失败矩阵已有代码证据；PR191新增候选入口仍默认关闭。完整攻击面、Root/密码协议/依赖审批与最终安全结论保持待审，不以隔离测试替代正式审计。
 
@@ -1309,18 +1311,18 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-security-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-security-matrix.md)、[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-security.md)
+- 证据：[member-a-security-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-security-matrix.md)、[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-security.md)
 
-### [ ] SEC-02 · 鉴权/跨线路/重放矩阵
+### [x] SEC-02 · 鉴权/跨线路/重放矩阵
 
-- 状态：待做
+- 状态：已完成
 - 动作：覆盖Owner/委派/撤销/过期/并发与restore realm、SIM代次及操作重放。
 - 验收：所有越权失败路径有测试；不新增绕过Core的管理入口。
 - 预计有效工时：2–4小时
 - 前置：SEC-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-security-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-security-matrix.md)
+- 证据：[member-a-security-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-security-matrix.md)、[2026-12-29-next-auth.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-auth.md)
 
 ### [ ] SEC-03 · Root单元与最小权限复核
 
@@ -1341,7 +1343,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-public-artifact-scan.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-public-artifact-scan.md)、[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-security.md)
+- 证据：[member-a-public-artifact-scan.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-public-artifact-scan.md)、[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-security.md)
 
 ### [ ] SEC-05 · 依赖、许可证与供应链
 
@@ -1352,7 +1354,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-managed-sdk-engine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-sdk-engine.md)、[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-security.md)
+- 证据：[member-a-managed-sdk-engine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-sdk-engine.md)、[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-security.md)
 
 ### [x] SEC-06 · 有界输入和协议模糊测试
 
@@ -1363,7 +1365,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-security.md)
+- 证据：[2026-12-29-offline-security.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-security.md)
 
 ### [ ] SEC-07 · 最终修复与安全结论
 
@@ -1377,7 +1379,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 
 ## REL · 第二台与正式发布验收
 
-原计划收尾 · 6个动作 · 已完成1个
+原计划收尾 · 6个动作 · 已完成2个
 
 main同源13程序和未签名6载荷只是交付材料；精确源码、许可、签名、正式安装、第二设备与完整验收矩阵继续保留，不能将开发系统或构建通过写成通用发行。
 
@@ -1394,7 +1396,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-release.md)
+- 证据：[2026-12-29-offline-release.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-release.md)
 
 ### [ ] REL-02 · 第二根同型号首次安装
 
@@ -1426,15 +1428,16 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
 
-### [ ] REL-05 · 用户/维护/升级手册与发行包
+### [x] REL-05 · 用户/维护/升级手册与发行包
 
-- 状态：待做
+- 状态：已完成
 - 动作：整理单页入门、故障排查、签名核验、刷写/恢复和升级限制及许可证。
 - 验收：可下载产物可验证，普通用户步骤明确，不需翻私有一次性脚本。
 - 预计有效工时：1–3小时
 - 前置：REL-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
+- 证据：[2026-12-29-next-release.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-release.md)
 
 ### [ ] REL-06 · 最终100%审计与交接
 
@@ -1448,7 +1451,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 
 ## NKN · NKNGuard原生远程接入
 
-新增扩展 · 11个动作 · 已完成2个
+新增扩展 · 11个动作 · 已完成4个
 
 实际Go SDK引擎和固定Root候选PR184、有限Core/媒体桥PR178已合并；PR191的真实状态/控制及隔离组合已由负责人合并。默认关闭，ARM交叉构建不等于ARM运行，公开网络与正式安装未验收。
 
@@ -1465,18 +1468,18 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-managed-sdk-engine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-sdk-engine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-a-managed-sdk-engine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-sdk-engine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
-### [ ] NKN-02 · ARM64离线构建与依赖清单
+### [x] NKN-02 · ARM64离线构建与依赖清单
 
-- 状态：待做
+- 状态：已完成
 - 动作：固定Go/NKN依赖，构建受限Linux程序并验证元数据、ELF和许可证。
 - 验收：可复现构建，无NAS/Android依赖，不混入上游私有密钥。
 - 预计有效工时：2–4小时
 - 前置：NKN-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-managed-sdk-engine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-sdk-engine.md)
+- 证据：[member-a-managed-sdk-engine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-sdk-engine.md)、[2026-12-29-next-nkn.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-nkn.md)
 
 ### [x] NKN-03 · TUN/WireGuard与固定Root助手
 
@@ -1487,7 +1490,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-managed-root-provider.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-root-provider.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-a-managed-root-provider.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-root-provider.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [ ] NKN-04 · Rust监督与独立开关
 
@@ -1500,16 +1503,16 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
 - 证据：[member-a-managed-root-provider.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-managed-root-provider.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)
 
-### [ ] NKN-05 · 成员证明、配对与撤销
+### [x] NKN-05 · 成员证明、配对与撤销
 
-- 状态：待做
+- 状态：已完成
 - 动作：复用签名成员证明并映射到现有Core权限，不创建第二Owner库。
 - 验收：仅建隧道不授予业务权限，撤销与重放失败路径可验证。
 - 预计有效工时：2–4小时
 - 前置：NKN-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-bound-sessions-and-core-routing.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-bound-sessions-and-core-routing.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)
+- 证据：[member-a-bound-sessions-and-core-routing.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-bound-sessions-and-core-routing.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)、[2026-12-29-next-nkn.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-nkn.md)
 
 ### [ ] NKN-06 · 仅路由获准设备服务
 
@@ -1576,7 +1579,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 
 ## STAT · NKN近期活跃安装统计
 
-新增扩展 · 9个动作 · 已完成3个
+新增扩展 · 9个动作 · 已完成5个
 
 独立统计身份、持久单提交状态机和关闭引用管理已有交付；PR191补真实SDK/共享Root组合候选。默认关闭，公开主题/授权、链上实际提交/确认与真实关闭无PID仍须验收。
 
@@ -1593,7 +1596,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [x] STAT-02 · 独立统计密钥与持久状态
 
@@ -1604,29 +1607,29 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
-### [ ] STAT-03 · 链上订阅与确认实现
+### [x] STAT-03 · 链上订阅与确认实现
 
-- 状态：待做
+- 状态：已完成
 - 动作：复用经审查的参考逻辑，加入超时、确认、退避和时间回拨处理。
 - 验收：确认后才记成功；超时/失败有准确状态，不无限提交。
 - 预计有效工时：2–4小时
 - 前置：STAT-01、STAT-02
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)
+- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)、[2026-12-29-next-nkn.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-nkn.md)
 
-### [ ] STAT-04 · 人数查询与缓存
+### [x] STAT-04 · 人数查询与缓存
 
-- 状态：待做
+- 状态：已完成
 - 动作：实现有限RPC读取、最近成功时间、缓存和离线未知状态。
 - 验收：错误不显示0；查询不要求常驻信令会话。
 - 预计有效工时：1–2小时
 - 前置：STAT-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)
+- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-next-nkn.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-nkn.md)
 
 ### [x] STAT-05 · 独立隐私开关与公开字段说明
 
@@ -1637,7 +1640,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-network.md)
+- 证据：[member-a-stats-state-machine.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-a-stats-state-machine.md)、[2026-12-29-offline-network.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-network.md)
 
 ### [ ] STAT-06 · 关闭后的任务/共享引擎管理
 
@@ -1700,7 +1703,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-ble.md)
+- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-ble.md)
 
 ### [x] BLE0-02 · 准备只读硬件检查清单
 
@@ -1711,7 +1714,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-ble.md)
+- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-ble.md)
 
 ### [ ] BLE0-03 · 获准后的HCI/GATT/RF核验
 
@@ -1735,7 +1738,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 
 ## BLE1 · BLE · 加密GATT协议
 
-新增扩展 · 4个动作 · 已完成2个
+新增扩展 · 4个动作 · 已完成3个
 
 有限帧、pin与安全绑定已有离线代码；PR191补实际Noise/WASM应用候选互操作。正式协议/密码审核和蓝牙真机仍缺，不开放通用命令、短信/电话或OTA。
 
@@ -1752,7 +1755,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-ble.md)
+- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-ble.md)
 
 ### [x] BLE1-02 · 标准密钥协商与身份签名
 
@@ -1763,18 +1766,18 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-ble.md)
+- 证据：[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-ble.md)
 
-### [ ] BLE1-03 · Rust/浏览器跨语言向量
+### [x] BLE1-03 · Rust/浏览器跨语言向量
 
-- 状态：待做
+- 状态：已完成
 - 动作：实现双方加解密、签名验证和失败向量。
 - 验收：固定向量互操作；篡改、旧会话、错误设备pin拒绝。
 - 预计有效工时：2–4小时
 - 前置：BLE1-01、BLE1-02
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)
+- 证据：[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)、[2026-12-29-next-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-ble.md)
 
 ### [ ] BLE1-04 · 协议审查与版本文档
 
@@ -1788,7 +1791,7 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 
 ## BLE2 · BLE · Core恢复授权
 
-新增扩展 · 4个动作 · 已完成1个
+新增扩展 · 4个动作 · 已完成2个
 
 原恢复身份/撤销、schema9与Core有限事务保持；PR191新增同Auth/Store的恢复listener及真实UID查询。匿名不能接管；原D恢复actor准入竞争仍单独待修，真实无USB切网未验收。
 
@@ -1805,18 +1808,18 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：无跨动作硬依赖
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-d-core-recovery-t5-results.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-d-core-recovery-t5-results.md)、[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/ea3b996e7b8a6e813984b92c5a33f6dc8805bae6/docs/deliveries/2026-12-29-offline-ble.md)
+- 证据：[member-d-core-recovery-t5-results.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-d-core-recovery-t5-results.md)、[2026-12-29-offline-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-offline-ble.md)
 
-### [ ] BLE2-02 · 强类型可信BLE通道
+### [x] BLE2-02 · 强类型可信BLE通道
 
-- 状态：待做
+- 状态：已完成
 - 动作：新增受限IPC/SO_PEERCRED和类型化来源，绑定恢复会话与请求。
 - 验收：不是前端传channel=ble即可绕过USB栅栏；普通USB逻辑不变。
 - 预计有效工时：2–4小时
 - 前置：BLE2-01
 - 配合/条件：可由代理继续离线推进
 - Claude离线接手：可以；仍须提供SHA与本地验证报告
-- 证据：[member-d-core-recovery-t5-results.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-d-core-recovery-t5-results.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)
+- 证据：[member-d-core-recovery-t5-results.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-d-core-recovery-t5-results.md)、[member-a-product-providers-complete.md](https://github.com/Viper-Boss/RustSimHub/blob/29ba539f0ea38418970526394372e80e4a5d38b1/docs/deliveries/member-a-product-providers-complete.md)、[2026-12-29-next-ble.md](https://github.com/Viper-Boss/RustSimHub/blob/25b092944f392eea5f5da3b9ce5a1d77d8338d30/docs/deliveries/2026-12-29-next-ble.md)
 
 ### [ ] BLE2-03 · 无USB Wi-Fi事务接线
 
