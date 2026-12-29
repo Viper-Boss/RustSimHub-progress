@@ -271,7 +271,7 @@ python tools/progress/build.py --check
 - Claude离线接手：可协助代码审查；本动作完整验收含实机/外部条件
 - 模拟已测：三版签名 ARM64 程序在 QEMU 隔离环境通过 18 组队列只读检查、36 组版本组合与 9 组拒绝测试。
 - 还需验收：待真实 Root 配置与故障回退核验。
-- 证据：[2026-12-29-sim-fwd.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-fwd.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[2026-12-29-sim-fwd.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-fwd.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [ ] FWD-21 · 资源与业务并发
 
@@ -875,7 +875,7 @@ SDK/Root、普通Core/媒体授权桥及PR191候选已合并；D线真实TURN/TL
 - 模拟已测：Go 只读适配器四个读取契约和网页绑定状态通过。
 - 本轮实机：配对 NAS 就绪及版本接口复测均为 200。设备、消息、会话及通话接口未登录均返回 401。
 - 还需验收：仍需已授权的原 NAS 页面核对业务详情、线路权限和分页。
-- 证据：[VALIDATION-NAS-MANAGEMENT-PANEL-20261102.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/VALIDATION-NAS-MANAGEMENT-PANEL-20261102.md)、[2026-12-29-sim-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-matrix.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[VALIDATION-NAS-MANAGEMENT-PANEL-20261102.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/VALIDATION-NAS-MANAGEMENT-PANEL-20261102.md)、[2026-12-29-sim-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-matrix.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [ ] NAS-03 · NAS电话控制适配
 
@@ -1172,7 +1172,7 @@ UPD-01准入和UPD-04失败候选回选已有负责人完成记录；正式只�
 - 模拟已测：持续计数变化时青色显示 120 毫秒，两次起点相隔 5 秒。
 - 本轮实机：试点 85 秒记录 15 次青色脉冲，持续 110–130 毫秒。同期流量账本同内容重写 14 次，候选已做去重。
 - 还需验收：待复测早前短脉冲、指定写入和目视灯色，需独立核实写入来源。
-- 证据：[2026-12-29-sim-voice.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-voice.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[2026-12-29-sim-voice.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-voice.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [ ] LED-04 · 配置白色租约及退出
 
@@ -1268,7 +1268,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 模拟已测：四种窄屏、17 个页面、六套主题，长文本、弹窗平移及模拟挂断通过。
 - 本轮实机：从试点两入口取得网页，隔离 Edge 回放 10 组布局，长中文及密码交互未见横向溢出。
 - 还需验收：仍需真实移动设备键盘、触控和焦点验证。
-- 证据：[member-b-configurator.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-configurator.md)、[2026-12-29-sim-web.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-web.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[member-b-configurator.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-configurator.md)、[2026-12-29-sim-web.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-web.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [ ] WEB-04 · 多端配对/撤销与证书交付
 
@@ -1282,7 +1282,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 模拟已测：公钥变化、拒绝登录、离线和配对申请路径通过。
 - 本轮实机：四台两种板型共 199 份资源与固件匹配。入口身份通过，跨来源均被拒绝。另在隔离回放中验证身份异常阻止登录。
 - 还需验收：待真实跨端配对、撤权和证书交付。
-- 证据：[2026-12-29-sim-web.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-web.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)、[2026-12-29-239-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-239-field.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[2026-12-29-sim-web.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-web.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)、[2026-12-29-239-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-239-field.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [x] WEB-05 · 一键测试错误分支
 
@@ -1372,7 +1372,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - Claude离线接手：可协助代码审查；本动作完整验收含实机/外部条件
 - 本轮实机：单台 1.239 已开始跨月 72 小时只读观测，首 9 分钟 19 次 HTTPS、10 次状态采样未报错。
 - 还需验收：待核对完整窗口、漏采、跨月计量、网络恢复与服务切换。
-- 证据：[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [ ] STAB-05 · 旧系统等功能性能对照
 
@@ -1437,7 +1437,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - Claude离线接手：可协助代码审查；本动作完整验收含实机/外部条件
 - 本轮实机：试点两轮复核 14 个单元、23 个线程。发现 SIM PIN 服务可写固件目录。候选只读挂载和密钥隔离已通过本地 systemd 测试。
 - 还需验收：待实机复查权限、运行目录、物理串口及蓝牙。
-- 证据：[2026-12-29-field-sec.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-sec.md)、[2026-12-29-fix-priv.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-priv.md)、[2026-12-29-fix-wifi.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-wifi.md)、[2026-12-29-fix-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-field.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)、[2026-12-29-maint-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-maint-field.md)、[2026-12-29-239-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-239-field.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md)
+- 证据：[2026-12-29-field-sec.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-sec.md)、[2026-12-29-fix-priv.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-priv.md)、[2026-12-29-fix-wifi.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-wifi.md)、[2026-12-29-fix-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-field.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)、[2026-12-29-maint-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-maint-field.md)、[2026-12-29-239-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-239-field.md)、[2026-12-29-381-field.md](https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md)
 
 ### [x] SEC-04 · 秘密与公开产物扫描
 

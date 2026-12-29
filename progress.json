@@ -733,7 +733,7 @@
           "passive_wait_hours": 0,
           "evidence": [
             "https://github.com/Viper-Boss/RustSimHub/blob/9060489c905291e86a32cc17d66561fb9db42c10/docs/deliveries/2026-12-29-sim-fwd.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -1963,7 +1963,7 @@
             "docs/VALIDATION-NAS-MANAGEMENT-PANEL-20261102.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/9060489c905291e86a32cc17d66561fb9db42c10/docs/deliveries/2026-12-29-sim-matrix.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/0ca981c6e5383ee21d54850fd5ddecedc1757dc4/docs/deliveries/2026-12-29-field-matrix.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -2570,7 +2570,7 @@
           "evidence": [
             "https://github.com/Viper-Boss/RustSimHub/blob/9060489c905291e86a32cc17d66561fb9db42c10/docs/deliveries/2026-12-29-sim-voice.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/0ca981c6e5383ee21d54850fd5ddecedc1757dc4/docs/deliveries/2026-12-29-field-matrix.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -2757,7 +2757,7 @@
           "evidence": [
             "docs/deliveries/member-b-configurator.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/9060489c905291e86a32cc17d66561fb9db42c10/docs/deliveries/2026-12-29-sim-web.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -2791,7 +2791,7 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/0ca981c6e5383ee21d54850fd5ddecedc1757dc4/docs/deliveries/2026-12-29-field-matrix.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/bd6fbd2c3a1243ee96cef132f17573723b885351/docs/deliveries/2026-12-29-239-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -2986,7 +2986,7 @@
           "offline_delegable": false,
           "passive_wait_hours": 72,
           "evidence": [
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
@@ -3125,7 +3125,7 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/c54d4c6856885ff8c232b7c4677f1edeff90cf39/docs/deliveries/2026-12-29-maint-field.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/bd6fbd2c3a1243ee96cef132f17573723b885351/docs/deliveries/2026-12-29-239-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/e2868aa496bcc1c9da02f1f8720ce3cb0bfdce91/docs/deliveries/2026-12-29-381-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/2855286b0a40264a096cbebb184a88f4721a6b80/docs/deliveries/2026-12-29-381-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
