@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline_version": "remaining-v1.1-2026-10-26-dependency",
-  "updated_at": "2026-12-29T09:16:40.275167+00:00",
+  "updated_at": "2026-12-29T09:36:14.286035+00:00",
   "baseline_at": "2026-10-25T13:30:20.247568+00:00",
   "project": {
     "name": "RustSimHub",
@@ -70,7 +70,7 @@
     "task_id": "STAT-09",
     "title": "统计页面、关闭验收与文档",
     "state": "正在推进",
-    "description": "一台 1.238 已安装，实扫通过。继续排查 NKN 查询超时，补齐独立签到组件的停用检查及系统维护限权。"
+    "description": "一台设备的维护和签到组件已更新，串口限权生效。1.239 查询修复已构建，待设备复测和真实停用验收。"
   },
   "facts": [
     {
@@ -3105,13 +3105,14 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/8841391c0f5912497f9e54522070097eeb7657a2/docs/deliveries/2026-12-29-fix-priv.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/8841391c0f5912497f9e54522070097eeb7657a2/docs/deliveries/2026-12-29-fix-wifi.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/8841391c0f5912497f9e54522070097eeb7657a2/docs/deliveries/2026-12-29-fix-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/c54d4c6856885ff8c232b7c4677f1edeff90cf39/docs/deliveries/2026-12-29-maint-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
           "field": {
-            "tested": "一台 UFI003 已修复当前槽旧扫描规则。Core 身份实扫 1.752 秒，12 个接入点为新结果，连接、IP 与路由不变。三个非 Core 服务仍被拒绝。",
-            "pending": "旧串口脚本和系统单元未换版，USB 维护仍有 41 项能力。待整组限权和验证维护、蓝牙、恢复、退出。"
+            "tested": "一台 UFI003 已更新维护组件，修复无主机时串口写入阻塞。确认执行脚本、双向串口、只读挂载、五组能力清零、禁止提权和 seccomp。Core 扫描授权与三个拒绝对照均通过。",
+            "pending": "蓝牙保持禁用。需补物理主机交互、蓝牙进程、SSH 切换与恢复、整组退出。"
           }
         },
         {
@@ -3857,13 +3858,14 @@
             "https://github.com/Viper-Boss/RustSimHub/blob/0ca981c6e5383ee21d54850fd5ddecedc1757dc4/docs/deliveries/2026-12-29-field-stat.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/8841391c0f5912497f9e54522070097eeb7657a2/docs/deliveries/2026-12-29-fix-count.md",
             "https://github.com/Viper-Boss/RustSimHub/blob/8841391c0f5912497f9e54522070097eeb7657a2/docs/deliveries/2026-12-29-fix-field.md",
-            "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md"
+            "https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md",
+            "https://github.com/Viper-Boss/RustSimHub/blob/c54d4c6856885ff8c232b7c4677f1edeff90cf39/docs/deliveries/2026-12-29-maint-field.md"
           ],
           "completed_at": null,
           "actual_hours": null,
           "field": {
-            "tested": "1.238 十次查询八次成功，两次在约 9 秒后返回 503，另测重叠请求返回 429。实机独立签到程序仍缺少新版停用检查。",
-            "pending": "诊断上游慢响应，配套升级签到组件，实测关闭后不再续订且通信正常。"
+            "tested": "已更新独立签到程序、服务和控制目录。实机隔离核对缺失、允许、停用三种行为，原定时器自然触发成功。查询超时修复已通过回归与 ARM64 构建。",
+            "pending": "设备仍运行 1.238。需复测新查询实现、真实关闭后跨续订周期无新增签到，并复核通信。"
           }
         }
       ]
@@ -9938,12 +9940,46 @@
         "STAT-09"
       ],
       "evidence": []
+    },
+    {
+      "at": "2026-12-29T09:36:12.853085+00:00",
+      "type": "state",
+      "title": "SEC-03 · 状态更新：Root单元与最小权限复核",
+      "detail": "一台 UFI003 已更新维护组件，修复无主机时串口写入阻塞。确认执行脚本、双向串口、只读挂载、五组能力清零、禁止提权和 seccomp。Core 扫描授权与三个拒绝对照均通过。",
+      "task_ids": [
+        "SEC-03"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-29-maint-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T09:36:13.556828+00:00",
+      "type": "state",
+      "title": "STAT-09 · 状态更新：统计页面、关闭验收与文档",
+      "detail": "已更新独立签到程序、服务和控制目录。实机隔离核对缺失、允许、停用三种行为，原定时器自然触发成功。查询超时修复已通过回归与 ARM64 构建。",
+      "task_ids": [
+        "STAT-09"
+      ],
+      "evidence": [
+        "docs/deliveries/2026-12-29-maint-field.md"
+      ]
+    },
+    {
+      "at": "2026-12-29T09:36:14.286035+00:00",
+      "type": "state",
+      "title": "STAT-09 · 下一关卡：统计页面、关闭验收与文档",
+      "detail": "一台设备的维护和签到组件已更新，串口限权生效。1.239 查询修复已构建，待设备复测和真实停用验收。",
+      "task_ids": [
+        "STAT-09"
+      ],
+      "evidence": []
     }
   ],
   "team": {
     "schema": 1,
-    "source_revision": "ea3948691e1d84493703f2e03f9f71b9867b3ab3",
-    "generated_at": "2026-12-29T09:11:25.776994+00:00",
+    "source_revision": "625616a6269d73e5517c566edc17982687738cbf",
+    "generated_at": "2026-12-29T09:33:52.640420+00:00",
     "method": "Git blame非空行；主线非merge增删/提交；明确HEAD审核的步骤；工时仅成员自报",
     "members": [
       {
@@ -9967,7 +10003,7 @@
             "tooling": 13836,
             "firmware": 1946
           },
-          "commits": 903,
+          "commits": 904,
           "code_commits": 600,
           "added": 212753,
           "deleted": 12215
@@ -10951,6 +10987,11 @@
             {
               "pr": 378,
               "head": "8841391c0f5912497f9e54522070097eeb7657a2",
+              "state": "MERGED"
+            },
+            {
+              "pr": 379,
+              "head": "325fe9d4aae297469707832d42a30b929f18d5df",
               "state": "MERGED"
             }
           ],
@@ -12122,6 +12163,12 @@
             {
               "pr": 378,
               "head": "8841391c0f5912497f9e54522070097eeb7657a2",
+              "state": "MERGED",
+              "submitted_by": "Viper-Boss"
+            },
+            {
+              "pr": 379,
+              "head": "325fe9d4aae297469707832d42a30b929f18d5df",
               "state": "MERGED",
               "submitted_by": "Viper-Boss"
             }
@@ -15732,10 +15779,11 @@
   },
   "delivery_snapshot": {
     "date": "2026-12-29",
-    "main": "ea3948691e1d84493703f2e03f9f71b9867b3ab3",
-    "summary": "主线已合并 #378。一台 UFI003 已确认 1.238，Wi-Fi 扫描通过。台账 81/169。",
+    "main": "625616a6269d73e5517c566edc17982687738cbf",
+    "summary": "主线已合并 #379。单台 1.238 已更新维护与签到组件，修复串口阻塞。台账 81/169。",
     "code_percent": null,
     "delivered": [
+      "维护脚本已运行，五组能力清零。独立签到定时器恢复，停用标记经实机隔离验证。",
       "实扫 1.752 秒，12 个新鲜结果，连接未变。61 份网页资源、20 次 HTTPS 读取通过，保留两份回退。",
       "隔离验证常驻服务限权和扫描授权迁移工具，四台设备均通过新版统计组件重试恢复测试。",
       "四台设备对应的 12 笔订阅核对入块，逐台校验网页资源、IP 与设备名入口。",
@@ -15778,7 +15826,7 @@
       "六个新转发渠道和四个WEB5窗口已在主线；外部通道/真实系统与原任务边界继续保留。"
     ],
     "remaining": [
-      "NKN 十次读取两次 503。独立签到和维护组件仍需升级复验。余 88 项，其中 38 项前置已齐，50 项仍有前置。",
+      "1.239 查询修复已构建。待实机查询、真实停用与维护交互验收。余 88 项，38 项前置已齐，50 项仍有前置。",
       "AP-03 首次保存后整机重连",
       "UPD-07 同版系统材料",
       "SEC-05 依赖通告及许可",
@@ -15853,6 +15901,7 @@
       "merge_263_267_269": "逐笔固定HEAD独立审查/复验，263～266正常合并；267在负责人269内保留历史集成，已自动MERGED，无产品字节改动或保护规则变更；云端计费未启动，Core ARM失败披露"
     },
     "evidence": [
+      "https://github.com/Viper-Boss/RustSimHub/pull/380",
       "https://github.com/Viper-Boss/RustSimHub/pull/379",
       "https://github.com/Viper-Boss/RustSimHub/pull/378",
       "https://github.com/Viper-Boss/RustSimHub/pull/377",

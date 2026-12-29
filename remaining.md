@@ -1,6 +1,6 @@
 # RustSimHub 完整剩余行动台账
 
-快照：2026-12-29T09:16:40.275167+00:00 · 基线：remaining-v1.1-2026-10-26-dependency
+快照：2026-12-29T09:36:14.286035+00:00 · 基线：remaining-v1.1-2026-10-26-dependency
 
 原P0–P7：**81.5%**，剩余 **18.5** 个验收点。新增X1/X2/X3/BLE独立保留，不混入旧分母。
 
@@ -21,7 +21,7 @@ python tools/progress/build.py --check
 
 ## 当前关卡
 
-**STAT-09 · 统计页面、关闭验收与文档**：正在推进。一台 1.238 已安装，实扫通过。继续排查 NKN 查询超时，补齐独立签到组件的停用检查及系统维护限权。
+**STAT-09 · 统计页面、关闭验收与文档**：正在推进。一台设备的维护和签到组件已更新，串口限权生效。1.239 查询修复已构建，待设备复测和真实停用验收。
 
 ## FWD · 短信转发 · 独立服务
 
@@ -1281,7 +1281,7 @@ B线32步材料及主线日常/测试、回执和NAS面板保持；PR191补实�
 - 模拟已测：公钥变化、拒绝登录、离线和配对申请路径通过。
 - 本轮实机：1.238 单台复测 IP、设备名入口及身份公钥，跨来源被拒绝，61 个网页资源全部匹配。
 - 还需验收：真实桌面与 Android 配对、撤权和证书交付仍待验收。
-- 证据：[2026-12-29-sim-web.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-web.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md)
+- 证据：[2026-12-29-sim-web.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-sim-web.md)、[2026-12-29-field-matrix.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-matrix.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)
 
 ### [x] WEB-05 · 一键测试错误分支
 
@@ -1347,7 +1347,7 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - Claude离线接手：可协助代码审查；本动作完整验收含实机/外部条件
 - 本轮实机：1.238 签名安装确认，保留两个可验签回退版本。六个进程 38 点采样，20 次 HTTPS 均成功，轻负载 RSS 峰值 30.453 MiB。首页最大耗时 1060 毫秒。
 - 还需验收：需补通话峰值、接音延迟和冷启动对照。功耗未知。
-- 证据：[VALIDATION-LED-BUS-INSTALL-20261102.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/VALIDATION-LED-BUS-INSTALL-20261102.md)、[member-b-performance-window.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-performance-window.md)、[2026-12-29-field-perf.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-perf.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md)
+- 证据：[VALIDATION-LED-BUS-INSTALL-20261102.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/VALIDATION-LED-BUS-INSTALL-20261102.md)、[member-b-performance-window.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/member-b-performance-window.md)、[2026-12-29-field-perf.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-perf.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)
 
 ### [x] STAB-03 · 24小时初步稳定性
 
@@ -1431,9 +1431,9 @@ STAB-03按负责人后来记录沿用用户接受的6.4小时样本，不冒称2
 - 前置：SEC-01
 - 配合/条件：代理实机
 - Claude离线接手：可协助代码审查；本动作完整验收含实机/外部条件
-- 本轮实机：一台 UFI003 已修复当前槽旧扫描规则。Core 身份实扫 1.752 秒，12 个接入点为新结果，连接、IP 与路由不变。三个非 Core 服务仍被拒绝。
-- 还需验收：旧串口脚本和系统单元未换版，USB 维护仍有 41 项能力。待整组限权和验证维护、蓝牙、恢复、退出。
-- 证据：[2026-12-29-field-sec.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-sec.md)、[2026-12-29-fix-priv.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-priv.md)、[2026-12-29-fix-wifi.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-wifi.md)、[2026-12-29-fix-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-field.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md)
+- 本轮实机：一台 UFI003 已更新维护组件，修复无主机时串口写入阻塞。确认执行脚本、双向串口、只读挂载、五组能力清零、禁止提权和 seccomp。Core 扫描授权与三个拒绝对照均通过。
+- 还需验收：蓝牙保持禁用。需补物理主机交互、蓝牙进程、SSH 切换与恢复、整组退出。
+- 证据：[2026-12-29-field-sec.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-sec.md)、[2026-12-29-fix-priv.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-priv.md)、[2026-12-29-fix-wifi.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-wifi.md)、[2026-12-29-fix-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-field.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)、[2026-12-29-maint-field.md](https://github.com/Viper-Boss/RustSimHub/blob/c54d4c6856885ff8c232b7c4677f1edeff90cf39/docs/deliveries/2026-12-29-maint-field.md)
 
 ### [x] SEC-04 · 秘密与公开产物扫描
 
@@ -1787,9 +1787,9 @@ main同源13程序和未签名6载荷只是交付材料；精确源码、许可�
 - 前置：STAT-08
 - 配合/条件：用户配合
 - Claude离线接手：可协助代码审查；本动作完整验收含实机/外部条件
-- 本轮实机：1.238 十次查询八次成功，两次在约 9 秒后返回 503，另测重叠请求返回 429。实机独立签到程序仍缺少新版停用检查。
-- 还需验收：诊断上游慢响应，配套升级签到组件，实测关闭后不再续订且通信正常。
-- 证据：[2026-12-29-field-stat.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-stat.md)、[2026-12-29-fix-count.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-count.md)、[2026-12-29-fix-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-field.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/325fe9d4aae297469707832d42a30b929f18d5df/docs/deliveries/2026-12-29-238-field.md)
+- 本轮实机：已更新独立签到程序、服务和控制目录。实机隔离核对缺失、允许、停用三种行为，原定时器自然触发成功。查询超时修复已通过回归与 ARM64 构建。
+- 还需验收：设备仍运行 1.238。需复测新查询实现、真实关闭后跨续订周期无新增签到，并复核通信。
+- 证据：[2026-12-29-field-stat.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-field-stat.md)、[2026-12-29-fix-count.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-count.md)、[2026-12-29-fix-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-fix-field.md)、[2026-12-29-238-field.md](https://github.com/Viper-Boss/RustSimHub/blob/main/docs/deliveries/2026-12-29-238-field.md)、[2026-12-29-maint-field.md](https://github.com/Viper-Boss/RustSimHub/blob/c54d4c6856885ff8c232b7c4677f1edeff90cf39/docs/deliveries/2026-12-29-maint-field.md)
 
 ## BLE0 · BLE · 板级可行性
 
