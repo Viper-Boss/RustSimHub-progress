@@ -12,7 +12,7 @@
 
 本截面原固件里程碑估算81.5%，完整剩余行动台账81/169项完成，剩余88项，另有9项搁置或按需。原范围与新增扩展、源码交付/设备验收分别记录，不能混算。人员任务交付按所有者指定归属分组，并按已收录的PR编号去重统计，未合并、已合并和已关闭未合并均计入，每个PR计1次。D线归RedamancyGTW，详情保留实际提交账号；Git代码作者不改写。占比不代表工时、代码行数、权属比例或验收完成率。PR状态同步时间与代码统计提交分开列明；所有者先行批准和合并不代表技术审核或功能验收。
 
-[#385](https://github.com/Viper-Boss/RustSimHub/pull/385) 已合并。[部署记录](https://github.com/Viper-Boss/RustSimHub/pull/386) 固件 1.241 已在两种板型共四台确认，默认收信位置均为 ME，容量采样与状态接口一致。实卡收信、按转发回执清理及卡内编辑删除待验收。
+[#386](https://github.com/Viper-Boss/RustSimHub/pull/386) 已合并。[排查记录](https://github.com/Viper-Boss/RustSimHub/pull/387) 1.241 只读排查确认两项清理限制。小容量卡用满时可能达不到固定阈值，本机永久清空后即使有成功回执也会跳过。未改删除策略，SMS-08 仍待验收。
 
 [#383](https://github.com/Viper-Boss/RustSimHub/pull/383) 已合并到主线。[1.240 实机记录 #384](https://github.com/Viper-Boss/RustSimHub/pull/384) 固定在 `d069633b252149bb09b8f1e83e7b081a0a5569e9`。两种板型共四台已升级至 1.240，登录重连和网络代理修复已生效。跳过 72 小时长测。
 

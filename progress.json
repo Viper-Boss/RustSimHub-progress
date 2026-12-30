@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline_version": "remaining-v1.1-2026-10-26-dependency",
-  "updated_at": "2026-12-30T03:39:16.195933+00:00",
+  "updated_at": "2026-12-30T04:02:51.822112+00:00",
   "baseline_at": "2026-10-25T13:30:20.247568+00:00",
   "project": {
     "name": "RustSimHub",
@@ -70,7 +70,7 @@
     "task_id": "SMS-08",
     "title": "恢复、换卡与委派视图",
     "state": "下一动作已选定；按前置和验收推进",
-    "description": "固件 1.241 已在两种板型共四台确认，默认收信位置均为 ME，容量采样与状态接口一致。实卡收信、按转发回执清理及卡内编辑删除待验收。"
+    "description": "1.241 只读排查确认两项清理限制。小容量卡用满时可能达不到固定阈值，本机永久清空后即使有成功回执也会跳过。未改删除策略，SMS-08 仍待验收。"
   },
   "facts": [
     {
@@ -10294,12 +10294,24 @@
       "evidence": [
         "https://github.com/Viper-Boss/RustSimHub/pull/386"
       ]
+    },
+    {
+      "at": "2026-12-30T04:02:51.822112+00:00",
+      "type": "state",
+      "title": "SMS-08 · 下一关卡：恢复、换卡与委派视图",
+      "detail": "1.241 只读排查确认两项清理限制。小容量卡用满时可能达不到固定阈值，本机永久清空后即使有成功回执也会跳过。未改删除策略，SMS-08 仍待验收。",
+      "task_ids": [
+        "SMS-08"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/387"
+      ]
     }
   ],
   "team": {
     "schema": 1,
-    "source_revision": "b9f6687f29e031fb000889ba850cf896dde02e99",
-    "generated_at": "2026-12-30T03:31:14.405561+00:00",
+    "source_revision": "04a823a8fed75772571fa4279c21a1faa6071133",
+    "generated_at": "2026-12-30T04:02:42.318647+00:00",
     "method": "Git blame非空行；主线非merge增删/提交；明确HEAD审核的步骤；工时仅成员自报",
     "members": [
       {
@@ -10319,13 +10331,13 @@
         "stats": {
           "current_lines": {
             "product": 112159,
-            "tests": 68565,
+            "tests": 68590,
             "tooling": 13840,
-            "firmware": 1955
+            "firmware": 1965
           },
-          "commits": 919,
-          "code_commits": 609,
-          "added": 215312,
+          "commits": 920,
+          "code_commits": 610,
+          "added": 215351,
           "deleted": 12379
         },
         "work": {
@@ -11342,6 +11354,11 @@
             {
               "pr": 385,
               "head": "c74f7d71bee0e252a0a02cd8a13e78fdcddc0417",
+              "state": "MERGED"
+            },
+            {
+              "pr": 386,
+              "head": "054a937cfc9fd842942fef52b3f8a3ea14780053",
               "state": "MERGED"
             }
           ],
@@ -14608,9 +14625,9 @@
     },
     "totals": {
       "product": 180945,
-      "tests": 129947,
+      "tests": 129972,
       "tooling": 27014,
-      "firmware": 2266
+      "firmware": 2276
     },
     "historical_note": "团队加入前主线历史保留；分配、CI、合并均不自动构成完整功能验收。",
     "task_plan": {
@@ -16153,10 +16170,11 @@
   },
   "delivery_snapshot": {
     "date": "2026-12-30",
-    "main": "b9f6687f29e031fb000889ba850cf896dde02e99",
-    "summary": "主线 #385 已合并。两种板型共四台确认固件 1.241。",
+    "main": "04a823a8fed75772571fa4279c21a1faa6071133",
+    "summary": "主线 #386 已合并。两种板型共四台确认固件 1.241。",
     "code_percent": null,
     "delivered": [
+      "#386 已合并。1.241 只读排查确认两项清理限制。小容量卡用满时可能达不到固定阈值，本机永久清空后即使有成功回执也会跳过。未改删除策略，SMS-08 仍待验收。",
       "#385 已合并。固件 1.241 已在两种板型共四台确认，默认收信位置均为 ME，容量采样与状态接口一致。实卡收信、按转发回执清理及卡内编辑删除待验收。",
       "两种板型共四台已升级至 1.240，登录重连和网络代理修复已生效。跳过 72 小时长测。",
       "1.239 持续跨月观测。登录重连、空闲查询和实时速率修复通过专项测试，待部署。",
@@ -16280,6 +16298,7 @@
       "merge_263_267_269": "逐笔固定HEAD独立审查/复验，263～266正常合并；267在负责人269内保留历史集成，已自动MERGED，无产品字节改动或保护规则变更；云端计费未启动，Core ARM失败披露"
     },
     "evidence": [
+      "https://github.com/Viper-Boss/RustSimHub/pull/387",
       "https://github.com/Viper-Boss/RustSimHub/pull/386",
       "https://github.com/Viper-Boss/RustSimHub/pull/385",
       "https://github.com/Viper-Boss/RustSimHub/pull/384",
