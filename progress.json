@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline_version": "remaining-v1.1-2026-10-26-dependency",
-  "updated_at": "2026-12-29T16:37:23.597886+00:00",
+  "updated_at": "2026-12-30T03:05:43.576357+00:00",
   "baseline_at": "2026-10-25T13:30:20.247568+00:00",
   "project": {
     "name": "RustSimHub",
@@ -67,10 +67,10 @@
     "method": "每动作最少/最多有效工时相加；台账加权率按冻结的工时中值计算，完成才计入。原固件81.5%按固定P0–P7里程碑，不与新增范围混算。"
   },
   "focus": {
-    "task_id": "WEB-04",
-    "title": "多端配对/撤销与证书交付",
-    "state": "正在推进",
-    "description": "固件 1.240 已在四台设备确认。保留两版回退。日常使用优先，完整长测和其他扩展暂缓。"
+    "task_id": "SMS-08",
+    "title": "恢复、换卡与委派视图",
+    "state": "下一动作已选定；按前置和验收推进",
+    "description": "卡内短信和基础通讯录管理、首页容量告警、棒子优先存储和按回执清理已通过隔离测试。满七天清理，超过 45 个槽位时提前清理最多 20 条。待实卡验证，未部署。"
   },
   "facts": [
     {
@@ -10270,12 +10270,24 @@
         "WEB-04"
       ],
       "evidence": []
+    },
+    {
+      "at": "2026-12-30T03:05:43.576357+00:00",
+      "type": "state",
+      "title": "SMS-08 · 下一关卡：恢复、换卡与委派视图",
+      "detail": "卡内短信和基础通讯录管理、首页容量告警、棒子优先存储和按回执清理已通过隔离测试。满七天清理，超过 45 个槽位时提前清理最多 20 条。待实卡验证，未部署。",
+      "task_ids": [
+        "SMS-08"
+      ],
+      "evidence": [
+        "https://github.com/Viper-Boss/RustSimHub/pull/385"
+      ]
     }
   ],
   "team": {
     "schema": 1,
     "source_revision": "89bbab0f44556fa0ba5441f1d801ab6ca738ee8b",
-    "generated_at": "2026-12-29T16:29:31.870182+00:00",
+    "generated_at": "2026-12-30T03:05:16.304698+00:00",
     "method": "Git blame非空行；主线非merge增删/提交；明确HEAD审核的步骤；工时仅成员自报",
     "members": [
       {
@@ -11309,6 +11321,11 @@
               "pr": 383,
               "head": "78ecd18fa0a3f5e04efc5e5a16cfa73510ba1976",
               "state": "MERGED"
+            },
+            {
+              "pr": 384,
+              "head": "d069633b252149bb09b8f1e83e7b081a0a5569e9",
+              "state": "OPEN"
             }
           ],
           "task_deliveries": [
@@ -16118,11 +16135,12 @@
     "observed_at": "2026-11-21T17:27:32.112734+00:00"
   },
   "delivery_snapshot": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "main": "89bbab0f44556fa0ba5441f1d801ab6ca738ee8b",
-    "summary": "主线已合并 #383，四台设备确认固件 1.240。台账 81/169。",
+    "summary": "主线 #383，固件 1.240 已在四台设备确认。卡内记录管理与容量告警 #385 待实卡验证。",
     "code_percent": null,
     "delivered": [
+      "#385 已提交。卡内短信和基础通讯录管理、首页容量告警、棒子优先存储和按回执清理已通过隔离测试。满七天清理，超过 45 个槽位时提前清理最多 20 条。待实卡验证，未部署。",
       "两种板型共四台已升级至 1.240，登录重连和网络代理修复已生效。跳过 72 小时长测。",
       "1.239 持续跨月观测。登录重连、空闲查询和实时速率修复通过专项测试，待部署。",
       "四台共 199 份网页资源相符。单台 1.239 跨月观测已开始，账本和 SIM PIN 权限修复已在本地验证，尚未部署。",
@@ -16245,6 +16263,7 @@
       "merge_263_267_269": "逐笔固定HEAD独立审查/复验，263～266正常合并；267在负责人269内保留历史集成，已自动MERGED，无产品字节改动或保护规则变更；云端计费未启动，Core ARM失败披露"
     },
     "evidence": [
+      "https://github.com/Viper-Boss/RustSimHub/pull/385",
       "https://github.com/Viper-Boss/RustSimHub/pull/384",
       "https://github.com/Viper-Boss/RustSimHub/pull/383",
       "https://github.com/Viper-Boss/RustSimHub/pull/382",
